@@ -8,7 +8,8 @@ export const METRICS = {
 };
 export const DEFAULT_SETTINGS = {
   pondName: 'Ao nuôi 01', latitude: null, longitude: null,
-  thresholds: { tempMin: 26, tempMax: 32, phMin: 7.5, phMax: 8.5, turbMax: 60 },
+  // pH 6.5–8.5: khớp ngưỡng demo trong firmware ESP32 (ao thật nên dùng 7.5–8.5).
+  thresholds: { tempMin: 26, tempMax: 32, phMin: 6.5, phMax: 8.5, turbMax: 60 },
   weather: { rainMm: 15, windKmh: 40, hotC: 35 }
 };
 export function measurement(key, raw, ts, source = 'thingsboard') {

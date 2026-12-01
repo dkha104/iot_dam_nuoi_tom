@@ -9,6 +9,8 @@ import {openStore,seedDemo} from './database.js';
 import {METRICS,measurement,candidates,validateSettings,trainBaseline} from './domain.js';
 import {ThingsBoard} from './thingsboard.js';
 import {groupMeasurementSessions, SESSION_GAP_MS, SESSION_LOOKBACK_MS, SESSION_POINT_LIMIT} from './sessions.js';
+// Mở cho điện thoại cùng Wi-Fi + mã PIN (xem giải thích trong src/access.js).
+import {HOST,lanMode,pinEnabled,hostAllowed,lanAddresses,pinRequired,authenticated,login,logout} from './access.js';
 
 const root=fileURLToPath(new URL('..',import.meta.url)), mode=process.env.APP_MODE||'demo';
 if(!['demo','live'].includes(mode))throw new Error('APP_MODE phải là demo hoặc live.');
@@ -66,13 +68,25 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'");
   try {
     const host=req.headers.host||'';
-    // DNS rebinding / CSRF: chỉ phục vụ host cục bộ và host preview được cấu hình.
-    const allowed=['localhost','127.0.0.1','[::1]',...(process.env.PREVIEW_HOSTS||'').split(',').filter(Boolean)];
-    if(!allowed.some(h=>host===h||host.startsWith(h+':')))fail('Host không được cho phép.',403);
+    // DNS rebinding / CSRF: chỉ phục vụ host cục bộ, host preview được cấu hình và (khi mở LAN) IP của chính máy này.
+    if(!hostAllowed(host))fail('Host không được cho phép.',403);
     const url=new URL(req.url,'http://'+host),path=url.pathname;
     if(req.headers['sec-fetch-site']==='cross-site')fail('Yêu cầu khác nguồn bị từ chối.',403);
+    // --- Mã PIN: đăng nhập không cần X-App-Token (chưa có), nhưng vẫn phải cùng nguồn. ---
+    const needPin=pinRequired(req);
+    if(path==='/api/auth'&&req.method==='GET')return json(res,200,{pinRequired:needPin,authenticated:!needPin||authenticated(req)});
+    if(path==='/api/login'&&req.method==='POST'){
+      if(req.headers.origin && req.headers.origin!==url.origin)fail('Yêu cầu khác nguồn bị từ chối.',403);
+      if(!needPin)return json(res,200,{ok:true});
+      const r=login(req,(await body(req)).pin);
+      if(!r.ok)return json(res,r.status,{error:r.error});
+      res.setHeader('Set-Cookie',r.cookie);return json(res,200,{ok:true});
+    }
+    // Mọi API còn lại cần đăng nhập khi PIN được bật (trang tĩnh không chứa dữ liệu nên vẫn tải được).
+    if(path.startsWith('/api/')&&needPin&&!authenticated(req))return json(res,401,{error:'Cần nhập mã PIN để xem dữ liệu ao.',needPin:true});
     if(req.method!=='GET' && (req.headers['x-app-token']!==token || (req.headers.origin && req.headers.origin!==url.origin)))fail('Phiên thao tác không hợp lệ. Tải lại trang.',403);
-    if(path==='/api/state'&&req.method==='GET')return json(res,200,await state());
+    if(path==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',logout(req));return json(res,200,{ok:true});}
+    if(path==='/api/state'&&req.method==='GET')return json(res,200,{...await state(),auth:{pin:needPin}});
     if(path==='/api/sessions'&&req.method==='GET'){
       const metric=url.searchParams.get('metric')||'temp';
       if(!Object.hasOwn(METRICS,metric)||!METRICS[metric].forecast)fail('Chỉ số không hỗ trợ xem đợt đo.');
@@ -144,11 +158,23 @@ const server=http.createServer(async(req,res)=>{
     if(path==='/api/schema'&&req.method==='GET')return json(res,200,{collections:[{name:'ponds',purpose:'Ao nuôi, vị trí và metadata'},{name:'devices',purpose:'ESP32, ESP32-CAM và định danh ThingsBoard'},{name:'sensors',purpose:'Đơn vị, GPIO, phiên bản hiệu chuẩn'},{name:'measurements',purpose:'Dữ liệu gốc theo từng chỉ số và thời điểm đo'},{name:'ingestion_state',purpose:'Cursor đồng bộ riêng từng key, khôi phục sau gián đoạn'},{name:'commands',purpose:'Lệnh RPC, phản hồi, trạng thái và chống gửi lặp'},{name:'alerts',purpose:'Cảnh báo, xác nhận và thời điểm kết thúc'},{name:'settings',purpose:'Ngưỡng trên web và tọa độ ao'},{name:'weather_runs',purpose:'Thời điểm lấy dự báo và các giờ dự báo'},{name:'media_assets',purpose:'Metadata ảnh, đường dẫn, thời điểm chụp'},{name:'annotations',purpose:'Nhãn người gán, bounding box và lịch sử'},{name:'detections',purpose:'Kết quả nhận diện và phiên bản mô hình'},{name:'datasets',purpose:'Phiên bản tập dữ liệu và phân chia thời gian'},{name:'training_jobs',purpose:'Hàng đợi tác vụ huấn luyện mở rộng'},{name:'model_versions',purpose:'Tham số, nguồn dữ liệu, MAE và phiên bản mô hình'},{name:'predictions',purpose:'Thời điểm phát hành, thời điểm dự báo và model'},{name:'audit_logs',purpose:'Lịch sử thay đổi cấu hình'},{name:'users',purpose:'Dự phòng tài khoản; bản localhost chưa dùng đăng nhập'},{name:'memberships',purpose:'Dự phòng quyền người dùng trên từng ao'}]});
     if(path.startsWith('/api/'))fail('API không tồn tại.',404);
     if(req.method!=='GET')fail('Phương thức không được hỗ trợ.',405);
-    const files={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/styles.css':'styles.css','/favicon.svg':'favicon.svg'};if(!files[path])fail('Không tìm thấy trang.',404);
-    const file=files[path],content=await readFile(join(root,'public',file));res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'}[extname(file)],'Cache-Control':'no-cache'});res.end(content);
+    const files={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/styles.css':'styles.css','/favicon.svg':'favicon.svg','/icons.js':'icons.js','/theme.js':'theme.js','/manifest.webmanifest':'manifest.webmanifest','/apple-touch-icon.png':'apple-touch-icon.png','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/icon-maskable-512.png':'icon-maskable-512.png'};
+    // Phông chữ và thư viện đặt sẵn trong public/fonts, public/vendor (không dùng CDN).
+    // Chỉ nhận tên file gồm chữ thường, số, dấu gạch và dấu chấm => không thể đi ra ngoài thư mục public.
+    const asset=/^\/(fonts\/[a-z0-9-]+\.woff2|vendor\/[a-z0-9.-]+\.mjs)$/.exec(path);
+    const file=files[path]||asset?.[1];if(!file)fail('Không tìm thấy trang.',404);
+    let content;try{content=await readFile(join(root,'public',file));}catch{fail('Không tìm thấy trang.',404);}
+    res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.webmanifest':'application/manifest+json'}[extname(file)],'Cache-Control':asset?'public, max-age=604800':'no-cache'});res.end(content);
   }catch(e){if(res.headersSent){res.destroy();return;}const safe=e.status?e.message:e.name==='TimeoutError'?'Kết nối hết thời gian chờ.':'Không thể hoàn tất yêu cầu. Kiểm tra kết nối và cấu hình trên máy chủ.';json(res,e.status||502,{error:safe});}
 });
 const portArg=process.argv.indexOf('--port');
 const port=Number(portArg>=0?process.argv[portArg+1]:process.env.PORT)||3000;
-server.listen(port,'127.0.0.1',()=>{console.log(`AoTom Nexus · ${mode} · http://localhost:${server.address().port}`);void tick();});
+server.listen(port,HOST,()=>{
+  const p=server.address().port;
+  console.log(`AoTom Nexus · ${mode} · http://localhost:${p}`);
+  // Khi mở LAN: in địa chỉ để mở trên điện thoại cùng Wi-Fi.
+  if(lanMode)for(const ip of lanAddresses())console.log(`  Điện thoại cùng Wi-Fi: http://${ip}:${p}  (cần mã PIN)`);
+  else if(pinEnabled)console.log('  Đã có APP_PIN nhưng HOST=127.0.0.1: chỉ máy này truy cập được.');
+  void tick();
+});
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{clearInterval(interval);server.close(async()=>{await store.client?.close();process.exit(0);});});

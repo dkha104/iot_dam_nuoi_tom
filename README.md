@@ -69,7 +69,7 @@ Mặc định `APP_MODE=demo`. Dữ liệu cảm biến, sự kiện mẫu và c
 
 ## Những giới hạn cần hiểu
 
-- Bản hiện tại phục vụ **một ao, một ESP32, một camera**. Schema có `pondId`/`deviceId` để mở rộng, nhưng API và giao diện chưa có quản lý nhiều ao. Chưa triển khai đăng nhập, phân quyền, hoặc cung cấp truy cập từ Internet. Mặc định chỉ bind `127.0.0.1`.
+- Bản hiện tại phục vụ **một ao, một ESP32, một camera**. Schema có `pondId`/`deviceId` để mở rộng, nhưng API và giao diện chưa có quản lý nhiều ao. Chỉ có một mã PIN chung (chưa có tài khoản, phân quyền) và chưa cung cấp truy cập từ Internet. Mặc định chỉ bind `127.0.0.1`; mở cho Wi-Fi cần `HOST=0.0.0.0` + `APP_PIN`.
 - `temp` là nhiệt độ nước DS18B20, `turb` là độ đục tương đối %, **không phải NTU**. Firmware hiện tại không gửi độ ẩm tại ao; dữ liệu `humidity` để trống cho tới khi có cảm biến. `weather_runs.hours.humidity` là độ ẩm không khí Open-Meteo, không nhập vào chỉ số đo tại ao.
 - Mã trong tài liệu dùng pH **7.5–8.5**; slide ghi **6.5–8.5**. Bản này chọn 7.5–8.5 làm ngưỡng mặc định trên web theo mã. Các ngưỡng dùng cho đồ án, không phải khuyến cáo vận hành cho mọi ao. Web không sửa ngưỡng hay chương trình Auto trong ESP32.
 - Khi điều khiển bơm/quạt bằng tay, firmware tắt Auto. Web phản ánh telemetry hoặc RPC, không giả lập trạng thái thành công trong chế độ live. `acknowledged` chỉ xác nhận ESP32 trả lời, không chứng minh cơ cấu vật lý đã hoạt động.
@@ -77,6 +77,25 @@ Mặc định `APP_MODE=demo`. Dữ liệu cảm biến, sự kiện mẫu và c
 - Chưa có mô hình nhận diện ảnh, gán nhãn qua UI, huấn luyện detector, pipeline GPU, LSTM/XGBoost, lịch tự lấy thời tiết hay tự điều khiển bằng mô hình. Collections mở rộng đã được định nghĩa; không đánh đồng thiết kế với chức năng đã hoàn thành.
 - Baseline hiện tại là hồi quy tuyến tính theo timestamp, không có feature thời tiết, không có khoảng tin cậy; có thể kém hơn giữ giá trị cuối. Mỗi lần huấn luyện cần ít nhất 60 điểm hợp lệ, trải dài 3h, điểm mới nhất không quá 30 phút. Dùng tối đa 50.000 điểm trong 7 ngày gần nhất và lưu chính xác khoảng được dùng. Không coi MAE thấp trên một lần test là kiểm chứng ngoài thực tế.
 - Cảnh báo web chưa gửi thêm Zalo. Rule Chain trên ThingsBoard vẫn hoạt động độc lập. Còi ở ESP32 được xử lý tại mạch.
+
+## Mở trên điện thoại (cùng Wi-Fi) với mã PIN
+
+Mặc định web chỉ mở được trên chính máy chạy server. Để mở trên điện thoại:
+
+1. Điện thoại và máy tính dùng **cùng một mạng Wi-Fi**.
+2. Sửa file `.env` trên máy tính (nếu chưa có thì sao chép từ `.env.example`):
+
+   ```dotenv
+   HOST=0.0.0.0
+   APP_PIN=MA_PIN_6_DEN_12_CHU_SO
+   ```
+
+   Thiếu `APP_PIN` hoặc PIN sai định dạng thì server **từ chối khởi động**, để không ai cùng Wi-Fi bật/tắt bơm, quạt khi chưa có mật khẩu.
+3. Chạy `npm start`. Terminal in thêm dòng `Điện thoại cùng Wi-Fi: http://192.168.x.x:3000`.
+4. Lần đầu, Windows có thể hỏi cho Node.js truy cập mạng: chọn **Private networks** (mạng riêng), không chọn Public.
+5. Mở địa chỉ đó trên trình duyệt điện thoại, nhập mã PIN. Thiết bị giữ đăng nhập theo `PIN_SESSION_DAYS` (mặc định 7 ngày); khởi động lại server thì phải nhập lại.
+
+Bảo mật: sai PIN 5 lần trong 10 phút sẽ khoá địa chỉ đó 10 phút. Web chỉ nhận địa chỉ `localhost` hoặc IP của chính máy tính. Kết nối trong LAN là HTTP thường (không mã hoá), chỉ dùng trong Wi-Fi tin cậy, **không** mở cổng ra Internet. Máy chạy server được miễn PIN, trừ khi đặt `PIN_ON_LOCALHOST=1`.
 
 ## Cấu hình ESP32-CAM
 
