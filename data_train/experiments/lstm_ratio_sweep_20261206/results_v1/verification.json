@@ -1,0 +1,13 @@
+{
+  "all_checks_passed": true,
+  "score_rows_recomputed": 224,
+  "checkpoint_domain_predictions_reproduced": 216,
+  "checkpoint_hashes_verified": 54,
+  "source_unchanged": true,
+  "train_validation_test_synthetic_backgrounds_disjoint": true,
+  "input_target_coherence": true,
+  "all_runs_60_epochs_equal_steps": true,
+  "knee_from_validation_only_reproduced": true,
+  "verification_type": "local self-verification; no independent agent review",
+  "script_sha256": "6af198cdbc18c5ed637919826105bcc162a3a83c6503c3cf9dc97053b3b21c2d"
+}

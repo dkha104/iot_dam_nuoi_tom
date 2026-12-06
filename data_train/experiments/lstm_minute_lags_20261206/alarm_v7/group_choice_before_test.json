@@ -1,0 +1,111 @@
+{
+  "selected": {
+    "arm": "none",
+    "strict_seeds": 0,
+    "mean_value": 0.33301245761644366,
+    "mean_recall": 0.806998939554613,
+    "mean_macro_fpr": 0.14181725237209464
+  },
+  "all_arms": [
+    {
+      "arm": "none",
+      "strict_seeds": 0,
+      "mean_value": 0.33301245761644366,
+      "mean_recall": 0.806998939554613,
+      "mean_macro_fpr": 0.14181725237209464
+    },
+    {
+      "arm": "all",
+      "strict_seeds": 0,
+      "mean_value": 0.3925753725824454,
+      "mean_recall": 0.8024036762106751,
+      "mean_macro_fpr": 0.16310641923903113
+    },
+    {
+      "arm": "add_slope",
+      "strict_seeds": 0,
+      "mean_value": 0.34078520556911834,
+      "mean_recall": 0.8059384941675504,
+      "mean_macro_fpr": 0.14759873302426493
+    },
+    {
+      "arm": "add_curvature",
+      "strict_seeds": 0,
+      "mean_value": 0.34225535859742146,
+      "mean_recall": 0.8087663485330504,
+      "mean_macro_fpr": 0.14490263181018867
+    },
+    {
+      "arm": "add_residual_noise",
+      "strict_seeds": 0,
+      "mean_value": 0.3454548184626986,
+      "mean_recall": 0.8024036762106751,
+      "mean_macro_fpr": 0.14828496067124092
+    },
+    {
+      "arm": "add_peak_turn",
+      "strict_seeds": 0,
+      "mean_value": 0.3969387950484459,
+      "mean_recall": 0.8016967126193002,
+      "mean_macro_fpr": 0.164539334046385
+    },
+    {
+      "arm": "add_persistence",
+      "strict_seeds": 0,
+      "mean_value": 0.4419182403979019,
+      "mean_recall": 0.8009897490279251,
+      "mean_macro_fpr": 0.17572965840849183
+    },
+    {
+      "arm": "add_sensor_quality",
+      "strict_seeds": 0,
+      "mean_value": 0.39022248282747934,
+      "mean_recall": 0.8059384941675504,
+      "mean_macro_fpr": 0.16474972138673535
+    },
+    {
+      "arm": "drop_slope",
+      "strict_seeds": 0,
+      "mean_value": 0.3942907373421083,
+      "mean_recall": 0.7981618946624249,
+      "mean_macro_fpr": 0.16216381577716868
+    },
+    {
+      "arm": "drop_curvature",
+      "strict_seeds": 0,
+      "mean_value": 0.41863636613672384,
+      "mean_recall": 0.7971014492753623,
+      "mean_macro_fpr": 0.16616364223939425
+    },
+    {
+      "arm": "drop_residual_noise",
+      "strict_seeds": 0,
+      "mean_value": 0.3805383336083776,
+      "mean_recall": 0.8006362672322375,
+      "mean_macro_fpr": 0.1542025881919499
+    },
+    {
+      "arm": "drop_peak_turn",
+      "strict_seeds": 0,
+      "mean_value": 0.40762608282223406,
+      "mean_recall": 0.8016967126193001,
+      "mean_macro_fpr": 0.1583504714016453
+    },
+    {
+      "arm": "drop_persistence",
+      "strict_seeds": 0,
+      "mean_value": 0.4021559006559667,
+      "mean_recall": 0.8041710851891128,
+      "mean_macro_fpr": 0.16761152603137194
+    },
+    {
+      "arm": "drop_sensor_quality",
+      "strict_seeds": 0,
+      "mean_value": 0.4707276079034166,
+      "mean_recall": 0.8020501944149876,
+      "mean_macro_fpr": 0.165326240870078
+    }
+  ],
+  "qualified_all_seeds": false,
+  "rule": "maximize strict seed count, then minimize mean validation objective"
+}

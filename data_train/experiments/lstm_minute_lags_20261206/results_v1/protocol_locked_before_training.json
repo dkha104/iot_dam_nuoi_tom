@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "real_only": {
+      "lags": [
+        5,
+        15
+      ],
+      "pool": null,
+      "penalty": 0.0
+    },
+    "ordinary_5_15": {
+      "lags": [
+        5,
+        15
+      ],
+      "pool": "ordinary",
+      "penalty": 0.0
+    },
+    "hard_5_15_mse": {
+      "lags": [
+        5,
+        15
+      ],
+      "pool": "enhanced",
+      "penalty": 0.0
+    },
+    "lags_5_15": {
+      "lags": [
+        5,
+        15
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    },
+    "lags_1": {
+      "lags": [
+        1
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    },
+    "lags_2": {
+      "lags": [
+        2
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    },
+    "lags_3": {
+      "lags": [
+        3
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    },
+    "lags_30": {
+      "lags": [
+        30
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    },
+    "lags_1_2_3": {
+      "lags": [
+        1,
+        2,
+        3
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    },
+    "lags_1_2_3_30": {
+      "lags": [
+        1,
+        2,
+        3,
+        30
+      ],
+      "pool": "enhanced",
+      "penalty": 0.1
+    }
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 60,
+  "lstm_hidden": 32,
+  "input_slots": 8,
+  "threshold_C_at_15min": 0.5,
+  "synthetic_ratio": 0.25,
+  "feature_scale_C": 0.5,
+  "strict_gate": "every real horizon MAE <= real-only reference; real FPR <= reference; core recall >= .8; core FPR <= .1; hard FPR <= .1",
+  "diagnostic_score": "1-core recall + core FPR + hard FPR + .1*mean(real horizon MAE/reference)",
+  "negative_penalty": "lambda .1, negative weight3/positive weight1, weight-normalized BCE of (predicted delta15-.5)/.1",
+  "native_minute_targets": true,
+  "test_calendar_previously_explored": true,
+  "test_evaluated_only_after_selection": true,
+  "no_integration": true,
+  "sha256": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\run_minute.py": "0056dc63f4f3495ca2598c6104d68e3f4139680ac994a2f3555952f63b7e2de4",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\minute_core.py": "366f7fa93acf9b92e1927d2bf2bb56d365e13a1e3d4cabbdf760eada7760fdc9",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\PLAN.md": "1e825f03711ff374565ffcf04e425425b347d4cea64bc03145c8afca401dfd18",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\pond_iot_2023_raw.csv": "ac69aff715a31f3f35439247b02d9e7bf95e409652bf88e5f15329c6effb9dba"
+  },
+  "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.8.0+cpu"
+}

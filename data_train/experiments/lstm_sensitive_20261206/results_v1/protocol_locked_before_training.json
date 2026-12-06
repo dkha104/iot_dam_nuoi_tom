@@ -1,0 +1,61 @@
+{
+  "variants": {
+    "original_mse": {
+      "relative": false,
+      "event_weight": 0.0
+    },
+    "relative_mse": {
+      "relative": true,
+      "event_weight": 0.0
+    },
+    "relative_event01": {
+      "relative": true,
+      "event_weight": 0.1
+    },
+    "relative_event03": {
+      "relative": true,
+      "event_weight": 0.3
+    }
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "ratio_percent_of_real": 25,
+  "epochs": 60,
+  "batch": 128,
+  "lookback_minutes": 360,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "event_definition": "actual and numerical predicted future rise >= 0.5 C at +15min; unchanged",
+  "normal_reference_mae_per_horizon": [
+    0.0368998682197751,
+    0.0541155301368421,
+    0.0987904415736862
+  ],
+  "normal_reference_fpr": 0.0,
+  "strict_gate": "Each real-validation horizon MAE <= reference; real FPR <= reference; synthetic FPR <= .10",
+  "strict_ranking": "max F2, then min synthetic MAE, then min real MAE",
+  "sensitivity_score": "1-recall + synthetic FPR + 0.1*mean(real MAE per horizon / reference)",
+  "loss": "physical MSE/train_std^2 + lambda*BCEWithLogits((pred_delta15-.5)/.1, actual_delta15>=.5), pos_weight=2",
+  "feature_scale_C": 0.5,
+  "optimizer": "Adam lr .001 weight_decay .0001 clip 1",
+  "test_is_reused_exploratory": true,
+  "independent_test_claim": false,
+  "no_integration": true,
+  "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.8.0+cpu",
+  "sha256": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_sensitive_20261206\\run_sensitive.py": "7ab239291f5b19a44a262c6ca411212ce80f600b4d7652231f10d9bf570f2f64",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_sensitive_20261206\\sensitive_core.py": "7e8de747896ab10cba24c1ddd730da05a98bc845b7fe8ca6467a86390746a547",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_sensitive_20261206\\PLAN.md": "2884a8fe55e232ec880580b55ec51ef339a763411795bb62e9fb897c7e1fd60f",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\prepared\\aquaponic_20261206_01\\dataset_v1\\artifact_manifest.json": "5d60a73bde26086b0f1302acc498d0bba455f06b191e843810a712b525b62ffa",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_ratio_sweep_20261206\\results_v1\\synthetic_train_pool.npz": "edf12755e37995e3e8c00b4667dbd2e104e209abc0ad8690de4e70dbeed6ec92",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_ratio_sweep_20261206\\results_v1\\synthetic_validation.npz": "a31b2e1994d5797aee51bca6716419b48580d2dd52b53d85920b778efcaeec55",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_ratio_sweep_20261206\\results_v1\\metrics_mean.csv": "d09aae12ac46488ebcf9b57349568ab5c4e4aa1d0b9f28875ca529bb4fd9c830"
+  }
+}

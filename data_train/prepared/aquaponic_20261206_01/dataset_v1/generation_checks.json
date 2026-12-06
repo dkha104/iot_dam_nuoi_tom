@@ -1,0 +1,11 @@
+{
+  "raw_hash_unchanged": true,
+  "filtered_hash_unchanged": true,
+  "filtered_is_exact_subset": true,
+  "no_interpolation": true,
+  "synthetic_samples_created": 0,
+  "models_trained": 0,
+  "classification_labels_created": 0,
+  "full_grid_step_5min": true,
+  "notes": "Independent saved-file verification is required in addition to these generation-time assertions."
+}

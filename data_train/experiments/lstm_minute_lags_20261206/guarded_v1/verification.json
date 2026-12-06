@@ -1,0 +1,12 @@
+{
+  "all_checks_passed": true,
+  "checkpoint_metric_groups_reproduced": 54,
+  "checkpoint_hashes_verified": 9,
+  "inactive_window_predictions_exactly_preserved": 11574,
+  "single_lstm_verified": true,
+  "frozen_weights_bitwise_unchanged": true,
+  "future_event_threshold_still_05C": true,
+  "paired_teacher_strict_gate_verified": true,
+  "review": "local self-verification",
+  "verification_script_sha256": "3b65ea41595a580c79ea0f0dfc7a1f6a3af53019ee252053fb183cbbf7e9bd49"
+}

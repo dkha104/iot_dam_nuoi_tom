@@ -1,0 +1,22 @@
+{
+  "BAO_CAO_TONG_HOP.txt": {
+    "sha256": "b024a3898274c25b6f7369fb8f723dfa8dee3dcff5d6174d187c331280f65f86",
+    "bytes": 8513
+  },
+  "final_comparison.csv": {
+    "sha256": "fcdde2dcc173a10ab874f43b039df62fefff992d2986de3964a7299808b4b1c4",
+    "bytes": 1455
+  },
+  "final_comparison.png": {
+    "sha256": "917f77cf3579831b519383df7cbec445183cd5025f85c5ca6c7685733b128022",
+    "bytes": 101249
+  },
+  "MODEL_CARD.txt": {
+    "sha256": "028020c2660955718b1df08c7a4675c416cf77b2c0decea0a714833057ef66a4",
+    "bytes": 1369
+  },
+  "selected_model.json": {
+    "sha256": "67c968b892cffb9ac962d162066b48572eb1575afa97fc0d1df0e06bce28a2e9",
+    "bytes": 851
+  }
+}

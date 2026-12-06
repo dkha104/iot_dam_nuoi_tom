@@ -8,6 +8,7 @@ import {pipeline} from 'node:stream/promises';
 import {openStore,seedDemo} from './database.js';
 import {METRICS,measurement,candidates,validateSettings,trainBaseline} from './domain.js';
 import {ThingsBoard} from './thingsboard.js';
+import {createForecastService} from './forecast.js';
 import {groupMeasurementSessions, SESSION_GAP_MS, SESSION_LOOKBACK_MS, SESSION_POINT_LIMIT} from './sessions.js';
 // Mở cho điện thoại cùng Wi-Fi + mã PIN (xem giải thích trong src/access.js).
 import {HOST,lanMode,pinEnabled,hostAllowed,lanAddresses,pinRequired,authenticated,login,logout} from './access.js';
@@ -15,6 +16,7 @@ import {HOST,lanMode,pinEnabled,hostAllowed,lanAddresses,pinRequired,authenticat
 const root=fileURLToPath(new URL('..',import.meta.url)), mode=process.env.APP_MODE||'demo';
 if(!['demo','live'].includes(mode))throw new Error('APP_MODE phải là demo hoặc live.');
 const store=await openStore();
+const temperatureForecast=createForecastService(store);
 const tb=mode==='live'?new ThingsBoard(store):null;
 if(mode==='demo')await seedDemo(store);
 const token=randomBytes(32).toString('hex');
@@ -87,6 +89,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.method!=='GET' && (req.headers['x-app-token']!==token || (req.headers.origin && req.headers.origin!==url.origin)))fail('Phiên thao tác không hợp lệ. Tải lại trang.',403);
     if(path==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',logout(req));return json(res,200,{ok:true});}
     if(path==='/api/state'&&req.method==='GET')return json(res,200,{...await state(),auth:{pin:needPin}});
+    if(path==='/api/forecast/temp'&&req.method==='GET')return json(res,200,{...await temperatureForecast(),source:mode});
     if(path==='/api/sessions'&&req.method==='GET'){
       const metric=url.searchParams.get('metric')||'temp';
       if(!Object.hasOwn(METRICS,metric)||!METRICS[metric].forecast)fail('Chỉ số không hỗ trợ xem đợt đo.');

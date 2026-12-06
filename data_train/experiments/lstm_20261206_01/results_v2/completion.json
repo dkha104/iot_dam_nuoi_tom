@@ -1,0 +1,16 @@
+{
+  "selected_lookbacks": {
+    "temperature": 360,
+    "ph": 180
+  },
+  "training_runs": 24,
+  "prepared_files_unchanged": true,
+  "elapsed_seconds": 17.7666355,
+  "no_system_integration": true,
+  "trained_metrics": [
+    "temperature",
+    "ph"
+  ],
+  "synthetic_only_for_temperature": true,
+  "test_evaluation_completed": true
+}

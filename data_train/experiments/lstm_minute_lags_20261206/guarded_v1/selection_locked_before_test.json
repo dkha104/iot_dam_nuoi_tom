@@ -1,0 +1,74 @@
+{
+  "strict_selected": null,
+  "diagnostic_selected": {
+    "gate": 0.2,
+    "policy": "diagnostic",
+    "mean_score": 0.5254556860444749,
+    "core_recall": 0.68,
+    "core_fpr": 0.10404624277456648,
+    "hard_fpr": 0.0014094432699083862,
+    "real_mae": 0.03439394453755281,
+    "rank": [
+      -0.7172953391466154,
+      0.5528624904024116,
+      0.03439394453755281
+    ]
+  },
+  "strict_candidates": [],
+  "diagnostic_candidates": [
+    {
+      "gate": 0.1,
+      "policy": "diagnostic",
+      "mean_score": 0.5370748376088831,
+      "core_recall": 0.668888888888889,
+      "core_fpr": 0.09633911368015415,
+      "hard_fpr": 0.0014094432699083862,
+      "real_mae": 0.03695463736571979,
+      "rank": [
+        -0.7078242181087261,
+        0.5314753440335402,
+        0.03695463736571979
+      ]
+    },
+    {
+      "gate": 0.15,
+      "policy": "diagnostic",
+      "mean_score": 0.5345290653544451,
+      "core_recall": 0.6677777777777778,
+      "core_fpr": 0.10019267822736032,
+      "hard_fpr": 0.0021141649048625794,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.7065387132894086,
+        0.5454406043803829,
+        0.03439394453755281
+      ]
+    },
+    {
+      "gate": 0.2,
+      "policy": "diagnostic",
+      "mean_score": 0.5254556860444749,
+      "core_recall": 0.68,
+      "core_fpr": 0.10404624277456648,
+      "hard_fpr": 0.0014094432699083862,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.7172953391466154,
+        0.5528624904024116,
+        0.03439394453755281
+      ]
+    }
+  ],
+  "test_evaluated_for_selection": false,
+  "model_sha256": {
+    "models/gate10_seed17/diagnostic.pt": "29ca5a609320c4cbf5a53f25c0b0806e79f30eb0d936cda56540185bd028e84a",
+    "models/gate10_seed29/diagnostic.pt": "8a16b4f29b253c0be01060ae88dc84e0e67a2e37138bb06dc7163be380a0b4d5",
+    "models/gate10_seed43/diagnostic.pt": "b91453c587b96557e81202334aeb37edf0dc187057413242ecf2dad4020d9cac",
+    "models/gate15_seed17/diagnostic.pt": "e6122b75fa2a59233474c2445f2d002cc4a78b307e0de9ae79f4f2f7d674d9d5",
+    "models/gate15_seed29/diagnostic.pt": "0b2f1b010cde5fa9ffa502cd9da45b05146a32a243da03cf66adb7a7f49a84c3",
+    "models/gate15_seed43/diagnostic.pt": "762a6b35b5dbe911f372b5cef7fd4c231bfef9d6b8cf0911a4f51fe30b4cba28",
+    "models/gate20_seed17/diagnostic.pt": "1bf9518f9328db2797acb32231033687b7f2d597bd528694244fc538bf97ce94",
+    "models/gate20_seed29/diagnostic.pt": "264f17ba6c7f01326f9a5af1c1136625e1a1029e1f63379578402c3ab98a0a41",
+    "models/gate20_seed43/diagnostic.pt": "86d788719f35cf33b01929fca9672aea72ca79a27f0d9100c02b2078c648dd97"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "fits": 30,
+  "checkpoints": 57,
+  "epochs_each": 60,
+  "elapsed_seconds": 475.3954078,
+  "data_and_raw_unchanged": true,
+  "no_integration": true
+}

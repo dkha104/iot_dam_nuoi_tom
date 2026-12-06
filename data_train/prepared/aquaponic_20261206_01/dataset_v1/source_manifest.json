@@ -1,0 +1,17 @@
+{
+  "files": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\pond_iot_2023_raw.csv": "ac69aff715a31f3f35439247b02d9e7bf95e409652bf88e5f15329c6effb9dba",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\pond_iot_2023.csv": "ea2a2569107912f151141bcad67a39c41c25b9b4ddca775d40346d66e39f2c07"
+  },
+  "source_type": "real_sensor_readings",
+  "dataset": "Aquaponic Fish Pond, Boby Siswanto",
+  "mendeley": "https://data.mendeley.com/datasets/yd36bx6f8f/2",
+  "kaggle": "https://www.kaggle.com/datasets/bobsis/small-aquaculture-fishpond",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_files_modified": false,
+  "python": "3.12.14",
+  "pandas": "3.0.1",
+  "numpy": "2.3.5",
+  "preparer_sha256": "0674b80f08796a326290ed9be60434ef13844b478ce29022f7ee649c3cae52fe"
+}

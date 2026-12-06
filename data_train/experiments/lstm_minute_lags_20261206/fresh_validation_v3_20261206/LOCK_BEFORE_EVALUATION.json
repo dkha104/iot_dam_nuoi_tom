@@ -1,0 +1,48 @@
+{
+  "seed": 782196431,
+  "cases_per_family": 400,
+  "families": [
+    "natural_diurnal",
+    "natural_gate_crossing",
+    "sensor_spike",
+    "sensor_drift",
+    "sensor_stuck",
+    "sigmoid_heating",
+    "two_stage_heating",
+    "oscillating_heating",
+    "early_onset",
+    "unobservable_future_onset"
+  ],
+  "gate": 0.15,
+  "event_threshold": 0.5,
+  "horizons": [
+    15,
+    30,
+    60
+  ],
+  "criteria": {
+    "recall_min": 0.8,
+    "fpr_max": 0.1,
+    "normal_mae_no_worse_than_teacher": true
+  },
+  "no_training_or_selection": true,
+  "synthetic_backgrounds_independent": true,
+  "physical_truth_labels": true,
+  "no_real_world_validation": true,
+  "sha256": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3_core.py": "542c9226cc30b62b7544ca96b6df25c9f12028ec797fef483148b6391cb66b1f",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\minute_core.py": "366f7fa93acf9b92e1927d2bf2bb56d365e13a1e3d4cabbdf760eada7760fdc9",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\evaluate_v3_fresh.py": "973f8d4d977e8b164b0c3fd283cbb5fd918e8045555e89fad81959265a67e6da",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\protocol_locked_before_training.json": "3d651f9407fa3c2fb6b7b73a8877c927fdb4eb551b774c2c4de56ad2ad55f6a4",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\selection_locked_before_test.json": "1a70c809f5987d17317086bbeda88d62f18c98950a43b69e6b92303fff2f6766",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed17\\strict.pt": "a991ecd48188321fb493f5ea4c6ce5aa317b7247710dbda73f4c702aa99105d0",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed17\\strict.pt": "4b82be35677067e704f5f12268db7192d1932f45807755836bad4db4abfd7516",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\results_v1\\models\\real_only_seed17\\normal.pt": "c57e55118257b0cbda0941291ed27879cb1e0370c30a89e201061350ae29a168",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed29\\strict.pt": "a489b7fd112ce99f4428f4a7e66778bb6e9ed87103aa7c56a6cd4278a0ed171d",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed29\\strict.pt": "bc39c343e29b3c2305b9d6983283158e6076f516aef85bd8515b5d707fa43abe",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\results_v1\\models\\real_only_seed29\\normal.pt": "503d6bca05cb8aba916a57005f884835c383c80be039fa1ecff9aa7ee7895181",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed43\\strict.pt": "0566aeef805f0a200633512b32b6a31f3c7202e94d1dd4f9de4077383c43c7ae",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed43\\strict.pt": "2229bb8dfb0616bc77cdfd9cedf5068121e89c78498b127975b57762d637f035",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\results_v1\\models\\real_only_seed43\\normal.pt": "dcf297e9d5e17dc1bcfbbac8e3d0bd98bdaec02e500340319ea5a991acfaeb3e"
+  }
+}

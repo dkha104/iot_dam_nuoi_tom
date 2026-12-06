@@ -1,0 +1,29 @@
+{
+  "temperature": {
+    "scaler_train_only": true,
+    "all_X_y_match_saved_series": true,
+    "no_gap_or_quarantine_bridge": true,
+    "no_shared_source_bins_across_splits": true,
+    "unique_used_bins": {
+      "train": 6042,
+      "validation": 797,
+      "test": 575
+    }
+  },
+  "ph": {
+    "scaler_train_only": true,
+    "all_X_y_match_saved_series": true,
+    "no_gap_or_quarantine_bridge": true,
+    "no_shared_source_bins_across_splits": true,
+    "unique_used_bins": {
+      "train": 4869,
+      "validation": 289,
+      "test": 229
+    }
+  },
+  "checked_window_instances": 25093,
+  "arrays_checked": 18,
+  "artifact_checksums_match": true,
+  "original_source_files_unchanged": true,
+  "all_checks_passed": true
+}

@@ -1,0 +1,23 @@
+{
+  "qualified_for_promotion": false,
+  "validation_strict_seeds": [
+    17,
+    43
+  ],
+  "diagnostic_seed": [
+    29
+  ],
+  "normal_historical_exact": true,
+  "new_diurnal_exact": true,
+  "normal_gate_crossing_seed29_mae15_teacher": 0.210271,
+  "normal_gate_crossing_seed29_mae15_v5": 0.219935,
+  "limitations": [
+    "Saturation recall falls to 47.39 percent",
+    "Early onset recall 62.13 percent",
+    "Turnaround FPR remains 26.12 percent",
+    "Novel logistic decay FPR 16.62 percent",
+    "Mean across seeds includes one diagnostic checkpoint; no ensemble or seed cherry-picking"
+  ],
+  "no_integration": true,
+  "no_post_test_training": true
+}

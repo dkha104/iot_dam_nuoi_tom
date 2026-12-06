@@ -1,0 +1,15 @@
+{
+  "promote": false,
+  "scope": "alarm branch input reductions; frozen V5 regression unchanged",
+  "validation_selected_arm": "lag3_15_30_combo",
+  "strict_qualified_all_seeds": false,
+  "test_recall": 0.8013130615065652,
+  "test_macro_fpr": 0.2507089795564328,
+  "test_pooled_fpr": 0.1397565625458278,
+  "all_7840_forecasts_exact_V5": true,
+  "historical_real_test_alarm_fpr": 0,
+  "diurnal_alarm_fpr_selected": 0.0125,
+  "no_integration": true,
+  "no_post_test_reselection": true,
+  "finding": "Reduced first-order lag sets produce small tradeoffs; combined curvature/noise features do not consistently improve alarms; no configuration meets the predeclared target."
+}

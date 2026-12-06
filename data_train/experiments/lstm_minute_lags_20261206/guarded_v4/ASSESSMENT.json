@@ -1,0 +1,13 @@
+{
+  "candidate": "V4",
+  "promote": false,
+  "reason": "Novel-family false positives remain high and synthetic normal diurnal MAE degrades despite exact preservation on historical real normal windows.",
+  "no_integration": true,
+  "test_used_to_retrain": false,
+  "next_development_focus": [
+    "balanced near-threshold negatives",
+    "rise saturation and reversal",
+    "normal gate false activations"
+  ],
+  "manifest_verified_files": 17
+}

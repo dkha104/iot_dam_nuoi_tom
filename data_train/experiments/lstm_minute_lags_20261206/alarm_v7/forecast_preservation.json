@@ -1,0 +1,212 @@
+[
+  {
+    "seed": 17,
+    "arm": "none",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "all",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "add_slope",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "add_curvature",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "add_residual_noise",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "add_peak_turn",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "add_persistence",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "add_sensor_quality",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "drop_slope",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "drop_curvature",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "drop_residual_noise",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "drop_peak_turn",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "drop_persistence",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "drop_sensor_quality",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "none",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "all",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "add_slope",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "add_curvature",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "add_residual_noise",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "add_peak_turn",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "add_persistence",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "add_sensor_quality",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "drop_slope",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "drop_curvature",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "drop_residual_noise",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "drop_peak_turn",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "drop_persistence",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "drop_sensor_quality",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "none",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "all",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "add_slope",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "add_curvature",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "add_residual_noise",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "add_peak_turn",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "add_persistence",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "add_sensor_quality",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "drop_slope",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "drop_curvature",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "drop_residual_noise",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "drop_peak_turn",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "drop_persistence",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "drop_sensor_quality",
+    "all_test_forecasts_exact": true
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "ratios_percent_of_real": [
+    0,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 60,
+  "lookback_minutes": 360,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "architecture": "unidirectional LSTM(1,32) -> Linear(32,3) + last observed standardized value",
+  "loss": "MSE standardized; no extra event weighting",
+  "optimizer": "Adam lr .001, weight_decay .0001, clip 1, batch 128",
+  "selection_policies": [
+    "normal",
+    "balanced"
+  ],
+  "balanced_selection_formula": "0.5*(real_validation_MAE/real_persistence_MAE + synthetic_validation_MAE/synthetic_persistence_MAE)",
+  "equal_budget": "N_real randomly shuffled combined-pool samples per epoch, 60 epochs for every ratio and seed",
+  "knee": "Pareto real/synthetic MAE; normalized positive interior chord distance >= .05; no clear knee otherwise",
+  "normal_protection": "Each horizon validation mean MAE <= ratio0 and normal FPR <= ratio0. Separate +5% sensitivity, not deployment approval.",
+  "synthetic_seeds": {
+    "train": 20261209,
+    "validation": 20261210,
+    "test": 20261207
+  },
+  "synthetic_parameters": {
+    "architecture": "unidirectional LSTM(1,32) -> Linear(32,3) + last observed standardized value",
+    "hidden_size": 32,
+    "layers": 1,
+    "dropout": 0.0,
+    "loss": "MSE_standardized",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 60,
+    "patience": 10,
+    "min_delta_original_units": 1e-05,
+    "gradient_clip": 1.0,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "lookbacks_minutes": [
+      60,
+      180,
+      360
+    ],
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "augmentation_ratios_vs_real_count": [
+      0.1,
+      0.25
+    ],
+    "synthetic_train_seed": 20261206,
+    "synthetic_stress_seed": 20261207,
+    "synthetic_train_rates_degC_per_15min": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "synthetic_stress_rates_degC_per_15min": [
+      0.35,
+      0.75,
+      0.9
+    ],
+    "synthetic_train_rise_steps": [
+      6,
+      9,
+      12
+    ],
+    "synthetic_stress_rise_steps": [
+      7,
+      10,
+      13
+    ],
+    "profiles": [
+      "rise_hold",
+      "accelerating_hold",
+      "rise_recover"
+    ],
+    "synthetic_assumption": "Hypothetical additive temperature perturbations; onset already visible 10-30 min before forecast. Not validated pond thermodynamics or prediction of an unseen external intervention.",
+    "selection": "Mean validation MAE across 3 horizons and 3 seeds; identical common validation origins across lookbacks. Each checkpoint selected by that real validation MAE only.",
+    "augmentation_selection": "Freeze real-only selected lookback; same architecture, initialization seeds, scaler, validation origins and maximum optimizer-step budget for A/B/C. No refit of scaler.",
+    "epoch_sampling": "Shuffle combined pool; take N_real examples per epoch without replacement, thus equal steps per epoch for A/B/C. Synthetic pool ratio is relative to N_real, not final total.",
+    "baseline_linear": "OLS on last 12 points (1 hour), extrapolate +3,+6,+12 five-minute steps",
+    "baseline_persistence": "Last observed value at all three horizons",
+    "test_policy": "Load test arrays only after model/checkpoint/lookback selection is locked. Report real test and hypothetical stress test separately; do not tune on either.",
+    "validation_bias": "Prepared quality gates select clean intervals retrospectively. Test errors are conditional on that selection, not accuracy across excluded pH events.",
+    "device": "cpu",
+    "torch_threads": 4
+  },
+  "test_status": "Chronological test reused from earlier experiment; exploratory, not untouched validation of the new approach.",
+  "quality_selection": "Inherited retrospective quality masks and previous 360-minute choice; errors conditional on selected clean intervals.",
+  "sha256": {
+    "run_sweep.py": "45209b593d9af7b913a3d518e95cf6ede52fa843b7021fec754fa518ab51f211",
+    "sweep_math.py": "6e57cb939e6fb1a76b984b3355a1105a059138dc06512f14411bfebcc4cb81e9",
+    "PLAN.md": "b17728faa9a5a925977b81b7becf9c3c7f6e690fcc17ee09459a2bea34c789de",
+    "artifact_manifest.json": "5d60a73bde26086b0f1302acc498d0bba455f06b191e843810a712b525b62ffa",
+    "run_experiment_v2.py": "6cb9f25860b52beb2489ff4ba9eff46e03979d525d31f7316e7b3bf6baab0e2d"
+  },
+  "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3"
+}

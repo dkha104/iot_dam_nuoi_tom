@@ -1,4 +1,5 @@
 import {ICONS} from './icons.js';
+import './lstm.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // Vẽ icon Lucide từ public/icons.js; cls dùng để ẩn/hiện icon theo giao diện sáng/tối.
 const icon=(name,size=18,cls='')=>`<svg${cls?` class="${cls}"`:''} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.grid}</svg>`;

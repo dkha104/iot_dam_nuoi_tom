@@ -1,0 +1,22 @@
+{
+  "label": "temperature_real_L60",
+  "seed": 43,
+  "best_epoch": 8,
+  "epochs_run": 18,
+  "validation_mae": 0.06536672012341538,
+  "train_pool_samples": 5145,
+  "examples_per_epoch": 5145,
+  "optimizer_steps_per_epoch": 41,
+  "elapsed_seconds": 1.3242211,
+  "parameter_count": 4579,
+  "scaler": {
+    "mean": 24.10203205128205,
+    "std": 0.8823940942957001,
+    "count": 7020,
+    "ddof": 0,
+    "fit_partition": "train",
+    "clip": false
+  },
+  "lookback_points": 12,
+  "architecture": "unidirectional LSTM(1,32) -> Linear(32,3) + last observed standardized value"
+}

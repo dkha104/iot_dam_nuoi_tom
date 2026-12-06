@@ -1,0 +1,22 @@
+{
+  "label": "ph_real_L180",
+  "seed": 29,
+  "best_epoch": 16,
+  "epochs_run": 26,
+  "validation_mae": 0.15378466010653358,
+  "train_pool_samples": 3049,
+  "examples_per_epoch": 3049,
+  "optimizer_steps_per_epoch": 24,
+  "elapsed_seconds": 2.6892209000000022,
+  "parameter_count": 4579,
+  "scaler": {
+    "mean": 7.8838730616660655,
+    "std": 1.0365140220523703,
+    "count": 5546,
+    "ddof": 0,
+    "fit_partition": "train",
+    "clip": false
+  },
+  "lookback_points": 36,
+  "architecture": "unidirectional LSTM(1,32) -> Linear(32,3) + last observed standardized value"
+}

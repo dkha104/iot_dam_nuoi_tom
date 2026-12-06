@@ -1,0 +1,35 @@
+{
+  "version": "conservative-review-v1",
+  "cadence_minutes": 5,
+  "minimum_observed_minutes_per_bin": 4,
+  "ph_context_review_below": 6.0,
+  "ph_context_review_above": 10.0,
+  "ph_instrument_screen_range": [
+    0.0,
+    14.0
+  ],
+  "ph_within_minute_spread_median_review_above": 2.0,
+  "ph_absolute_change_15min_review_at_least": 1.0,
+  "ph_absolute_change_15min_informational_at_least": 0.5,
+  "ph_review_before_minutes": 15,
+  "ph_review_after_minutes": 30,
+  "temperature_within_minute_spread_review_at_least": 0.5,
+  "lookback_minutes": [
+    60,
+    180,
+    360
+  ],
+  "horizon_minutes": [
+    15,
+    30,
+    60
+  ],
+  "split_time_grid_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "interpretation": "Review thresholds are explicit conservative screening assumptions, NOT pond safety limits or confirmed sensor-fault labels. Values outside 6.5-8.5 are not universally rejected. No interpolation, clipping, synthetic rows or model training.",
+  "causality": "Values use only samples in the completed bin. Quality quarantine includes retrospective context and is OFFLINE sample selection, never an online predictor feature. Future online quality checks must be designed separately.",
+  "evaluation_limit": "Accepted means a candidate for the initial forecasting experiment, not verified environmental ground truth. Metrics on accepted test windows will be conditional on this selection; do not generalize them to quarantined events."
+}

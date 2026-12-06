@@ -1,0 +1,21 @@
+# Sensitivity improvement experiment
+
+User request: improve sensitivity of the single LSTM, continuing offline work. Preserve live app, all data, prior experiments and environments. No integration or deletion. User already chose the single-model approach; execute the authorized experiment without another approval gate.
+
+Goal: improve numerical +15-minute rapid-rise recall without hiding losses in normal forecasts or false positives. Threshold remains actual/predicted rise >=0.5 C over 15 minutes. This is future-rise prediction after an onset is visible, not prediction of an unobserved external intervention.
+
+Protocol before training:
+- Same 25% synthetic prefix (844 windows from prior pool), 3375 real windows, 409 real and 409 synthetic validation cases. Same horizons 15/30/60 minutes and 360-minute input, same 3 seeds, 60 epochs and 3375 sampled examples per epoch. Same MSE/Adam parameters for matched controls; no altered synthetic generator or data split.
+- Four variants: original one-channel residual LSTM + MSE (matched control); relative temporal features + MSE; same relative features + threshold-consistent event penalty weight 0.1; same with weight 0.3. All have one 32-unit LSTM and one three-value forecast head. No separate event classifier or deployed multi-model router.
+- Four input features, computed only inside observed history: (T-history minus last observed T)/0.5 C, backward 5-minute difference/0.5 C, backward 15-minute difference/0.5 C, backward second difference/0.5 C. Missing first differences at the left boundary are zero. Subtracting last observed temperature is causal at forecast origin; no future targets enter inputs. Relative models output delta/0.5 C and add last observed T back for absolute forecasts.
+- Regression MSE expressed in physical C squared for all variants; divide by inherited train scaler variance to maintain old control scale. Event penalty = lambda * BCEWithLogits((predicted_delta15-0.5)/0.1, actual_delta15>=0.5), positive class weight 2.0. Smooth threshold penalty is linked to the numerical forecast, not a second reported probability. Lambda is fixed to 0, .1, .3 before training.
+- Freeze normal-quality reference to mean per-horizon real-validation MAE of prior 0% normal-policy control, plus its real FPR. Strict gate: each real-validation horizon MAE <= reference and real FPR <= reference, synthetic negative-window FPR <=10%. Choose highest synthetic F2 among qualifying checkpoints, tie by synthetic MAE then normal MAE. Also save a diagnostic sensitivity checkpoint minimizing (1-recall)+synthetic FPR+0.1*mean(real MAE/reference per horizon); this fallback is not a claim of normal protection.
+- Choose the model family before test from mean validation scores across seeds; for strict candidate require all three seeds have strict-qualified checkpoints and aggregate normal gate passes. If none qualify, report no strict winner and separately identify diagnostic fallback. Also retain best normal-MAE checkpoint for audit. No guarantee in advance that constraints can be met.
+- Test is the same previously viewed chronological real/synthetic test, explicitly exploratory; repeated adaptive validation limits claims. Do not retune after observing test. Report precision, recall, F2, real and synthetic FPR, all-horizon errors, per-seed variability. Synthetic metrics are not real-world anomaly validation.
+
+Implementation tasks:
+1. RED tests for causal relative/difference features, additive offset invariance, consistent absolute outputs, threshold penalty direction, strict gate and selection ranking. Implement and GREEN.
+2. Lock configuration and hashes, train 12 fits, retain strict (if exists), sensitivity and normal checkpoints, record selection before loading test.
+3. Independently recompute artifact metrics/forecasts, compare matched control and old 0%/25% results, make Vietnamese report/plots, inspect plots, preserve everything.
+
+Review focus: do not report classification-head recall as numerical forecast recall; no lowered threshold; undefined precision stays undefined; strict feasibility checked at each horizon; test never used to choose family. Local verification only because the prior independent-agent approval failed for exhausted workspace credits; do not bypass that block.

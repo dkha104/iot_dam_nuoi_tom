@@ -1,0 +1,105 @@
+{
+  "strict_selected": {
+    "gate": 0.15,
+    "policy": "strict",
+    "mean_score": 0.32500321130378934,
+    "core_recall": 0.8655555555555555,
+    "core_fpr": 0.09055876685934489,
+    "hard_fpr": 0.0,
+    "real_mae": 0.03439394453755281,
+    "rank": [
+      -0.8800123234608549,
+      0.4464705052553893,
+      0.03439394453755281
+    ]
+  },
+  "diagnostic_selected": {
+    "gate": 0.15,
+    "policy": "diagnostic",
+    "mean_score": 0.3176621708413616,
+    "core_recall": 0.8555555555555556,
+    "core_fpr": 0.07321772639691713,
+    "hard_fpr": 0.0,
+    "real_mae": 0.03439394453755281,
+    "rank": [
+      -0.8733724755546208,
+      0.4524754929044086,
+      0.03439394453755281
+    ]
+  },
+  "strict_candidates": [
+    {
+      "gate": 0.15,
+      "policy": "strict",
+      "mean_score": 0.32500321130378934,
+      "core_recall": 0.8655555555555555,
+      "core_fpr": 0.09055876685934489,
+      "hard_fpr": 0.0,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.8800123234608549,
+        0.4464705052553893,
+        0.03439394453755281
+      ]
+    },
+    {
+      "gate": 0.2,
+      "policy": "strict",
+      "mean_score": 0.326480411046885,
+      "core_recall": 0.8544444444444445,
+      "core_fpr": 0.08092485549132948,
+      "hard_fpr": 0.0,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.8716007796358521,
+        0.46629776169443343,
+        0.03439394453755281
+      ]
+    }
+  ],
+  "diagnostic_candidates": [
+    {
+      "gate": 0.15,
+      "policy": "diagnostic",
+      "mean_score": 0.3176621708413616,
+      "core_recall": 0.8555555555555556,
+      "core_fpr": 0.07321772639691713,
+      "hard_fpr": 0.0,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.8733724755546208,
+        0.4524754929044086,
+        0.03439394453755281
+      ]
+    },
+    {
+      "gate": 0.2,
+      "policy": "diagnostic",
+      "mean_score": 0.3256647398843931,
+      "core_recall": 0.8533333333333334,
+      "core_fpr": 0.0789980732177264,
+      "hard_fpr": 0.0,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.8708684226967242,
+        0.4686454986220994,
+        0.03439394453755281
+      ]
+    }
+  ],
+  "test_evaluated_for_selection": false,
+  "model_sha256": {
+    "models/gate15_seed17/diagnostic.pt": "41a1384a56d330978fa7cf90eede89d15eb1cfd352c7660ccd0af10a2eeed7a7",
+    "models/gate15_seed17/strict.pt": "a991ecd48188321fb493f5ea4c6ce5aa317b7247710dbda73f4c702aa99105d0",
+    "models/gate15_seed29/diagnostic.pt": "a489b7fd112ce99f4428f4a7e66778bb6e9ed87103aa7c56a6cd4278a0ed171d",
+    "models/gate15_seed29/strict.pt": "a489b7fd112ce99f4428f4a7e66778bb6e9ed87103aa7c56a6cd4278a0ed171d",
+    "models/gate15_seed43/diagnostic.pt": "f77a28d94b8ec8da451350165521e84ce54b51468663f85084e43453e200b117",
+    "models/gate15_seed43/strict.pt": "0566aeef805f0a200633512b32b6a31f3c7202e94d1dd4f9de4077383c43c7ae",
+    "models/gate20_seed17/diagnostic.pt": "115b87dd2faf5dc7cc4cf241dd3639b2e1b1710037344b0506811f5fa8c3efd1",
+    "models/gate20_seed17/strict.pt": "115b87dd2faf5dc7cc4cf241dd3639b2e1b1710037344b0506811f5fa8c3efd1",
+    "models/gate20_seed29/diagnostic.pt": "924d2ea3ebbed940a0d567cdc5631f0db3031c1de840a3245ed5e11dbbaec171",
+    "models/gate20_seed29/strict.pt": "d1218904511443df4c78a3f73a451f2352051122160e28eb249965ef3ed518b6",
+    "models/gate20_seed43/diagnostic.pt": "ece8044b7b62510c4a170030f58cca0ff13c916b71057223d038e2cdde3af7cc",
+    "models/gate20_seed43/strict.pt": "ece8044b7b62510c4a170030f58cca0ff13c916b71057223d038e2cdde3af7cc"
+  }
+}

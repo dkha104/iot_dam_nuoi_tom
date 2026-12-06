@@ -1,0 +1,13 @@
+{
+  "promote": false,
+  "validation_selected_arm": "none",
+  "all_seed_strict_qualified": false,
+  "promising_test_group": "curvature",
+  "not_selected_using_test": true,
+  "curvature_macro_fpr_reduction_pp": 0.9793,
+  "curvature_recall_change_pp": -0.5968,
+  "all_7440_forecasts_exact_V5": true,
+  "real_test_exact_teacher": true,
+  "no_integration": true,
+  "interpretation": "No stable feature-group winner established. Curvature and residual-noise signals are modest hypotheses, not proven general improvements."
+}

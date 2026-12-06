@@ -1,0 +1,71 @@
+SO SÁNH NHÁNH CẢNH BÁO V6 — 06/12/2026
+
+Đã chạy 12 lượt train (4 cấu hình x 3 seed), 35 epoch/lượt. Không train lại nhánh nhiệt độ V5, không tích hợp hệ thống. Đánh giá cùng bộ test mới sau khi khóa tất cả checkpoint/ngưỡng.
+
+Dữ liệu: train 3.600 ca mô phỏng + 1.500 cửa sổ real train; validation 2.400 mô phỏng + 473 real validation; test 6.800 mô phỏng + 240 real test. Real test là dữ liệu cũ dùng lại. 15 họ phát triển, 2 họ giữ riêng (logistic suy giảm và mũ giãn có/không quay đầu). Không có xác minh ngoài ao thật.
+
+27 đặc trưng chỉ dùng 61 phút quan sát: độ dốc/độ cong 3/5/15/30 phút, thay đổi độ dốc, MAD dư xu hướng, mức giảm/thời gian từ đỉnh/range, tỷ lệ tăng/giảm/bước nhảy/đứng giá trị. Chuẩn hóa bằng train. Không mô phỏng thiếu dữ liệu; đầu vào thiếu/NaN bị từ chối. Không có đầu phân loại nguyên nhân lỗi cảm biến.
+
+Bản head/features dùng trạng thái V5 đóng băng; uni/bi dùng bộ mã hóa cảnh báo riêng bên cạnh dự báo V5. Vì vậy uni/bi có thêm một encoder LSTM, không phải thay thế toàn bộ mô hình bằng một LSTM duy nhất. Bi20 mỗi chiều dùng hai trạng thái cuối h_n; uni32 là đối chứng ngân sách gần tương đương, không trùng tuyệt đối.
+
+Chọn ngưỡng bằng validation từ 0.10–0.95 bước0.025 và0.99. Strict: pooled recall>=80%, macro FPR<=10%, real FPR=0, diurnal FPR<=0.5%. Macro recall/FPR lấy trung bình từng họ có mẫu tương ứng, bỏ họ tác động chưa xuất hiện khi xếp hạng. Báo cáo họ đó riêng. Chọn strict trước, nếu không có mới chọn diagnostic. Không chọn lại seed/cấu hình/ngưỡng bằng test.
+
+Chất lượng dự báo: đầu cảnh báo không ghi vào nhánh nhiệt độ. Từng dự báo trên toàn bộ test đã xác nhận trùng V5 trước/sau chạy từng đầu cảnh báo. Real test vẫn khớp teacher. Đây là giữ nguyên V5, không tự sửa những hạn chế dự báo nhiệt độ của V5 trên dữ liệu mới; xem normal_regression_audit.json.
+
+Đầu ra sigmoid là điểm xác suất trong phân bố mô phỏng. Chưa hiệu chuẩn xác suất cho tần suất sự cố thực địa. Brier được lưu để đánh giá; không gọi một đầu ra 80% là xác suất ao thực 80%. Cảnh báo mới có thể khác cảnh báo suy từ dự báo nhiệt độ; lưu tỷ lệ bất đồng trong metrics_per_seed.csv.
+
+TỔNG HỢP TEST (TRUNG BÌNH 3 SEED; KHÔNG PHẢI ENSEMBLE)
+
+Cấu hình | strict validation số seed | pooled recall | macro recall | macro FPR | tham số học được
+
+Đầu cảnh báo trên biểu diễn V5 | 2/3 | 79.13% | 72.05% | 16.39% | 2113
+
+Đầu cảnh báo + đặc trưng | 0/3 | 78.64% | 69.35% | 16.42% | 2977
+
+LSTM một chiều mới + đặc trưng | 0/3 | 68.47% | 59.03% | 17.12% | 7713
+
+BiLSTM mới + đặc trưng | 0/3 | 76.48% | 68.30% | 22.84% | 7489
+
+CHI TIẾT: mỗi ô là recall / FPR; dấu — là thiếu ca dương/âm để tính, không phải0%.
+
+Kịch bản | số dương/âm mỗi seed | quy tắc V5 | head | features | uni | bi
+
+Dữ liệu thật cũ | 0/240 | — / 0.00% | — / 0.00% | — / 0.00% | — / 0.00% | — / 0.00%
+
+Dao động ngày đêm | 0/400 | — / 0.00% | — / 0.00% | — / 3.50% | — / 6.42% | — / 9.17%
+
+Tăng tự nhiên | 2/398 | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% | 16.67% / 0.50% | 0.00% / 0.59%
+
+Mới tăng 1–5 phút | 396/4 | 66.25% / 0.00% | 67.09% / 0.00% | 87.37% / 25.00% | 86.87% / 33.33% | 94.95% / 50.00%
+
+Bão hòa | 291/109 | 53.84% / 2.14% | 58.53% / 0.92% | 48.45% / 0.92% | 46.51% / 1.83% | 69.53% / 4.59%
+
+Quay đầu | 40/360 | 67.50% / 25.56% | 81.67% / 30.83% | 60.83% / 23.24% | 54.17% / 24.07% | 83.33% / 39.44%
+
+Sát ngưỡng tuyến tính | 200/200 | 61.17% / 4.00% | 60.33% / 1.50% | 49.17% / 0.67% | 15.00% / 0.50% | 26.17% / 0.67%
+
+Sát ngưỡng bão hòa | 200/200 | 80.83% / 11.17% | 80.83% / 12.50% | 80.33% / 10.50% | 58.33% / 3.83% | 63.50% / 12.50%
+
+Sát ngưỡng quay đầu | 200/200 | 84.33% / 8.67% | 77.83% / 8.17% | 76.67% / 6.17% | 51.50% / 2.67% | 57.67% / 8.83%
+
+Chữ S | 279/121 | 94.27% / 20.11% | 90.68% / 17.91% | 89.37% / 15.70% | 85.42% / 23.97% | 92.83% / 43.25%
+
+Hai giai đoạn | 389/11 | 96.66% / 72.73% | 95.72% / 66.67% | 91.77% / 72.73% | 87.57% / 72.73% | 92.80% / 81.82%
+
+Tăng kèm dao động | 385/15 | 96.54% / 77.78% | 95.24% / 88.89% | 93.25% / 75.56% | 84.42% / 82.22% | 78.79% / 84.44%
+
+Xung cảm biến | 0/400 | — / 0.42% | — / 0.67% | — / 0.00% | — / 0.00% | — / 0.00%
+
+Trôi cảm biến | 0/400 | — / 0.25% | — / 0.33% | — / 0.33% | — / 0.83% | — / 2.25%
+
+Cảm biến đứng giá trị | 0/400 | — / 0.00% | — / 0.00% | — / 0.00% | — / 0.00% | — / 0.00%
+
+Logistic suy giảm giữ riêng | 27/373 | 91.36% / 13.23% | 86.42% / 12.51% | 86.42% / 10.37% | 66.67% / 14.30% | 90.12% / 21.18%
+
+Mũ giãn giữ riêng | 177/223 | 67.98% / 37.07% | 70.24% / 37.67% | 68.55% / 34.38% | 55.18% / 23.77% | 69.87% / 29.60%
+
+Tác động chưa xuất hiện | 399/1 | 0.00% / 0.00% | 0.00% / 0.00% | 3.76% / 0.00% | 7.02% / 0.00% | 9.52% / 0.00%
+
+GIỚI HẠN: 35 epoch là một ngân sách đối chứng cố định, không chứng minh trần hiệu năng từng kiến trúc. Nhiều ca âm ở một số họ quá ít để kết luận FPR ổn định. 3 seed dùng cùng bộ test, không nhân ba cỡ mẫu. Các bộ sinh chưa được hiệu chuẩn bằng hiện tượng thực địa. Nhãn sự kiện là nhiệt thật tiềm ẩn tăng>=0.5°C trong15phút; mẫu lỗi cảm biến không tự được gán thành sự kiện nhiệt.
+
+KIỂM ĐỊNH: 19 unit tests đã qua trong lượt này; tính lại 216 nhóm chỉ số, xác minh 12 checkpoint và tái tạo xác suất validation/test, đúng ngưỡng khóa; scaler train-only; không trùng toàn bộ quỹ đạo giữa splits; hash nguồn không đổi. Không có reviewer độc lập.

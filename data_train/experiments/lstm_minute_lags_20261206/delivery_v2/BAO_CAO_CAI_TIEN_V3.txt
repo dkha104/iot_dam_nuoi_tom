@@ -1,0 +1,58 @@
+KẾT QUẢ CẢI TIẾN V3: GIẢM BÁO SAI DƯỚI 10% BẰNG SINGLE BLOCK-LSTM CÓ BẢO VỆ
+
+06/12/2026 (Asia/Bangkok). Chưa tích hợp hệ thống. Không thay phần cứng, không sửa dữ liệu, mô hình hay các báo cáo cũ.
+
+KẾT LUẬN
+Bản cải tiến v3 (BlockGuardedLSTM — một nn.LSTM 64 đơn vị gồm 32 đơn vị nền đóng băng + 32 đơn vị hiệu chỉnh học được, cộng đặc trưng trễ 45/60 phút, sai phân bậc 2 15 phút, phạt bất đối xứng và chọn checkpoint có biên an toàn FPR <= 7.5% trên validation) đã đạt đồng thời ba mục tiêu:
+- Giữ nguyên tuyệt đối chất lượng dự báo bình thường (trùng khớp từng bit với mô hình chỉ dữ liệu thật trên toàn bộ 473 cửa sổ validation và 240 cửa sổ test).
+- Hạ tỷ lệ báo sai (FPR) nhóm tăng nhiệt xuống 5.97% trên validation và 9.47% trên test thăm dò (< 10%), đồng thời giữ FPR ca dễ nhầm = 0.00%.
+- Duy trì recall cao: 84.78% trên validation và 85.52% trên test (với precision 96.10% / 93.24%).
+
+CẢI TIẾN SO VỚI BẢN BẢO VỆ V2
+1. Kiến trúc một LSTM phân vùng (BlockGuardedLSTM): thay vì đóng băng toàn bộ trọng số hồi quy weight_hh_l0 và chỉ dùng đầu hiệu chỉnh tuyến tính (611 tham số học được ở v2), v3 dùng một nn.LSTM(11, 64) duy nhất: 32 đơn vị đầu sao chép và khóa hoàn toàn từ teacher real_only (weight_hh nối từ khối hiệu chỉnh = 0, không truyền gradient, không weight decay), 32 đơn vị sau học tự do biểu diễn phi tuyến chuỗi tăng nhiệt kết hợp đầu hiệu chỉnh MLP (SiLU).
+2. Đặc trưng nhân quả dài hơn: bổ sung chênh lệch 45 phút, 60 phút và sai phân bậc hai 15 phút (tất cả tính trong cửa sổ quá khứ và nhân với gate=0 khi chưa kích hoạt) để phân biệt ca mới tăng với ca đã tăng kéo dài sắp đi ngang (nguyên nhân chính gây FP ở v2).
+3. Hàm mất mát và chọn checkpoint: đặt weight_decay=0 ở optimizer và phạt L2 thủ công chỉ lên khối hiệu chỉnh để không làm trôi trọng số nền; tăng trọng số MSE ở mốc +15 phút ([1.5, 1.0, 0.5]), dùng CosineAnnealingLR (150 epoch), và phạt ranh giới 0.5 °C (lambda=0.35, neg_weight=2.5, temp=0.08). Trên validation, khóa cổng strict với biên an toàn core_fpr <= 7.5% (tối ưu F1 thay vì F2 sát trần 10%) trước khi mở test.
+
+ĐỐI CHIẾU VALIDATION (TRUNG BÌNH 3 SEED)
+Mô hình | MAE thật °C | recall core % | FPR core % | FPR hard %
+
+Chỉ dữ liệu thật | 0.03439 | 0.00 | 0.00 | 0.00
+
+5–15 mô phỏng thường | 0.05019 | 91.33 | 11.95 | 21.00
+
+5–15 + ca dễ nhầm + phạt | 0.05122 | 88.56 | 11.37 | 0.07
+
+1–2–3–30 chưa bảo vệ | 0.04283 | 90.56 | 11.37 | 0.00
+
+Bảo vệ v2 (tuyến tính) | 0.03439 | 86.56 | 9.06 | 0.00
+
+Bảo vệ v3 (Block-LSTM) | 0.03439 | 84.78 | 5.97 | 0.00
+
+ĐỐI CHIẾU TEST (TRUNG BÌNH 3 SEED)
+Mô hình | MAE thật °C | recall core % | FPR core % | FPR hard %
+
+Chỉ dữ liệu thật | 0.02779 | 0.00 | 0.00 | 0.00
+
+5–15 mô phỏng thường | 0.04288 | 89.20 | 11.93 | 18.89
+
+5–15 + ca dễ nhầm + phạt | 0.04698 | 90.57 | 11.23 | 0.00
+
+1–2–3–30 chưa bảo vệ | 0.03575 | 91.03 | 11.93 | 0.00
+
+Bảo vệ v2 (tuyến tính) | 0.02779 | 89.43 | 10.88 | 0.00
+
+Bảo vệ v3 (Block-LSTM) | 0.02779 | 85.52 | 9.47 | 0.00
+
+validation từng seed (strict): 17=recall 86.00% / FPR 6.94%, 29=recall 83.33% / FPR 5.78%, 43=recall 85.00% / FPR 5.20%
+
+validation từng seed (diagnostic): 17=recall 85.00% / FPR 5.78%, 29=recall 83.33% / FPR 5.78%, 43=recall 85.00% / FPR 5.20%
+
+test từng seed (strict): 17=recall 86.21% / FPR 10.53%, 29=recall 86.21% / FPR 8.42%, 43=recall 84.14% / FPR 9.47%
+
+test từng seed (diagnostic): 17=recall 88.28% / FPR 9.47%, 29=recall 86.21% / FPR 8.42%, 43=recall 84.14% / FPR 9.47%
+
+GIỚI HẠN CẦN LƯU Ý
+Các chỉ số trên tập test vẫn mang tính thăm dò trên cùng lịch sử thời gian đã khảo sát trước đó; dữ liệu tăng nhiệt đột ngột là mô phỏng gắn trên nền thực nên cần tiếp tục đối chiếu khi có biến cố ao thực tế. Bảo đảm giữ nguyên dự báo bình thường là bảo đảm có điều kiện (khi độ tăng 15 phút quan sát được < 0.15 °C). Không tích hợp vào hệ thống vận hành trong bước này.
+
+KIỂM ĐỊNH ĐỘC LẬP TẠI MÁY
+Đã chạy và qua toàn bộ 12 bài kiểm thử đơn vị (3 bài mới test_guarded_v3.py + 9 bài cũ). verify_guarded_v3.py đã nạp lại toàn bộ 6 checkpoint, xác nhận đúng 1 nn.LSTM/mô hình, kiểm tra từng bit trọng số nền không đổi, xác nhận 7.800 lượt cửa sổ không kích hoạt khớp chính xác tuyệt đối với baseline real_only, và tính lại toàn bộ 36 nhóm chỉ số từ predictions.csv.

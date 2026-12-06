@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 17,
+    "arm": "head",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "features",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "uni",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "bi",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "head",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "features",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "uni",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "bi",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "head",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "features",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "uni",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "bi",
+    "all_test_forecasts_exact": true
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "model": "temperature-v5-seed17",
+  "checkpoint_sha256": "ee707d7996a3b5849fe01375903a692b03917c4b88a75743ba7ba9e1513eb52b",
+  "artifact_sha256": "1756c1d0176e2c6767359933a3f24c1679575a836b90a2582d39f2df0907bab0",
+  "selection": "lowest predefined seed satisfying V5 strict validation; not selected by test",
+  "experimental": true,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ]
+}

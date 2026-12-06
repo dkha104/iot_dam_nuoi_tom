@@ -1,0 +1,49 @@
+V4 — HUẤN LUYỆN BỔ SUNG VÀ KIỂM CHỨNG MỚI, 06/12/2026
+
+Chưa tích hợp. Giữ nguyên V3 và kết quả cũ. Ba seed độc lập, số liệu trung bình không phải ensemble.
+
+5.000 ca train, 1.800 validation mô phỏng; validation thật cũ là ràng buộc không tăng MAE từng thời hạn. 80 epoch/seed, khởi tạo V3, chỉ cập nhật khối hiệu chỉnh. Thêm cổng tăng liên tục 3 phút >=0.12°C, mỗi bước >0.015°C; giữ cổng 15 phút >=0.15°C. Ngưỡng sự kiện tương lai vẫn >=0.5°C/15 phút.
+
+Chọn checkpoint bằng validation, sau đó mới sinh 4.800 ca test mới. 10 họ có cùng bộ sinh nhưng seed độc lập; 2 họ tăng bão hòa và tăng rồi quay đầu giữ riêng khỏi huấn luyện. Đây là kiểm chứng mô phỏng, không phải dữ liệu ao thật mới. Các bộ sinh chưa được hiệu chuẩn bằng sự cố thực địa.
+
+Ràng buộc cứng khi chọn: không tăng MAE từng thời hạn trên validation thật; các chỉ số mô phỏng được tối ưu theo điểm đánh đổi, không phải bảo đảm recall >=80%/FPR <=10% từng họ.
+
+Nhãn sự kiện/đích nhiệt độ lấy từ nhiệt độ thật tiềm ẩn. Cảnh báo vẫn lấy dự báo trừ số đo hiện tại. Điều này cố ý phơi bày lỗi khi số đo trôi.
+
+Cổng tắt giữ nguyên đầu ra nền. Cổng bật không có bảo đảm toán học về sai số; báo cáo riêng các ca tự nhiên vượt cổng.
+
+Đối chứng thật cũ: Tất cả dự báo validation/test khớp chính xác teacher.
+
+Kịch bản | dương/âm mỗi seed | recall V3 -> V4 | FPR V3 -> V4 | MAE V3 -> V4 / teacher
+
+Dao động ngày đêm | 0/400 | — -> — | 0.00% -> 0.25% | 0.03863 -> 0.04181 / 0.03830
+
+Tăng tự nhiên vượt cổng | 2/398 | 0.00% -> 0.00% | 0.00% -> 0.00% | 0.27400 -> 0.10370 / 0.46166
+
+Xung cảm biến | 0/400 | — -> — | 0.08% -> 0.42% | 0.19550 -> 0.22088 / 0.25978
+
+Trôi cảm biến | 0/400 | — -> — | 8.33% -> 0.00% | 1.66819 -> 0.13620 / 1.34024
+
+Cảm biến đứng giá trị | 0/400 | — -> — | 0.00% -> 0.00% | 0.10115 -> 0.10115 / 0.10115
+
+Tăng chữ S | 272/128 | 75.25% -> 95.22% | 42.71% -> 13.80% | 0.36654 -> 0.21775 / 0.71387
+
+Tăng hai giai đoạn | 385/15 | 70.48% -> 99.05% | 66.67% -> 86.67% | 0.85511 -> 0.42857 / 1.59793
+
+Tăng kèm dao động | 387/13 | 62.02% -> 98.71% | 46.15% -> 94.87% | 1.37710 -> 0.20142 / 2.00992
+
+Mới tăng 1–5 phút | 393/7 | 7.80% -> 69.47% | 0.00% -> 0.00% | 2.06727 -> 0.86661 / 2.32358
+
+Tác động chưa xuất hiện | 396/4 | 0.00% -> 0.00% | 0.00% -> 0.00% | 3.07015 -> 3.06862 / 3.07042
+
+Tăng bão hòa (họ giữ riêng) | 272/128 | 77.21% -> 95.47% | 57.03% -> 76.30% | 0.40749 -> 1.17428 / 0.88778
+
+Tăng rồi quay đầu (họ giữ riêng) | 53/347 | 52.20% -> 88.68% | 75.98% -> 90.01% | 1.38600 -> 2.46978 / 0.66761
+
+LƯU Ý: — là không có mẫu để tính. Những họ có rất ít ca âm không cho ước lượng FPR ổn định. Ba seed dùng chung ca test, không nhân ba cỡ mẫu độc lập. Không gộp các họ để che bỏ sót hoặc báo sai.
+
+Lỗi cảm biến và tăng nhiệt thật có thể tạo cùng chuỗi đo; chỉ một biến nhiệt độ không bảo đảm phân biệt được. Trường hợp chưa có tác động ở đầu vào là giới hạn thông tin, không phải kỳ vọng dự báo khả thi.
+
+Không đổi checkpoint hoặc học lại sau khi xem test. Nếu dùng bộ này phát triển tiếp, cần bộ kiểm chứng khác.
+
+Đã tính lại 108 nhóm chỉ số, nạp lại ba checkpoint và tái tạo dự báo, kiểm tra hash, kiểm tra khối nền đóng băng và không trùng toàn bộ quỹ đạo giữa các split. Không có reviewer độc lập.

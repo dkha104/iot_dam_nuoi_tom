@@ -1,0 +1,16 @@
+Plan: PLAN.md in this directory. User approved 15–50% by 5%, 0% control, 3 seeds; offline only.
+
+Ruling: keep architecture/features/loss unchanged to isolate synthetic ratio. Retain both normal-only and normalized balanced checkpoints from the same fixed 60-epoch trajectories.
+Ruling: use 409 existing validation origins because quality filtering leaves only March 7–9; no claim of a new untouched test. Previously viewed chronological test is a descriptive reuse only.
+Ruling: standalone additive research artifacts under data_train; no app or Git mutations, no environment modifications. All existing files preserved; no cleanup.
+Ruling: geometric knee may be absent. A knee is not equivalent to meeting normal-quality constraints. Report both the knee and feasibility, including per-seed stability.
+Ruling: do not retry the previously rejected independent reviewer action or bypass the exhausted-credit approval block. Local verification remains within authorized task scope.
+
+Task 1 complete: seven new helper tests observed RED (helpers absent) then GREEN (7/7). Cases include nested ratios, normalized objective, dominated points, straight/no-knee curves, future-rise confusion counts and all-horizon normal-quality constraint.
+Regression checks: preparation suite 8/8; previous experiment suite 8/8; new sweep suite 7/7 passed during training.
+Task 2 active: locked protocol and script hashes before training; 27 fits with equal 60 epochs and 27 optimizer steps per epoch. No test data loaded by sweep runner until checkpoint/ratio selection lock.
+Task 3 prepared: verify_sweep.py reconstructs artifact metrics/forecasts and checks lineage/hashes; report_sweep.py produces charts, tables and Vietnamese report only after verification passes.
+Task 2 complete: 27 fits x 60 epochs; 54 checkpoints; selection lock written before test evaluation; completion.json reports 455.18 seconds.
+Task 3 complete: 224 metric rows recomputed, 216 checkpoint-domain forecasts reproduced, 54 model hashes verified, source files unchanged. Final delivery manifest verifies 137 files.
+Result: no clear stable knee under locked criterion; balanced maximum chord distance 0.04857 < 0.05. Weak bend at 25%; per-seed knees 15/50/15. Neither strict nor +5% normal-quality gate admits an augmented ratio. All outputs and prior files preserved; no integration.
+Final review: local self-review and artifact verification only; independent agent review remains unavailable after the prior credit-related approval failure. No action taken to bypass that block.

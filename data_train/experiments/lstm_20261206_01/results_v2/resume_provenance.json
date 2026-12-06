@@ -1,0 +1,103 @@
+{
+  "reason": "Original run stopped at pd.Timestamp(numpy.str_) before synthesis; fixed with str conversion.",
+  "original_outputs_preserved": true,
+  "original_runner_sha256": "146d8b4a3d70bb7e76dec9236558db0ada8b8798695176d07bb939df31d547c0",
+  "fixed_runner_sha256": "6cb9f25860b52beb2489ff4ba9eff46e03979d525d31f7316e7b3bf6baab0e2d",
+  "resume_script_sha256": "80e02d5a1abc8b17f7d2e61b30442912fe2aed5ec7383325d49570a54059ab6e",
+  "reused_real_checkpoints": [
+    {
+      "model": "temperature_real_L60_seed17",
+      "original_sha256": "5fc623e937b98d331e815e5741f2afac0a2cb1c2c9478db3e65e301bd505393a",
+      "validation_mae_recomputed": 0.06495347835226767
+    },
+    {
+      "model": "temperature_real_L60_seed29",
+      "original_sha256": "fa6761b2d63db4a1dca16fcc733adabcc4c552f404fa11a704d570fb055c8af6",
+      "validation_mae_recomputed": 0.06537182970365665
+    },
+    {
+      "model": "temperature_real_L60_seed43",
+      "original_sha256": "47e9f7860c20ac6dce908da683fb578e4da9f2bded84c03b171efa7e70463bcd",
+      "validation_mae_recomputed": 0.06536672012341538
+    },
+    {
+      "model": "temperature_real_L180_seed17",
+      "original_sha256": "a5303ace1a45c4688a3b2412f2609d49678c0f4976e92dedf8dd15d92fb2a014",
+      "validation_mae_recomputed": 0.06528021323554577
+    },
+    {
+      "model": "temperature_real_L180_seed29",
+      "original_sha256": "09cfee8f26f3f32f94fbcd468c24a8894b7918c7595b8c5e589b6a6306d6de43",
+      "validation_mae_recomputed": 0.06558360447219065
+    },
+    {
+      "model": "temperature_real_L180_seed43",
+      "original_sha256": "5dad3e9166c77ed9d29dc70dc6a6724214c88e269fca89e5acd853e6890962ec",
+      "validation_mae_recomputed": 0.0659643218297733
+    },
+    {
+      "model": "temperature_real_L360_seed17",
+      "original_sha256": "095c4fe4698474c44316a6b23035ccc7e4658a1727b2e9c0bd439f4f9c8bce6b",
+      "validation_mae_recomputed": 0.06485753731700397
+    },
+    {
+      "model": "temperature_real_L360_seed29",
+      "original_sha256": "8cd0771085d4c5be41085e02fa3b3a6c3265b40998e9fe66b3dabe6688c1dff0",
+      "validation_mae_recomputed": 0.06476702142169831
+    },
+    {
+      "model": "temperature_real_L360_seed43",
+      "original_sha256": "afca02d20bd152f94135a5c99c8e194636dc2f9d1cce2f940a0fdb4c99d20945",
+      "validation_mae_recomputed": 0.06515402510191429
+    },
+    {
+      "model": "ph_real_L60_seed17",
+      "original_sha256": "8cea77cacdcc3ca16dddd1b0e74830968857d0bed6bc22b3998ec7547c189d87",
+      "validation_mae_recomputed": 0.15481452762800763
+    },
+    {
+      "model": "ph_real_L60_seed29",
+      "original_sha256": "35755684451af7bcbe52694fe9a75dd8d8097d85d530b11a0e8fea3d4194455d",
+      "validation_mae_recomputed": 0.15169046742255698
+    },
+    {
+      "model": "ph_real_L60_seed43",
+      "original_sha256": "85415c2e2847bbef31ac420e49a2d01b6a2c50b15e01e321140795ccc214ee0c",
+      "validation_mae_recomputed": 0.15353437656527955
+    },
+    {
+      "model": "ph_real_L180_seed17",
+      "original_sha256": "c992535b78b896ca9f3602641cb8ab6255ceb706a0bc62c8588a5aecff0c6c7d",
+      "validation_mae_recomputed": 0.15017572814869767
+    },
+    {
+      "model": "ph_real_L180_seed29",
+      "original_sha256": "cd0e348bc18b311a57036fdac1157f4c1aad97e840dba0cd823aaf23b8518ea5",
+      "validation_mae_recomputed": 0.15378466010653358
+    },
+    {
+      "model": "ph_real_L180_seed43",
+      "original_sha256": "b4fe7c16833a70fc52f93a478d7ce23539b3b59979060d288645d025086ae276",
+      "validation_mae_recomputed": 0.15131235122680664
+    },
+    {
+      "model": "ph_real_L360_seed17",
+      "original_sha256": "e470c5f2c2d7657467ceef281c13a92e91bdede0853810f20545439aec823741",
+      "validation_mae_recomputed": 0.15511923552678783
+    },
+    {
+      "model": "ph_real_L360_seed29",
+      "original_sha256": "5870ecfe7dfe3ef8ef071e2232d9890b8832ee012140a8eeb047307ec1ed84cd",
+      "validation_mae_recomputed": 0.15738945947566502
+    },
+    {
+      "model": "ph_real_L360_seed43",
+      "original_sha256": "44d0ece69b04193942ff5ba391c1b8579d1a0ce0452c2568f3c7a32418f1d19f",
+      "validation_mae_recomputed": 0.15582779315715664
+    }
+  ],
+  "new_training_runs": 6,
+  "original_training_runs": 18,
+  "protocol_unchanged": true,
+  "no_test_driven_changes": true
+}

@@ -1,0 +1,216 @@
+{
+  "strict_selected": null,
+  "diagnostic_selected": {
+    "arm": "lags_1_2_3_30",
+    "policy": "diagnostic",
+    "real_mae": 0.04283354241494592,
+    "core_recall": 0.9055555555555556,
+    "core_fpr": 0.11368015414258188,
+    "hard_fpr": 0.0,
+    "strict_feasible": false,
+    "diagnostic_score": 0.3326816849623191,
+    "ranking": [
+      -0.910813682155266,
+      0.4006991956557135,
+      0.04283354241494592
+    ]
+  },
+  "strict_candidates": [],
+  "diagnostic_candidates": [
+    {
+      "arm": "ordinary_5_15",
+      "policy": "diagnostic",
+      "real_mae": 0.05018993294348256,
+      "core_recall": 0.9133333333333332,
+      "core_fpr": 0.11946050096339113,
+      "hard_fpr": 0.21000704721634955,
+      "strict_feasible": false,
+      "diagnostic_score": 0.5641998011780643,
+      "ranking": [
+        -0.9165843575153511,
+        0.42238197344582157,
+        0.05018993294348256
+      ]
+    },
+    {
+      "arm": "hard_5_15_mse",
+      "policy": "diagnostic",
+      "real_mae": 0.05018446852630479,
+      "core_recall": 0.9066666666666667,
+      "core_fpr": 0.11946050096339116,
+      "hard_fpr": 0.0,
+      "strict_feasible": false,
+      "diagnostic_score": 0.36051793842795554,
+      "ranking": [
+        -0.9110574599437263,
+        0.4233985409816163,
+        0.05018446852630479
+      ]
+    },
+    {
+      "arm": "lags_5_15",
+      "policy": "diagnostic",
+      "real_mae": 0.051222563517998164,
+      "core_recall": 0.8855555555555555,
+      "core_fpr": 0.11368015414258188,
+      "hard_fpr": 0.0007047216349541931,
+      "strict_feasible": false,
+      "diagnostic_score": 0.38042024975042676,
+      "ranking": [
+        -0.8942669040564303,
+        0.4052576132719019,
+        0.051222563517998164
+      ]
+    },
+    {
+      "arm": "lags_1",
+      "policy": "diagnostic",
+      "real_mae": 0.050844029414701376,
+      "core_recall": 0.8866666666666667,
+      "core_fpr": 0.11175337186897881,
+      "hard_fpr": 0.0,
+      "strict_feasible": false,
+      "diagnostic_score": 0.3755457958124794,
+      "ranking": [
+        -0.8953809891505023,
+        0.4233571832830256,
+        0.050844029414701376
+      ]
+    },
+    {
+      "arm": "lags_2",
+      "policy": "diagnostic",
+      "real_mae": 0.05159466989672685,
+      "core_recall": 0.8844444444444445,
+      "core_fpr": 0.10789980732177264,
+      "hard_fpr": 0.0,
+      "strict_feasible": false,
+      "diagnostic_score": 0.3762999108733637,
+      "ranking": [
+        -0.8939351669991238,
+        0.4189900001058115,
+        0.05159466989672685
+      ]
+    },
+    {
+      "arm": "lags_3",
+      "policy": "diagnostic",
+      "real_mae": 0.055017543001468404,
+      "core_recall": 0.8833333333333333,
+      "core_fpr": 0.09826589595375723,
+      "hard_fpr": 0.0,
+      "strict_feasible": false,
+      "diagnostic_score": 0.37655320302883755,
+      "ranking": [
+        -0.8939911071768291,
+        0.42188781781294044,
+        0.055017543001468404
+      ]
+    },
+    {
+      "arm": "lags_30",
+      "policy": "diagnostic",
+      "real_mae": 0.04741664847942314,
+      "core_recall": 0.8911111111111111,
+      "core_fpr": 0.10404624277456648,
+      "hard_fpr": 0.0014094432699083862,
+      "strict_feasible": false,
+      "diagnostic_score": 0.3529928796850937,
+      "ranking": [
+        -0.8998535453519225,
+        0.4220398774526756,
+        0.04741664847942314
+      ]
+    },
+    {
+      "arm": "lags_1_2_3",
+      "policy": "diagnostic",
+      "real_mae": 0.053633521637615256,
+      "core_recall": 0.8944444444444444,
+      "core_fpr": 0.10982658959537572,
+      "hard_fpr": 0.0,
+      "strict_feasible": false,
+      "diagnostic_score": 0.37551872786945717,
+      "ranking": [
+        -0.9020478104671504,
+        0.41985597894985355,
+        0.053633521637615256
+      ]
+    },
+    {
+      "arm": "lags_1_2_3_30",
+      "policy": "diagnostic",
+      "real_mae": 0.04283354241494592,
+      "core_recall": 0.9055555555555556,
+      "core_fpr": 0.11368015414258188,
+      "hard_fpr": 0.0,
+      "strict_feasible": false,
+      "diagnostic_score": 0.3326816849623191,
+      "ranking": [
+        -0.910813682155266,
+        0.4006991956557135,
+        0.04283354241494592
+      ]
+    }
+  ],
+  "test_evaluated_for_selection": false,
+  "model_sha256": {
+    "models/hard_5_15_mse_seed17/diagnostic.pt": "bc0194599165ce3398f8ba982c90bb32c26f0eb8c8781ba65f74bfe9c47e7918",
+    "models/hard_5_15_mse_seed17/normal.pt": "f29a6cf8fa8ce1ac8f84a2865720ba3d0cdaf8e24da1bd2ffe3db250d8ad262f",
+    "models/hard_5_15_mse_seed29/diagnostic.pt": "f0291b840a99dca4bbd257bad5c19744bac0939a7a1a70f9817debf000ba3e43",
+    "models/hard_5_15_mse_seed29/normal.pt": "65fec3e7ffcc55ff7c603d9ef4dcd834859a376e9cb17bec0791e9c30a4a6e7d",
+    "models/hard_5_15_mse_seed43/diagnostic.pt": "b5735d95c67c842b75424b011d563878c4e97408614fe31cdc9c469cfa1366a7",
+    "models/hard_5_15_mse_seed43/normal.pt": "88a911db9b54c9047d601a09043b259bff345c4c1ef68bff3740a97ea8d5c9bd",
+    "models/lags_1_2_3_30_seed17/diagnostic.pt": "af3f18fee7a21b73b4e4115a1e504ebdd55d9acbb6faed4016c632ff8c81ceba",
+    "models/lags_1_2_3_30_seed17/normal.pt": "e811cb6b7f002247ce28e8097645aa64a494317163acb230c5e7178a21948f4d",
+    "models/lags_1_2_3_30_seed29/diagnostic.pt": "3797fd1644f40c13edd286b97981b33d70a9e37e233feb7dd455f5a49571b83c",
+    "models/lags_1_2_3_30_seed29/normal.pt": "91a80ea4f5ae6183ecb5c3ffa41aeb2071d66f51c9240e3b06e99a763b217fc2",
+    "models/lags_1_2_3_30_seed43/diagnostic.pt": "76f819ab472e21427d434622fc675d77f8e4111c3b72b465d3a398a1f7d55816",
+    "models/lags_1_2_3_30_seed43/normal.pt": "eac1f5c355b17c7d101f00b432f6448c0eedaa7c38e310ed4ad9d7ff2034f420",
+    "models/lags_1_2_3_seed17/diagnostic.pt": "0327727ab703814fa9b982d917a96d5f44bfae6b48ee2e64ad819edcab2c4ad0",
+    "models/lags_1_2_3_seed17/normal.pt": "ba7344fbf9e9953810f371dfb6f780f21d856f40607d9784b7ecc82841ae2246",
+    "models/lags_1_2_3_seed29/diagnostic.pt": "3bb7ac9f8f51b9485e233cd9a5629c6211aa36b88e1036ac9b5eba7bd51e756d",
+    "models/lags_1_2_3_seed29/normal.pt": "ff0d3e0c5ebb072ac787ad6dccb37a8220570a051edc02ff870ec63000070539",
+    "models/lags_1_2_3_seed43/diagnostic.pt": "df386656a24b1141515314bc33809bd3f8b476ff2798878f9a52db30393d8baf",
+    "models/lags_1_2_3_seed43/normal.pt": "75d3a3b03589632884a49e32a533afe01aed60e38615197f2722fbbe4e66a8e2",
+    "models/lags_1_seed17/diagnostic.pt": "90db75b859db0e6e213fff634d7c64e1b63a77d8c31a50ea6d9c3b101beb8b49",
+    "models/lags_1_seed17/normal.pt": "62637ef225b83d7b3a6a98750a26626ea81120cbadd7025c181515bf91b495cb",
+    "models/lags_1_seed29/diagnostic.pt": "fd9630280ff85d1e5ce0cc623ac7af4781b417ee5f8112e758859c6ef1b0c3e8",
+    "models/lags_1_seed29/normal.pt": "54150445660454a548878b07e7616e7141af73d603a7b9d66c67dad647af8723",
+    "models/lags_1_seed43/diagnostic.pt": "8c0eb26e1d62f21a65d6a67168983e43ec7bd82d1e5c0dcec9b48edd592b5b4e",
+    "models/lags_1_seed43/normal.pt": "d8b0850fd74ca8f1c91aa7ef17e39570299c13b78615b465f620d2c97e3f5f17",
+    "models/lags_2_seed17/diagnostic.pt": "48ad436eb6348d7afc932a312afe324e89b3a378b5fa9482044e9a1b5fc7b4dc",
+    "models/lags_2_seed17/normal.pt": "4661ffec75ea9679f2e055bea63161e710d88b48927debd4d2fa255d2d255b38",
+    "models/lags_2_seed29/diagnostic.pt": "0dcfd15d4e496f1e17c43a1e46ca9100e1475afca4e7422b99d0f246e356dab4",
+    "models/lags_2_seed29/normal.pt": "0dcfd15d4e496f1e17c43a1e46ca9100e1475afca4e7422b99d0f246e356dab4",
+    "models/lags_2_seed43/diagnostic.pt": "7d5c20ab00ef831a7242822597478d5b494b3d73a24e3e9e05fa50945e227ca4",
+    "models/lags_2_seed43/normal.pt": "23133bb75d3a219684961cda56ed018d190f2d14fa0a45c3d145d874e5729426",
+    "models/lags_30_seed17/diagnostic.pt": "c362818c07e5c618cfd84f2e593f291e0ae61161df18dfbd7d88d56c5267cbf0",
+    "models/lags_30_seed17/normal.pt": "9d977f9b14f63618acbb971253b566d2a8aa650ea159a0189785684030485570",
+    "models/lags_30_seed29/diagnostic.pt": "458f25434956b301a207a6ff5e92f61a313dce75a996eda7b4874a178656aa5c",
+    "models/lags_30_seed29/normal.pt": "db97aea4b57d348bb2d7f0052f96c5b10eec4eb2c4a59893ddd3b1db5eef53ba",
+    "models/lags_30_seed43/diagnostic.pt": "a9c52b9c1f1f597c762e2dc5c9b5db447a0b114920b73526ecd71cc257fe5ca1",
+    "models/lags_30_seed43/normal.pt": "46bde4ed5ef433af89a0ea5680ce15f7122643efd7c63697fd3fd072a49d8136",
+    "models/lags_3_seed17/diagnostic.pt": "178c3213734b2bbd68100a78c0bc51977e87ebe99685c149ef8b96d6c962b0f7",
+    "models/lags_3_seed17/normal.pt": "042afc02fdf0ecd170260b2a188fd26806c7f0e0172d4bf1824fd4be2ebe0ceb",
+    "models/lags_3_seed29/diagnostic.pt": "2d8f171f9f095fba5e47cabe421c3e8febfa5475fe07b08690b9fdb0d30140ca",
+    "models/lags_3_seed29/normal.pt": "26e062f32cf62bac67d63aa2d4caa5813b4a0a89478a31db52c03618260afefc",
+    "models/lags_3_seed43/diagnostic.pt": "c942c79973e0da0d561f3400b9e17f017b4f22a24a4da9d61bdbe1bd33bf9aa2",
+    "models/lags_3_seed43/normal.pt": "b5f595602e7f7a9a9345bad3403d1a6c42c288e37f4d1f87f200858c82015081",
+    "models/lags_5_15_seed17/diagnostic.pt": "3cbc722044de0bc9e399c62a9fc59db13f59401cac9d04330a251fff62c5a6b1",
+    "models/lags_5_15_seed17/normal.pt": "7f2f30ff12329744957400299e287d226ce9f1b8b23f31a925cdc4b421cb90ab",
+    "models/lags_5_15_seed29/diagnostic.pt": "e32fa7619600a898478e731b8af338c2e71cb325e09ed99f94419133329d8fcb",
+    "models/lags_5_15_seed29/normal.pt": "e6457a4f818f0c332c74fa8febb8513b89e9bce82b0701a7f66b98e214940418",
+    "models/lags_5_15_seed43/diagnostic.pt": "33b92d4ced0ad9228c9d71ea21eb5b64e0ba3c5945431234e89f907404206066",
+    "models/lags_5_15_seed43/normal.pt": "33b92d4ced0ad9228c9d71ea21eb5b64e0ba3c5945431234e89f907404206066",
+    "models/ordinary_5_15_seed17/diagnostic.pt": "add21e6a0998f1e55d3b7a737974f1b4a31b60249b0b29fe3237846056ddc698",
+    "models/ordinary_5_15_seed17/normal.pt": "5ebda84c2eeca0d441ed2a3c4c8b3f51a68a695f562884375622e3d9c08ee7d2",
+    "models/ordinary_5_15_seed29/diagnostic.pt": "ade785e2d84c3886f8bf0c4147e19738486b497ced47f2b5160ecea10620ce37",
+    "models/ordinary_5_15_seed29/normal.pt": "ade785e2d84c3886f8bf0c4147e19738486b497ced47f2b5160ecea10620ce37",
+    "models/ordinary_5_15_seed43/diagnostic.pt": "174bf63f05e4b5646545a308c361be091934f89d2f8e933f1bb3a107d4efe587",
+    "models/ordinary_5_15_seed43/normal.pt": "4c882139bfae69fe96d7e398fb1c6148f5763d2fda1cbcbe0df848c147c9a3d3",
+    "models/real_only_seed17/normal.pt": "c57e55118257b0cbda0941291ed27879cb1e0370c30a89e201061350ae29a168",
+    "models/real_only_seed29/normal.pt": "503d6bca05cb8aba916a57005f884835c383c80be039fa1ecff9aa7ee7895181",
+    "models/real_only_seed43/normal.pt": "dcf297e9d5e17dc1bcfbbac8e3d0bd98bdaec02e500340319ea5a991acfaeb3e"
+  }
+}

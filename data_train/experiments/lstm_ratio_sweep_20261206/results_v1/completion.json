@@ -1,0 +1,8 @@
+{
+  "fits": 27,
+  "saved_checkpoints": 54,
+  "epochs_per_fit": 60,
+  "source_unchanged": true,
+  "integration": false,
+  "elapsed_seconds": 455.18337149999996
+}
