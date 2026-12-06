@@ -108,6 +108,26 @@ CAMERA_CAPTURE_URL=http://192.168.1.123/capture
 
 Đây chỉ là IP ví dụ; dùng IP thật và đường dẫn đúng firmware camera. Khởi động lại backend, vào Camera & an ninh và bấm Xem trực tiếp hoặc Chụp & lưu ảnh. Stream được bật theo yêu cầu, tự hết phiên sau tối đa 10 phút; bấm xem lại nếu cần. Ảnh chụp tối đa 5 MB, lưu trong `data/images`, MongoDB chỉ lưu metadata. Chưa kích chụp tự động từ laser. Sao lưu cả thư mục ảnh khi sao lưu DB. Nếu thử camera trong chế độ demo, metadata nằm trong RAM và sẽ mất khi restart, dù file ảnh còn trên ổ đĩa; dùng live để lưu metadata bền vững.
 
+## AI nhận diện người (Python service tùy chọn)
+
+Trang **Camera & an ninh** hỗ trợ song song 2 luồng nhận diện người:
+- **Tải ảnh demo lên để kiểm tra AI** (hoạt động ngay cả khi chưa cắm ESP32-CAM).
+- **Phân tích ảnh chụp từ ESP32-CAM** trong thư viện *Ảnh đã chụp* (và tùy chọn giám sát nền khi bật `AI_AUTO_MONITOR=1` trong `.env`).
+
+Cài thư viện Python một lần (nhẹ, dùng sẵn OpenCV HOG; cài thêm `ultralytics` nếu muốn YOLOv8n chính xác hơn):
+
+```powershell
+python -m pip install -r ai/requirements.txt
+```
+
+Chạy dịch vụ AI ở một cửa sổ terminal riêng song song với `npm start`:
+
+```powershell
+npm run ai
+```
+
+Dịch vụ AI chỉ lắng nghe nội bộ `127.0.0.1:5000`; mọi thao tác từ trình duyệt/điện thoại đi qua backend Node.js để giữ nguyên bảo vệ PIN và CSRF. Nếu chưa chạy `npm run ai`, web chính vẫn hoạt động bình thường. Cảnh báo Zalo Bot + imgbb tắt mặc định trừ khi bạn điền `ZALO_BOT_TOKEN`, `ZALO_CHAT_ID`, `IMGBB_KEY` vào `.env`.
+
 ## Thời tiết
 
 Vào Cài đặt, nhập tọa độ ao và lưu; vào Thời tiết, bấm Lấy dự báo thật. Backend chỉ gửi tọa độ đến `api.open-meteo.com`, không gửi telemetry hay ảnh. Lần lấy cùng tọa độ được cache tối thiểu 10 phút. Không tự lấy định kỳ. Dự báo cũ luôn giữ `fetchedAt`; khi đổi vị trí, dữ liệu cũ không còn hiển thị cho vị trí mới. Mưa/gió/nóng chỉ tạo cảnh báo web, không suy ra pH hay nhiệt độ nước. Open-Meteo có điều kiện sử dụng riêng; bản demo dùng API không có key cho mục đích học tập phi thương mại. Xem tài liệu nguồn trong `docs/MONGODB.md`.

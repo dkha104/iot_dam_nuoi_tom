@@ -12,3 +12,8 @@ data/
 
 # Generated UI screenshots; retain Markdown reports
 /docs/ui-review/**/*.png
+
+# Trọng số mô hình YOLO và cache Python cục bộ
+*.pt
+__pycache__/
+*.pyc

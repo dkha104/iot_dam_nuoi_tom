@@ -1,0 +1,6 @@
+flask
+requests
+numpy
+opencv-python-headless
+python-dotenv
+ultralytics

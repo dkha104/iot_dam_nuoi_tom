@@ -43,6 +43,9 @@ function fail(message,status=400){throw Object.assign(new Error(message),{status
 function range(url){const end=Number(url.searchParams.get('end')||Date.now()),start=Number(url.searchParams.get('start')||end-86400000);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<start||end-start>31*86400000)fail('Khoảng thời gian tối đa 31 ngày.');return{start,end};}
 function boolReply(x){if(typeof x==='boolean')return x;if(x===0||x===1)return Boolean(x);fail('Phản hồi RPC không đúng kiểu boolean của firmware.',502);}
 function cameraURL(kind){const raw=process.env[kind==='stream'?'CAMERA_STREAM_URL':'CAMERA_CAPTURE_URL'];if(!raw)fail('Chưa cấu hình URL ESP32-CAM trong .env.',409);const u=new URL(raw);if(!['http:','https:'].includes(u.protocol))fail('Camera URL không hợp lệ.');return u;}
+function aiURL(pathname){const raw=process.env.AI_SERVICE_URL||'http://127.0.0.1:5000';const u=new URL(pathname,raw.endsWith('/')?raw:raw+'/');if(!['http:','https:'].includes(u.protocol))fail('AI_SERVICE_URL không hợp lệ.');return u;}
+async function readBinary(req,maxBytes=8*1024*1024){const chunks=[];let size=0;for await(const c of req){size+=c.length;if(size>maxBytes)fail('Ảnh tải lên vượt quá 8 MB.',413);chunks.push(c);}if(!size)fail('Chưa chọn file ảnh.');return Buffer.concat(chunks);}
+async function callAiAnalyze(bytes,{zalo=false}={}){const u=aiURL('/api/analyze');if(zalo)u.searchParams.set('zalo','1');let r;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:bytes,signal:AbortSignal.timeout(25000)});}catch{fail('Không kết nối được dịch vụ AI nhận diện. Hãy chạy: npm run ai (hoặc python ai/server.py).',503);}const d=await r.json().catch(()=>({}));if(!r.ok)fail(d.error||`Dịch vụ AI trả lỗi HTTP ${r.status}.`,r.status>=400&&r.status<500?r.status:502);return d;}
 async function fetchImage(){const r=await fetch(cameraURL('capture'),{signal:AbortSignal.timeout(10000),redirect:'error'});if(!r.ok)fail('Camera không trả ảnh.',502);const type=r.headers.get('content-type')?.split(';')[0];if(!['image/jpeg','image/png'].includes(type))fail('Camera phải trả JPEG hoặc PNG.',502);const chunks=[];let size=0;for await(const c of r.body){size+=c.length;if(size>5*1024*1024)fail('Ảnh vượt quá 5 MB.',413);chunks.push(c);}return{bytes:Buffer.concat(chunks),type};}
 async function weatherFetch() {
   const s=await store.getSettings();if(s.latitude===null || s.longitude===null)fail('Nhập tọa độ ao trong Cài đặt trước.',409);
@@ -144,6 +147,37 @@ const server=http.createServer(async(req,res)=>{
       const {bytes,type}=await fetchImage(),id=randomUUID(),ext=type==='image/png'?'png':'jpg';
       await mkdir(join(root,'data','images'),{recursive:true});await writeFile(join(root,'data','images',`${id}.${ext}`),bytes);
       const m=await store.insert('media_assets',{_id:id,pondId:'pond-01',cameraId:'esp32cam-01',capturedAt:new Date(),createdAt:new Date(),mimeType:type,sizeBytes:bytes.length,storageKey:`${id}.${ext}`,labelStatus:'unlabeled',inferenceStatus:'not_run'});return json(res,201,m);
+    }
+    if(path==='/api/camera/ai/status'&&req.method==='GET'){
+      const recentDetections=await store.list('detections',10);
+      try{
+        const r=await fetch(aiURL('/api/status'),{signal:AbortSignal.timeout(2500)});
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok)return json(res,200,{available:false,error:d.error||`AI HTTP ${r.status}`,recentDetections});
+        return json(res,200,{available:true,...d,recentDetections});
+      }catch{
+        return json(res,200,{available:false,error:'Dịch vụ AI chưa chạy (chạy lệnh: npm run ai).',recentDetections});
+      }
+    }
+    if(path==='/api/camera/analyze'&&req.method==='POST'){
+      const ct=(req.headers['content-type']||'').split(';')[0].trim().toLowerCase();
+      if(ct==='application/json'){
+        const b=await body(req);if(typeof b.mediaId!=='string'||!b.mediaId)fail('Thiếu mã ảnh mediaId.');
+        const m=(await store.list('media_assets',100)).find(x=>x._id===b.mediaId);if(!m)fail('Không tìm thấy ảnh đã chụp.',404);
+        let bytes;try{bytes=await readFile(join(root,'data','images',m.storageKey));}catch{fail('Không tìm thấy file ảnh gốc trong data/images.',404);}
+        const d=await callAiAnalyze(bytes,{zalo:Boolean(b.zalo)});
+        const det=await store.insert('detections',{mediaId:m._id,pondId:'pond-01',source:'camera',modelVersionId:d.detector||'unknown',detector:d.detector||'unknown',person:Boolean(d.person),count:Number(d.count)||0,conf:Number(d.conf)||0,boxes:Array.isArray(d.boxes)?d.boxes:[],ms:Number(d.ms)||0,createdAt:new Date()});
+        await store.update('media_assets',m._id,{inferenceStatus:'completed',detectedCount:det.count,detectedConf:det.conf,detector:det.detector,analyzedAt:new Date()});
+        if(det.count>0)await store.insert('alerts',{pondId:'pond-01',key:`camera-ai:${m._id}`,kind:'security',severity:'warning',title:`Camera AI phát hiện ${det.count} người`,detail:`Bộ nhận diện ${det.detector} ghi nhận độ tin cậy ${Math.round(det.conf*100)}% trên ảnh chụp lúc ${new Date(m.capturedAt).toLocaleString('vi-VN')}.`,active:false,acknowledgedAt:null,createdAt:new Date(),source:'camera-ai'});
+        return json(res,200,{...d,detectionId:det._id,mediaId:m._id,source:'camera'});
+      }
+      if(!['image/jpeg','image/png','image/webp','application/octet-stream'].includes(ct))fail('Chỉ hỗ trợ ảnh JPEG, PNG hoặc WebP.');
+      const bytes=await readBinary(req,8*1024*1024);
+      const zalo=url.searchParams.get('zalo')==='1';
+      const filename=(url.searchParams.get('filename')||'demo-upload.jpg').slice(0,120);
+      const d=await callAiAnalyze(bytes,{zalo});
+      const det=await store.insert('detections',{mediaId:null,pondId:'pond-01',source:'upload',filename,modelVersionId:d.detector||'unknown',detector:d.detector||'unknown',person:Boolean(d.person),count:Number(d.count)||0,conf:Number(d.conf)||0,boxes:Array.isArray(d.boxes)?d.boxes:[],ms:Number(d.ms)||0,createdAt:new Date()});
+      return json(res,200,{...d,detectionId:det._id,source:'upload',filename});
     }
     if(path.startsWith('/api/media/')&&req.method==='GET'){
       const id=path.slice('/api/media/'.length),m=(await store.list('media_assets',100)).find(x=>x._id===id);if(!m)fail('Không tìm thấy ảnh.',404);const bytes=await readFile(join(root,'data','images',m.storageKey));res.writeHead(200,{'Content-Type':m.mimeType,'Cache-Control':'no-store'});return res.end(bytes);
