@@ -88,3 +88,48 @@ test('Có APP_PIN nhưng chỉ chạy trên máy này: máy chạy server không
     await once(child, 'exit');
   }
 });
+
+test('mở TUNNEL_HOSTS mà thiếu APP_PIN thì server từ chối khởi động', async () => {
+  const {ready} = start(3189, {TUNNEL_HOSTS: '*.trycloudflare.com'});
+  await assert.rejects(ready, e => /APP_PIN/.test(e.stderr));
+});
+
+test('TUNNEL_HOSTS qua HTTPS proxy luôn yêu cầu mã PIN và cấp cookie Secure', async () => {
+  const {child, ready} = start(3188, {APP_PIN: '246810', TUNNEL_HOSTS: '*.trycloudflare.com'});
+  const {request} = await import('node:http');
+  const send = (method, path, headers = {}, body = null) => new Promise((resolve, reject) => {
+    const req = request({hostname: '127.0.0.1', port: 3188, method, path, headers}, res => {
+      let data = '';
+      res.on('data', c => { data += c; });
+      res.on('end', () => resolve({status: res.statusCode, headers: res.headers, body: data}));
+    });
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+  try {
+    await ready;
+    const tunnelHeaders = {Host: 'aotom-demo.trycloudflare.com', 'X-Forwarded-Proto': 'https', 'CF-Connecting-IP': '203.0.113.10'};
+    // Host ngoài danh sách bị chặn 403.
+    assert.equal((await send('GET', '/api/state', {Host: 'evil.example.com'})).status, 403);
+    // Truy cập qua tunnel bắt buộc PIN dù socket từ 127.0.0.1.
+    const denied = await send('GET', '/api/state', tunnelHeaders);
+    assert.equal(denied.status, 401);
+    // Đăng nhập qua Origin HTTPS thành công và nhận cookie có Secure.
+    const ok = await send('POST', '/api/login', {
+      ...tunnelHeaders,
+      Origin: 'https://aotom-demo.trycloudflare.com',
+      'Content-Type': 'application/json',
+    }, JSON.stringify({pin: '246810'}));
+    assert.equal(ok.status, 200);
+    const cookie = String(ok.headers['set-cookie']?.[0] || '');
+    assert.match(cookie, /Secure/);
+    const sid = cookie.split(';')[0];
+    const authed = await send('GET', '/api/state', {...tunnelHeaders, Cookie: sid});
+    assert.equal(authed.status, 200);
+    assert.equal(JSON.parse(authed.body).auth.pin, true);
+  } finally {
+    child.kill('SIGTERM');
+    await once(child, 'exit');
+  }
+});

@@ -97,6 +97,26 @@ Mặc định web chỉ mở được trên chính máy chạy server. Để m�
 
 Bảo mật: sai PIN 5 lần trong 10 phút sẽ khoá địa chỉ đó 10 phút. Web chỉ nhận địa chỉ `localhost` hoặc IP của chính máy tính. Kết nối trong LAN là HTTP thường (không mã hoá), chỉ dùng trong Wi-Fi tin cậy, **không** mở cổng ra Internet. Máy chạy server được miễn PIN, trừ khi đặt `PIN_ON_LOCALHOST=1`.
 
+### Cài như ứng dụng di động (PWA) & mở từ xa qua 4G/HTTPS (Cloudflare Tunnel)
+
+Ứng dụng đã có sẵn `manifest.webmanifest`, icon và Service Worker (`public/sw.js`, chỉ cache vỏ giao diện tĩnh, không cache dữ liệu `/api/`).
+- **Android (Chrome)**: Mở web trên điện thoại → bấm nút **Cài app** ở góc trên (hoặc menu `⋮` → *Cài đặt ứng dụng / Thêm vào màn hình chính*).
+- **iPhone (Safari)**: Mở web → bấm nút **Chia sẻ** → *Thêm vào Màn hình chính*.
+
+Nếu cần xem từ xa qua **4G/5G** hoặc khi Wi-Fi trường chặn kết nối nội bộ (vẫn chạy server trên máy tính này):
+1. Trong `.env`, đặt mã PIN và cho phép domain tunnel:
+   ```dotenv
+   APP_PIN=MA_PIN_6_DEN_12_CHU_SO
+   TUNNEL_HOSTS=*.trycloudflare.com
+   ```
+   *(Thiếu `APP_PIN` server sẽ từ chối khởi động; mọi truy cập qua tunnel luôn bắt buộc nhập PIN).*
+2. Khởi động `npm start` (và `npm run ai` nếu dùng AI nhận diện người).
+3. Mở thêm terminal chạy [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/):
+   ```powershell
+   cloudflared tunnel --url http://127.0.0.1:3000
+   ```
+4. Mở link `https://...trycloudflare.com` hiện trên terminal bằng điện thoại → nhập mã PIN → bấm **Cài app**. Khi xong, tắt cửa sổ `cloudflared` để đóng link ngay lập tức.
+
 ## Cấu hình ESP32-CAM
 
 Trong cùng LAN với máy backend, mở thử hai URL camera bằng trình duyệt trên máy của nhóm. Với firmware CameraWebServer phổ biến:

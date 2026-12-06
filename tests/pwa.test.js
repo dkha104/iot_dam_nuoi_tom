@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 
 test('manifest và icon app được phục vụ đúng loại file', async () => {
-  const port = 3197;
+  const port = 3191;
   const env = {...process.env, APP_MODE: 'demo', HOST: '127.0.0.1', APP_PIN: '', PIN_ON_LOCALHOST: ''};
   const child = spawn(process.execPath, ['src/server.js', '--port', String(port)], {env, stdio: ['ignore', 'pipe', 'pipe']});
   try {
@@ -35,6 +35,11 @@ test('manifest và icon app được phục vụ đúng loại file', async () =
     const html = await (await fetch(base + '/')).text();
     assert.match(html, /rel="manifest"/);
     assert.match(html, /rel="apple-touch-icon"/);
+    // Service Worker được phục vụ đúng loại JS và không cache /api/.
+    const sw = await fetch(base + '/sw.js');
+    assert.equal(sw.status, 200);
+    assert.match(sw.headers.get('content-type'), /text\/javascript/);
+    assert.match(await sw.text(), /\/api\//);
   } finally {
     child.kill();
   }
