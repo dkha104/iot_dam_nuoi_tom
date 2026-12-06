@@ -35,11 +35,14 @@ test('manifest và icon app được phục vụ đúng loại file', async () =
     const html = await (await fetch(base + '/')).text();
     assert.match(html, /rel="manifest"/);
     assert.match(html, /rel="apple-touch-icon"/);
-    // Service Worker được phục vụ đúng loại JS và không cache /api/.
+    // Service Worker và module lstm.js được phục vụ đúng loại JS.
     const sw = await fetch(base + '/sw.js');
     assert.equal(sw.status, 200);
     assert.match(sw.headers.get('content-type'), /text\/javascript/);
     assert.match(await sw.text(), /\/api\//);
+    const lstm = await fetch(base + '/lstm.js');
+    assert.equal(lstm.status, 200);
+    assert.match(lstm.headers.get('content-type'), /text\/javascript/);
   } finally {
     child.kill();
   }

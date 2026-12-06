@@ -1,0 +1,22 @@
+{
+  "train_seed": 530172,
+  "validation_seed": 530173,
+  "test_seed": 530174,
+  "epochs": 80,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "active_lags_minutes": [
+    3,
+    15,
+    30
+  ],
+  "dropped_lag_cols": [
+    1,
+    2,
+    4
+  ],
+  "threshold_event": 0.5
+}

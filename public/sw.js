@@ -1,11 +1,12 @@
 // Service Worker cho AoTom Nexus PWA.
 // Chỉ cache vỏ giao diện tĩnh; KHÔNG BAO GIỜ cache dữ liệu /api/ (cảm biến, lệnh, xác thực).
-const CACHE = 'aotom-shell-v1';
+const CACHE = 'aotom-shell-v2';
 const SHELL = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/lstm.js',
   '/icons.js',
   '/theme.js',
   '/manifest.webmanifest',
