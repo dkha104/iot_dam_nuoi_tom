@@ -282,9 +282,13 @@ def train_teacher(train_real, val_real, seed, epochs=25):
             opt.step()
         model.eval()
         with torch.no_grad():
-            pv = model(xv, lv).numpy()
-        mae = float(np.abs(pv - yv).mean())
-        if mae < best_mae:
+            if len(xv) > 0:
+                pv = model(xv, lv).numpy()
+                mae = float(np.abs(pv - yv).mean())
+            else:
+                pt = model(xt, lt).numpy()
+                mae = float(np.abs(pt - train_real['y_raw']).mean())
+        if np.isfinite(mae) and mae < best_mae:
             best_mae = mae
             best_state = copy.deepcopy(model.state_dict())
     model.load_state_dict(best_state)
@@ -350,7 +354,14 @@ def main():
     train_real = windows_180(m, 'train')
     val_real = windows_180(m, 'validation')
     test_real = windows_180(m, 'test')
-    print(f'      Số cửa sổ ao thật (180p): train={len(train_real["X_raw"])}, val={len(val_real["X_raw"])}, test={len(test_real["X_raw"])}', flush=True)
+    val_source = 'validation'
+    if len(val_real['X_raw']) == 0 and len(train_real['X_raw']) >= 20:
+        # Không có đoạn 241 phút liền mạch ở phân đoạn validation -> tách theo thời gian 15% cuối của train_real làm val_real.
+        cut = int(len(train_real['X_raw']) * 0.85)
+        val_real = {k: arr[cut:] for k, arr in train_real.items()}
+        train_real = {k: arr[:cut] for k, arr in train_real.items()}
+        val_source = 'train_tail_15pct_chronological'
+    print(f'      Số cửa sổ ao thật (180p): train={len(train_real["X_raw"])}, val={len(val_real["X_raw"])} ({val_source}), test={len(test_real["X_raw"])}', flush=True)
 
     save_json('protocol_before_training.json', {
         'lookback_minutes': LOOKBACK,
@@ -387,13 +398,13 @@ def main():
         opt = torch.optim.Adam(model.parameters(), lr=0.001)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, args.epochs, eta_min=0.0001)
 
-        ref_val_real = pred_teacher(base, val_real['X_raw'])
-        ref_mae = np.abs(ref_val_real - val_real['y_raw']).mean(axis=0)
+        ref_mae = np.abs(pred_teacher(base, val_real['X_raw']) - val_real['y_raw']).mean(axis=0) if len(val_real['X_raw']) > 0 else None
         basev = pred_teacher(base, vx)
         base_tr = torch.tensor(pred_teacher(base, tx))
 
         best, state, info = float('inf'), None, None
         strict_best, strict_state, strict_info = float('inf'), None, None
+        fallback_best, fallback_state, fallback_info = float('inf'), None, None
 
         for epoch in range(1, args.epochs + 1):
             model.train()
@@ -413,8 +424,11 @@ def main():
             scheduler.step()
 
             pv = pred_model(model, vx)
-            pr = pred_model(model, val_real['X_raw'])
-            normal_ok = bool(np.all(np.abs(pr - val_real['y_raw']).mean(axis=0) <= ref_mae + 1e-8))
+            if ref_mae is not None:
+                pr = pred_model(model, val_real['X_raw'])
+                normal_ok = bool(np.all(np.abs(pr - val_real['y_raw']).mean(axis=0) <= ref_mae + 1e-8))
+            else:
+                normal_ok = True
             metrics = calc_metrics(vf[observable_val], vx[observable_val], pv[observable_val])
             synth_ok = True
             for fam in ['natural_diurnal', 'natural_gate_crossing']:
@@ -431,6 +445,9 @@ def main():
             value = 1.0 - (metrics['recall'] or 0.0) + 2.0 * (metrics['fpr'] or 0.0) + 0.15 * metrics['mae'] + max(0.0, float(nat_mae - base_nat_mae))
             hist.append(dict(seed=seed, epoch=epoch, normal_ok=normal_ok, strict_ok=strict_ok, value=value, **metrics))
 
+            if value < fallback_best:
+                fallback_best, fallback_state = value, copy.deepcopy(model.state_dict())
+                fallback_info = dict(seed=seed, epoch=epoch, validation=metrics, normal_ok=normal_ok, strict_qualified=False)
             if normal_ok and value < best:
                 best, state = value, copy.deepcopy(model.state_dict())
                 info = dict(seed=seed, epoch=epoch, validation=metrics, normal_ok=True)
@@ -442,8 +459,10 @@ def main():
 
         if strict_state is not None:
             state, info = strict_state, strict_info
-        else:
+        elif state is not None:
             info['strict_qualified'] = False
+        else:
+            state, info = fallback_state, fallback_info
         torch.save(state, OUT / f'seed{seed}.pt')
         models[seed] = state
         selection.append(info)
