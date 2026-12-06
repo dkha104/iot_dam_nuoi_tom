@@ -14,6 +14,6 @@ data/
 /docs/ui-review/**/*.png
 
 # Trọng số mô hình YOLO và cache Python cục bộ
-*.pt
+yolov8*.pt
 __pycache__/
 *.pyc
