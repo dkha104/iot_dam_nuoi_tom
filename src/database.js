@@ -32,7 +32,7 @@ export async function initializeDatabase(db) {
   await db.collection('settings').updateOne({_id:'pond-01'},{$setOnInsert:structuredClone(DEFAULT_SETTINGS)},{upsert:true});
 }
 export class Store {
-  constructor(db=null) { this.db=db; this.mem={measurements:[],commands:[],alerts:[],media_assets:[],model_versions:[],predictions:[],audit_logs:[],weather_runs:[]}; this.settings=structuredClone(DEFAULT_SETTINGS); this.cursors={}; }
+  constructor(db=null) { this.db=db; this.mem={measurements:[],commands:[],alerts:[],media_assets:[],detections:[],model_versions:[],predictions:[],audit_logs:[],weather_runs:[]}; this.settings=structuredClone(DEFAULT_SETTINGS); this.cursors={}; }
   async insert(collection, doc) { const row={...doc,_id:doc._id||randomUUID()}; if(this.db) await this.db.collection(collection).insertOne(row); else this.mem[collection].push(row); return row; }
   async list(collection,limit=100) { if(this.db) return this.db.collection(collection).find({}).sort({createdAt:-1}).limit(limit).toArray(); return this.mem[collection].slice(-limit).reverse(); }
   async getSettings() { if(this.db) {const s=await this.db.collection('settings').findOne({_id:'pond-01'}); delete s._id; return s;} return structuredClone(this.settings); }

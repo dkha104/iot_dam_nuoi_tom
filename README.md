@@ -97,6 +97,26 @@ Mặc định web chỉ mở được trên chính máy chạy server. Để m�
 
 Bảo mật: sai PIN 5 lần trong 10 phút sẽ khoá địa chỉ đó 10 phút. Web chỉ nhận địa chỉ `localhost` hoặc IP của chính máy tính. Kết nối trong LAN là HTTP thường (không mã hoá), chỉ dùng trong Wi-Fi tin cậy, **không** mở cổng ra Internet. Máy chạy server được miễn PIN, trừ khi đặt `PIN_ON_LOCALHOST=1`.
 
+### Cài như ứng dụng di động (PWA) & mở từ xa qua 4G/HTTPS (Cloudflare Tunnel)
+
+Ứng dụng đã có sẵn `manifest.webmanifest`, icon và Service Worker (`public/sw.js`, chỉ cache vỏ giao diện tĩnh, không cache dữ liệu `/api/`).
+- **Android (Chrome)**: Mở web trên điện thoại → bấm nút **Cài app** ở góc trên (hoặc menu `⋮` → *Cài đặt ứng dụng / Thêm vào màn hình chính*).
+- **iPhone (Safari)**: Mở web → bấm nút **Chia sẻ** → *Thêm vào Màn hình chính*.
+
+Nếu cần xem từ xa qua **4G/5G** hoặc khi Wi-Fi trường chặn kết nối nội bộ (vẫn chạy server trên máy tính này):
+1. Trong `.env`, đặt mã PIN và cho phép domain tunnel:
+   ```dotenv
+   APP_PIN=MA_PIN_6_DEN_12_CHU_SO
+   TUNNEL_HOSTS=*.trycloudflare.com
+   ```
+   *(Thiếu `APP_PIN` server sẽ từ chối khởi động; mọi truy cập qua tunnel luôn bắt buộc nhập PIN).*
+2. Khởi động `npm start` (và `npm run ai` nếu dùng AI nhận diện người).
+3. Mở thêm terminal chạy [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/):
+   ```powershell
+   cloudflared tunnel --url http://127.0.0.1:3000
+   ```
+4. Mở link `https://...trycloudflare.com` hiện trên terminal bằng điện thoại → nhập mã PIN → bấm **Cài app**. Khi xong, tắt cửa sổ `cloudflared` để đóng link ngay lập tức.
+
 ## Cấu hình ESP32-CAM
 
 Trong cùng LAN với máy backend, mở thử hai URL camera bằng trình duyệt trên máy của nhóm. Với firmware CameraWebServer phổ biến:
@@ -107,6 +127,26 @@ CAMERA_CAPTURE_URL=http://192.168.1.123/capture
 ```
 
 Đây chỉ là IP ví dụ; dùng IP thật và đường dẫn đúng firmware camera. Khởi động lại backend, vào Camera & an ninh và bấm Xem trực tiếp hoặc Chụp & lưu ảnh. Stream được bật theo yêu cầu, tự hết phiên sau tối đa 10 phút; bấm xem lại nếu cần. Ảnh chụp tối đa 5 MB, lưu trong `data/images`, MongoDB chỉ lưu metadata. Chưa kích chụp tự động từ laser. Sao lưu cả thư mục ảnh khi sao lưu DB. Nếu thử camera trong chế độ demo, metadata nằm trong RAM và sẽ mất khi restart, dù file ảnh còn trên ổ đĩa; dùng live để lưu metadata bền vững.
+
+## AI nhận diện người (Python service tùy chọn)
+
+Trang **Camera & an ninh** hỗ trợ song song 2 luồng nhận diện người:
+- **Tải ảnh demo lên để kiểm tra AI** (hoạt động ngay cả khi chưa cắm ESP32-CAM).
+- **Phân tích ảnh chụp từ ESP32-CAM** trong thư viện *Ảnh đã chụp* (và tùy chọn giám sát nền khi bật `AI_AUTO_MONITOR=1` trong `.env`).
+
+Cài thư viện Python một lần (nhẹ, dùng sẵn OpenCV HOG; cài thêm `ultralytics` nếu muốn YOLOv8n chính xác hơn):
+
+```powershell
+python -m pip install -r ai/requirements.txt
+```
+
+Chạy dịch vụ AI ở một cửa sổ terminal riêng song song với `npm start`:
+
+```powershell
+npm run ai
+```
+
+Dịch vụ AI chỉ lắng nghe nội bộ `127.0.0.1:5000`; mọi thao tác từ trình duyệt/điện thoại đi qua backend Node.js để giữ nguyên bảo vệ PIN và CSRF. Nếu chưa chạy `npm run ai`, web chính vẫn hoạt động bình thường. Cảnh báo Zalo Bot + imgbb tắt mặc định trừ khi bạn điền `ZALO_BOT_TOKEN`, `ZALO_CHAT_ID`, `IMGBB_KEY` vào `.env`.
 
 ## Thời tiết
 
