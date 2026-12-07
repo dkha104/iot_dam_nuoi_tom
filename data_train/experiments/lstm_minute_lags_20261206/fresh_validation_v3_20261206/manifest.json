@@ -1,0 +1,17 @@
+{
+  "BAO_CAO_KIEM_CHUNG_V3.txt": "87db470c41a71f09356223b1d3793c4acd2398411ae618f6f3bc1126ab3fdeea",
+  "cases.csv": "1f0f7e064bfa52f0c3fb7f2393aeb65535e8da89cb939175670511bd43abc278",
+  "fresh_cases.npz": "f28127dfaf3b1b3165c456f1d033a76441ba7e8fdc68889321d3966ad553db0c",
+  "guarded_v2_17.pt": "a991ecd48188321fb493f5ea4c6ce5aa317b7247710dbda73f4c702aa99105d0",
+  "guarded_v2_29.pt": "a489b7fd112ce99f4428f4a7e66778bb6e9ed87103aa7c56a6cd4278a0ed171d",
+  "guarded_v2_43.pt": "0566aeef805f0a200633512b32b6a31f3c7202e94d1dd4f9de4077383c43c7ae",
+  "guarded_v3_17.pt": "4b82be35677067e704f5f12268db7192d1932f45807755836bad4db4abfd7516",
+  "guarded_v3_29.pt": "bc39c343e29b3c2305b9d6983283158e6076f516aef85bd8515b5d707fa43abe",
+  "guarded_v3_43.pt": "2229bb8dfb0616bc77cdfd9cedf5068121e89c78498b127975b57762d637f035",
+  "LOCK_BEFORE_EVALUATION.json": "5649f7e10e2ab7a9ad9cd68a4e31f4998ce238cabf56c8738b7b620eddcbb90c",
+  "metrics_mean.csv": "47291a7d2ca8e19a62940b0f3d742a8a75d2eaeb4334908e656a8e559c24e9d1",
+  "metrics_per_seed.csv": "f52869a02f80c3e8a58382fa1934bbd06230319cbe9233c68fe5be1a07238d91",
+  "predictions.csv": "770bc9b769ad46281311d64182d2afee547f748aedf8f64d051e6c0448640dbb",
+  "review_verification.json": "360ade9dd0375c0530db2070dec714ea846166a61f319e30da1d6b1ab7c5124e",
+  "verification.json": "7bfbf4f78dc361852a1da6b6915fa9a5bcf4c49daa4da413bb11d406e6759a7a"
+}

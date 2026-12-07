@@ -1,0 +1,22 @@
+{
+  "ASSESSMENT.json": "52378d07d38d5fa6e01b1c7e5168fcccbeea9ba2f7914a2bed0d3d4ea583d036",
+  "BAO_CAO_V5.txt": "355dcee58ed503ef3e582aa018d71d8c027ccd247f7c64196d795ed7b95c68a9",
+  "comparison_v5.png": "50d696e482cceee7c8a8220912608286b4342fc93561d2cdddd3b97f59a957d1",
+  "completion.json": "aa57ab1a41c739d980c8980eb64555e6eaad525bff95af3f223a40c79d4268fe",
+  "history.csv": "341f7460ea6a12ae638819b88e41b0afb0a80a0703c0454a8fe20ff56bd91c8e",
+  "manifest.json": "f24200bb9193bdf8101d956a6ce1f335a1d01831d913a84b49c73a5ef08e3a0d",
+  "metrics_mean.csv": "18ab938d7cc46dee6748d7d04bb1b1f9b033e7cef5e0e41bf755ce0cfc9561c4",
+  "metrics_per_seed.csv": "6dfbd4110616079859c02f230d0926801c2ada0034af4398493499ffb72c05a5",
+  "normal_preservation.json": "a2cc145532033313066290dee786c6d38facaec618506c565d35ff3a71514ebe",
+  "predictions.npz": "461eb519473bb4e76649b7907e4a08213c4d4cea08333b020645b2602a29878b",
+  "protocol_before_training.json": "b8ed5d25c598a1a2219b077ed65f552467addca033af552ce38a86627fec2cbb",
+  "seed17.pt": "ee707d7996a3b5849fe01375903a692b03917c4b88a75743ba7ba9e1513eb52b",
+  "seed29.pt": "cf37bba0413d042af9e02349803e94923de97f8d92185f4b9f9d48653f5e8689",
+  "seed43.pt": "fece88317110df06ef7c2f6af6bc830a1c6aa3ebd3d4a4e1ef9e8d12482b5fd5",
+  "selection_before_test.json": "1ee5f9333bd0a82f149fd9abfd475194e5bbc733386813084ea6f09dece60094",
+  "test.npz": "bacf6ceca2c50d5863813fead8746f8135c6e503b928241564f858c693ff78ae",
+  "test_cases.csv": "098278255fb8b3de0ca9f53c78308de6ac1b8c89df62a91a0b5208a37d1f210a",
+  "train.npz": "c5e80401fb1a1e9a9bed302ee638c181f65e8c4410e3f73fb0e4be86058eb9ca",
+  "validation.npz": "922e01249ec77e3a292abcfc88836e9438affd6c607e1f68fbda2fcb756ccd56",
+  "verification.json": "0316e1f453bd28766e95ce44384ccb80a86c89595a023b20cc8afe7d4d1b49cb"
+}

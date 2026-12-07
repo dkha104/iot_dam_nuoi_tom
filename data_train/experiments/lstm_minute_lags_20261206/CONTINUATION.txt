@@ -1,0 +1,7 @@
+Guarded continuation protocol, decided from validation/training history only.
+
+The first 60-epoch guarded experiment preserved all ordinary validation outputs at gates .15/.20 but reached only about 68% recall. The epoch trace continued improving. Continue from each gate/seed's saved diagnostic checkpoint for 120 ADDITIONAL epochs, giving a maximum 180-epoch training history (the parent selected checkpoint may precede epoch60).
+
+Compare only .15/.20, because .10 activates ordinary validation inputs and does not preserve normal quality. This is an adaptive validation-based research decision, not independent model validation. No guarded test metrics were read to make this continuation decision. The same calendar has been explored already; test remains exploratory.
+
+Keep data, model, loss, thresholds, activation logic, sample budget512, Adam lr.003, batch128 unchanged. Reset optimizer state; shuffle seed changes from seed+10000 to seed+20000 for continuation. No original parameters may drift. Freeze checkpoint/threshold selection before final test evaluation. Preserve guarded_v1 and all previous artifacts. Six new training continuations; no integration.

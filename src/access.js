@@ -26,6 +26,8 @@ const COOKIE = 'aotom_sid';
 
 export const HOST = (process.env.HOST || '127.0.0.1').trim();
 export const lanMode = !['127.0.0.1', 'localhost', '::1'].includes(HOST);
+const tunnelHosts = (process.env.TUNNEL_HOSTS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+export const tunnelMode = tunnelHosts.length > 0;
 const rawPin = (process.env.APP_PIN || '').trim();
 export const pinEnabled = rawPin !== '';
 const pinOnLocalhost = process.env.PIN_ON_LOCALHOST === '1';
@@ -36,8 +38,8 @@ const sessionMs = sessionDays * 86400000;
 if (pinEnabled && !/^\d{6,12}$/.test(rawPin)) {
   throw new Error('APP_PIN phải gồm 6 đến 12 chữ số. Sửa trong file .env rồi chạy lại.');
 }
-if (lanMode && !pinEnabled) {
-  throw new Error('HOST đang mở cho mạng Wi-Fi nhưng chưa có APP_PIN. Thêm APP_PIN (6–12 chữ số) vào file .env, hoặc đặt HOST=127.0.0.1.');
+if ((lanMode || tunnelMode) && !pinEnabled) {
+  throw new Error('Đang mở truy cập từ xa (HOST hoặc TUNNEL_HOSTS) nhưng chưa có APP_PIN. Thêm APP_PIN (6–12 chữ số) vào file .env.');
 }
 
 // Chỉ giữ bản băm của PIN trong bộ nhớ để so sánh.
@@ -54,15 +56,59 @@ export function lanAddresses() {
   return out;
 }
 
-/** Host được phép: localhost, PREVIEW_HOSTS và (khi mở LAN) IP của chính máy này. */
+function stripPort(host = '') {
+  const h = host.trim().toLowerCase();
+  if (h.startsWith('[')) {
+    const end = h.indexOf(']');
+    return end >= 0 ? h.slice(0, end + 1) : h;
+  }
+  const idx = h.indexOf(':');
+  return idx >= 0 ? h.slice(0, idx) : h;
+}
+
+function matchHost(hostname, pattern) {
+  const p = pattern.trim().toLowerCase();
+  if (!p) return false;
+  if (p.startsWith('*.')) {
+    const suffix = p.slice(1); // '.trycloudflare.com'
+    return hostname.length > suffix.length && hostname.endsWith(suffix);
+  }
+  return hostname === stripPort(p);
+}
+
+/** Host được phép: localhost, PREVIEW_HOSTS, TUNNEL_HOSTS và (khi mở LAN) IP của chính máy này. */
 export function hostAllowed(host) {
-  const allowed = [...LOOPBACK_HOSTS, ...(process.env.PREVIEW_HOSTS || '').split(',').filter(Boolean)];
+  const hostname = stripPort(host);
+  if (!hostname) return false;
+  const allowed = [
+    ...LOOPBACK_HOSTS,
+    ...(process.env.PREVIEW_HOSTS || '').split(',').filter(Boolean),
+    ...tunnelHosts,
+  ];
   if (lanMode) allowed.push(...lanAddresses());
-  return allowed.some(h => host === h || host.startsWith(h + ':'));
+  return allowed.some(h => matchHost(hostname, h));
 }
 
 function isLoopback(addr = '') {
   return addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
+}
+
+function isLoopbackHost(host = '') {
+  return LOOPBACK_HOSTS.includes(stripPort(host));
+}
+
+export function isHttpsProxy(req) {
+  return isLoopback(req.socket.remoteAddress) &&
+    String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase() === 'https';
+}
+
+function clientIp(req) {
+  const remote = req.socket.remoteAddress || 'unknown';
+  if (isLoopback(remote)) {
+    const forwarded = req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    if (forwarded) return String(forwarded).trim();
+  }
+  return remote;
 }
 
 function readCookie(req) {
@@ -74,10 +120,12 @@ function readCookie(req) {
   return null;
 }
 
-/** Yêu cầu này có cần PIN không (máy chạy server được miễn, trừ khi PIN_ON_LOCALHOST=1). */
+/** Yêu cầu này có cần PIN không (máy chạy server được miễn, trừ khi PIN_ON_LOCALHOST=1 hoặc đi qua tunnel/LAN). */
 export function pinRequired(req) {
   if (!pinEnabled) return false;
-  return pinOnLocalhost || !isLoopback(req.socket.remoteAddress);
+  const proxied = isLoopback(req.socket.remoteAddress) &&
+    Boolean(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || !isLoopbackHost(req.headers.host));
+  return pinOnLocalhost || !isLoopback(req.socket.remoteAddress) || proxied;
 }
 
 /** Đã đăng nhập bằng PIN (cookie hợp lệ, chưa hết hạn)? */
@@ -114,7 +162,7 @@ function recordFail(ip) {
  * So sánh bằng timingSafeEqual trên bản băm để không lộ PIN qua thời gian phản hồi.
  */
 export function login(req, pin) {
-  const ip = req.socket.remoteAddress || 'unknown';
+  const ip = clientIp(req);
   const locked = lockSeconds(ip);
   if (locked) return {ok: false, status: 429, error: `Nhập sai quá nhiều lần. Thử lại sau ${Math.ceil(locked / 60)} phút.`};
   const given = createHash('sha256').update(String(pin ?? '')).digest();
@@ -127,12 +175,14 @@ export function login(req, pin) {
   if (sessions.size >= MAX_SESSIONS) sessions.delete(sessions.keys().next().value);
   const sid = randomBytes(32).toString('hex');
   sessions.set(sid, Date.now() + sessionMs);
-  return {ok: true, cookie: `${COOKIE}=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.floor(sessionMs / 1000)}`};
+  const secure = isHttpsProxy(req) ? '; Secure' : '';
+  return {ok: true, cookie: `${COOKIE}=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.floor(sessionMs / 1000)}${secure}`};
 }
 
 /** Đăng xuất: huỷ phiên hiện tại, trả về cookie hết hạn. */
 export function logout(req) {
   const sid = readCookie(req);
   if (sid) sessions.delete(sid);
-  return `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`;
+  const secure = isHttpsProxy(req) ? '; Secure' : '';
+  return `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secure}`;
 }

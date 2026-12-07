@@ -1,0 +1,123 @@
+V8 — RÚT GỌN KÊNH CHÊNH LỆCH KẾT HỢP ĐỘ CONG VÀ NHIỄU, 06/12/2026
+
+Đã thực hiện 30 lượt train: 5 bộ khoảng thời gian x 2 chế độ đặc trưng x 3 seed; 35 epoch/seed, Adam 0.001, BCE, batch 128. Không tích hợp hệ thống. Giữ mọi phiên bản cũ.
+
+PHẠM VI: train lại LSTM32 cho nhánh cảnh báo. V5 dự báo nhiệt độ đóng băng hoàn toàn. Bộ cảnh báo KHÔNG nhận biểu diễn LSTM V5 vì biểu diễn đó đã chứa đầy đủ lag; nó chỉ đọc chuỗi đã mask và9đặc trưng tùy chọn. Không kết luận từ đây về việc giảm đầu vào nhánh dự báo nhiệt độ.
+
+Năm bộ chênh lệch bậc nhất: 1/2/3/5/15/30; 3/15/30; 1/5/15/30; 5/15/30; 3/15. Mọi bộ vẫn giữ nhiệt độ tương đối, chênh lệch 45/60 phút và sai phân bậc hai 5/15 phút. Bản combo thêm độ cong 3/5/15/30, thay đổi độ dốc 5 phút, MAD phần dư xu hướng 3/5/15/30. Do đó bộ 3/15 không có nghĩa chỉ còn thông tin ở hai khoảng đó.
+
+Mọi mô hình có cùng kích thước11->LSTM32->Linear41->32->1 và số tham số. Các kênh bỏ được nhân0;9vị trí đặc trưng của bản plain bằng0. Nhờ vậy tách hiệu ứng bớt đầu vào khỏi hiệu ứng giảm kích thước mô hình. Không tuyên bố tăng tốc xử lý hay giảm bộ nhớ; dữ liệu, khởi tạo và thứ tự minibatch khớp mỗi seed.
+
+Train: 3.600 ca mô phỏng + 1.500 cửa sổ thật; validation: 2.400 + 473; test: 7.600 ca mô phỏng mới + 240 cửa sổ thật cũ. Seed 810271/810272/810273. Có thêm xung nhiệt Gaussian giữ riêng bên cạnh các họ logistic, mũ giãn và cosine. Test chỉ sinh sau khi khóa checkpoint, ngưỡng và chọn cấu hình. Chưa có dữ liệu sự cố ao thật mới.
+
+Strict validation: recall gộp ở các nhóm có thể quan sát >=80%, macro FPR <=10%, FPR dữ liệu thật =0, FPR ngày đêm <=0.5%. Trong miền đạt ưu tiên giảm macro FPR rồi tăng recall. Không đạt thì lưu bản diagnostic có phạt thiếu recall. Chọn cấu hình bằng số seed đạt strict rồi điểm trung bình, không chọn lại bằng test.
+
+Cấu hình được chọn từvalidation: 3/15/30 phút + độ cong/nhiễu; đạt strict 0/3seed. Đó là lựa chọn thăm dò nếu chưa đủ3seed.
+
+Dự báo nhiệt độ giữ nguyên từng giá trị V5 trên toàn bộ 7.840 cửa sổ test. Dữ liệu thật cũ vẫn khớp teacher. Điều này không có nghĩa cải thiện các hạn chế nhiệt độ V5; xem normal_regression_audit.json. Cảnh báo bình thường được chấm riêng.
+
+TỔNG HỢP TEST: trung bình 3 seed độc lập, không ensemble. Macro FPR là trung bình từng họ có mẫu âm, không phải FPR gộp. Recall gộp không tính họ tác động chưa xuất hiện; họ đó vẫn lưu riêng. Một số họ ít ca âm nên tỷ lệ bất định cao.
+
+Bộlag | không thêm:recall/macroFPR | thêm độcong+nhiễu:recall/macroFPR
+
+1/2/3/5/15/30 | 80.59% / 24.66% | 80.67% / 25.32%
+
+3/15/30 | 79.46% / 25.02% | 80.13% / 25.07%
+
+1/5/15/30 | 80.76% / 25.82% | 80.19% / 24.40%
+
+5/15/30 | 79.92% / 24.39% | 79.98% / 24.43%
+
+3/15 | 79.73% / 23.53% | 78.30% / 23.39%
+
+Đối chiếu quy tắc cảnh báo suy từ nhiệt độ V5 trên cùng test: recall 77.46%, macro FPR 19.89%. Đây là tham chiếu hệ thống cũ, không phải đối chứng cùng cách train encoder như các nhánh V8.
+
+CẢNH BÁO BÌNH THƯỜNG: cấu hình | FPRreal | FPRngàyđêm | FPRtăngtựnhiên
+
+1/2/3/5/15/30 phút không bổ sung | 0.00% | 0.83% | 0.83%
+
+1/2/3/5/15/30 phút + độ cong/nhiễu | 0.00% | 2.50% | 0.58%
+
+3/15/30 phút không bổ sung | 0.00% | 0.83% | 0.42%
+
+3/15/30 phút + độ cong/nhiễu | 0.00% | 1.25% | 0.75%
+
+1/5/15/30 phút không bổ sung | 0.00% | 1.25% | 0.58%
+
+1/5/15/30 phút + độ cong/nhiễu | 0.00% | 1.25% | 0.25%
+
+5/15/30 phút không bổ sung | 0.00% | 0.75% | 0.58%
+
+5/15/30 phút + độ cong/nhiễu | 0.00% | 0.92% | 0.00%
+
+3/15 phút không bổ sung | 0.00% | 1.67% | 0.33%
+
+3/15 phút + độ cong/nhiễu | 0.00% | 1.50% | 0.33%
+
+DAO ĐỘNG GIỮA SEED: cấu hình | recall min–max | macro FPR min–max. Đây không phải khoảng tin cậy thống kê.
+
+1/2/3/5/15/30 phút không bổ sung | 78.92% – 82.76% | 22.52% – 27.57%
+
+1/2/3/5/15/30 phút + độ cong/nhiễu | 79.92% – 81.06% | 24.88% – 25.96%
+
+3/15/30 phút không bổ sung | 79.06% – 79.68% | 24.31% – 25.83%
+
+3/15/30 phút + độ cong/nhiễu | 80.03% – 80.30% | 23.44% – 26.02%
+
+1/5/15/30 phút không bổ sung | 79.89% – 81.34% | 22.06% – 28.29%
+
+1/5/15/30 phút + độ cong/nhiễu | 78.06% – 81.93% | 22.92% – 25.84%
+
+5/15/30 phút không bổ sung | 78.13% – 81.03% | 22.03% – 25.89%
+
+5/15/30 phút + độ cong/nhiễu | 78.23% – 82.79% | 23.62% – 24.89%
+
+3/15 phút không bổ sung | 78.99% – 81.10% | 20.73% – 26.48%
+
+3/15 phút + độ cong/nhiễu | 76.68% – 79.89% | 20.52% – 25.72%
+
+CHI TIẾT CẤU HÌNH ĐÃ CHỌN: kịchbản | dương/âm | full_plain | full_combo | cấu hìnhchọn. Mỗi ô=recall/FPR; — là thiếu mẫu tương ứng.
+
+early_onset | 395/5 | 85.57% / 26.67% | 86.58% / 53.33% | 84.30% / 60.00%
+
+heldout_exponential | 284/116 | 77.23% / 10.34% | 75.35% / 10.63% | 80.40% / 13.22%
+
+heldout_turnaround | 53/347 | 96.23% / 50.05% | 93.08% / 48.13% | 94.34% / 51.10%
+
+natural_diurnal | 0/400 | — / 0.83% | — / 2.50% | — / 1.25%
+
+natural_gate_crossing | 0/400 | — / 0.83% | — / 0.58% | — / 0.75%
+
+novel_cosine_plateau | 221/179 | 74.51% / 40.41% | 75.41% / 35.75% | 72.25% / 35.75%
+
+novel_gaussian_heat_pulse | 99/301 | 89.56% / 26.47% | 89.23% / 24.92% | 84.18% / 22.92%
+
+novel_logistic_decay | 21/379 | 92.06% / 35.18% | 87.30% / 29.02% | 79.37% / 24.63%
+
+novel_stretched_exponential | 187/213 | 79.86% / 32.86% | 83.42% / 30.67% | 80.75% / 31.92%
+
+oscillating_heating | 387/13 | 83.12% / 84.62% | 86.13% / 82.05% | 84.07% / 82.05%
+
+real_normal | 0/240 | — / 0.00% | — / 0.00% | — / 0.00%
+
+sensor_drift | 0/400 | — / 3.75% | — / 4.50% | — / 2.08%
+
+sensor_spike | 0/400 | — / 1.33% | — / 0.00% | — / 0.33%
+
+sensor_stuck | 0/400 | — / 0.00% | — / 0.00% | — / 0.00%
+
+sigmoid_heating | 258/142 | 95.48% / 43.19% | 95.35% / 38.03% | 93.28% / 30.28%
+
+threshold_linear | 200/200 | 45.50% / 2.17% | 39.17% / 6.33% | 40.33% / 6.00%
+
+threshold_saturation | 200/200 | 72.17% / 11.83% | 68.33% / 13.17% | 72.33% / 15.67%
+
+threshold_turnaround | 200/200 | 67.00% / 7.17% | 67.33% / 10.50% | 70.17% / 10.50%
+
+two_stage_heating | 389/11 | 93.74% / 90.91% | 95.37% / 90.91% | 93.92% / 87.88%
+
+unobservable_future_onset | 398/2 | 0.25% / 0.00% | 1.59% / 0.00% | 0.84% / 0.00%
+
+GIỚI HẠN: 35 epoch là ngân sách đối chứng, không tối ưu hết mọi mô hình. Đặc trưng thủ công vẫn mang thông tin đa thời gian; dữ liệu mô phỏng chưa hiệu chuẩn vật lý. Điểm sigmoid chưa phải xác suất sự cố thực địa đã hiệu chuẩn. Không có dữ liệu thiếu NaN hoặc đầu phân loại nguyên nhân. Không điều chỉnh sau test; nếu dùng kết quả để phát triển tiếp cần test khác.
+
+KIỂM ĐỊNH: 25 bài kiểm thử trong lượt này; xác minh 600 nhóm chỉ số, 30 checkpoint và tái tạo xác suất validation/test. Chuẩn hóa chỉ bằng train; không trùng quỹ đạo giữa các split; hash nguồn không đổi; mask đúng và nhánh cảnh báo không đọc biểu diễn đầy đủ của V5. Không có reviewer độc lập.

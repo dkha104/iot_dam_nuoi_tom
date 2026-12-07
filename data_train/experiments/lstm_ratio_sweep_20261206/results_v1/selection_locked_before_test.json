@@ -1,0 +1,202 @@
+{
+  "selection": {
+    "normal": {
+      "knee": {
+        "pareto_ratios": [
+          0,
+          15,
+          20,
+          25,
+          30,
+          50
+        ],
+        "knee_ratio": null,
+        "max_normalized_chord_distance": 0.03523136788687971,
+        "reason": "No sufficiently strong positive bend"
+      },
+      "best_balanced_ratio": 0,
+      "normal_feasible_ratios": {
+        "0.0": [
+          0
+        ],
+        "0.05": [
+          0
+        ]
+      },
+      "seed_knees": [
+        {
+          "seed": 17,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08110146311724974,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 29,
+          "pareto_ratios": [
+            0,
+            15,
+            50,
+            30
+          ],
+          "knee_ratio": 50,
+          "max_normalized_chord_distance": 0.07667920177470365,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 43,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            30,
+            40,
+            35,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08703061978465824,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        }
+      ]
+    },
+    "balanced": {
+      "knee": {
+        "pareto_ratios": [
+          0,
+          15,
+          20,
+          25,
+          50
+        ],
+        "knee_ratio": null,
+        "max_normalized_chord_distance": 0.04857371034867856,
+        "reason": "No sufficiently strong positive bend"
+      },
+      "best_balanced_ratio": 0,
+      "normal_feasible_ratios": {
+        "0.0": [
+          0
+        ],
+        "0.05": [
+          0
+        ]
+      },
+      "seed_knees": [
+        {
+          "seed": 17,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08110146311724974,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 29,
+          "pareto_ratios": [
+            0,
+            15,
+            50,
+            25,
+            45
+          ],
+          "knee_ratio": 50,
+          "max_normalized_chord_distance": 0.23181864673320632,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 43,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            30,
+            40,
+            35,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08703061978465824,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        }
+      ]
+    }
+  },
+  "checkpoint_sha256": {
+    "models/ratio_00_seed_17/balanced.pt": "e3a6dfc4a44860b43f6d87013c3be1d891cabd357677d5e6e24b95494af54c98",
+    "models/ratio_00_seed_17/normal.pt": "e3a6dfc4a44860b43f6d87013c3be1d891cabd357677d5e6e24b95494af54c98",
+    "models/ratio_00_seed_29/balanced.pt": "6214bb8ea17ea22cd324d8b85dd933bd4cab4af21bff94f30e428e29fd870361",
+    "models/ratio_00_seed_29/normal.pt": "6214bb8ea17ea22cd324d8b85dd933bd4cab4af21bff94f30e428e29fd870361",
+    "models/ratio_00_seed_43/balanced.pt": "7bf3505b0a627758bf0a64e7fba3f020661a2c6cd527ce79c1b80da76e6acd30",
+    "models/ratio_00_seed_43/normal.pt": "7bf3505b0a627758bf0a64e7fba3f020661a2c6cd527ce79c1b80da76e6acd30",
+    "models/ratio_15_seed_17/balanced.pt": "063ca7dfc0df19ce322470f5840bc30be6f28a0aadf7a24e3eb63745627f7f5f",
+    "models/ratio_15_seed_17/normal.pt": "063ca7dfc0df19ce322470f5840bc30be6f28a0aadf7a24e3eb63745627f7f5f",
+    "models/ratio_15_seed_29/balanced.pt": "c89aa10de27bc78da0e46afe1c2b2c7b961a970c8d596f2df13a1e9603740959",
+    "models/ratio_15_seed_29/normal.pt": "c89aa10de27bc78da0e46afe1c2b2c7b961a970c8d596f2df13a1e9603740959",
+    "models/ratio_15_seed_43/balanced.pt": "b6f40bd085608f1f503a02f852715b55a4529b76f3e70474f505680e3e0f86db",
+    "models/ratio_15_seed_43/normal.pt": "b6f40bd085608f1f503a02f852715b55a4529b76f3e70474f505680e3e0f86db",
+    "models/ratio_20_seed_17/balanced.pt": "b3912c35273ec755ce986ca5b9340b258dce3a4da94f4b5e6bd14f467206c810",
+    "models/ratio_20_seed_17/normal.pt": "b3912c35273ec755ce986ca5b9340b258dce3a4da94f4b5e6bd14f467206c810",
+    "models/ratio_20_seed_29/balanced.pt": "054edd46a6c9cdb31c978feacba1a7c45bc9de5aeca5c6a9f0dfbe9031a17cbc",
+    "models/ratio_20_seed_29/normal.pt": "054edd46a6c9cdb31c978feacba1a7c45bc9de5aeca5c6a9f0dfbe9031a17cbc",
+    "models/ratio_20_seed_43/balanced.pt": "9686794dd6d7c9e56e8c42af53c57a10d1741920154948d7e0348af4134a96a3",
+    "models/ratio_20_seed_43/normal.pt": "9686794dd6d7c9e56e8c42af53c57a10d1741920154948d7e0348af4134a96a3",
+    "models/ratio_25_seed_17/balanced.pt": "2032cc3b00cfc8ca70597b8c58583b6ea1999e875c501fcdc42c70b7e3f51bdc",
+    "models/ratio_25_seed_17/normal.pt": "2032cc3b00cfc8ca70597b8c58583b6ea1999e875c501fcdc42c70b7e3f51bdc",
+    "models/ratio_25_seed_29/balanced.pt": "c0933a489d4b9d202f1862d6f4c5820cbf0f28f73e02e2ce0582390c48a39a61",
+    "models/ratio_25_seed_29/normal.pt": "880d46409c805833b329c1f2a5d0d559fb71111afd540c3de83984e614e3addb",
+    "models/ratio_25_seed_43/balanced.pt": "e5935f5a8d05842fe210e11f7c1c909e129023f7ac6314f07586d404eb281a58",
+    "models/ratio_25_seed_43/normal.pt": "e5935f5a8d05842fe210e11f7c1c909e129023f7ac6314f07586d404eb281a58",
+    "models/ratio_30_seed_17/balanced.pt": "3dbac1c440bc7787f8f0bce46e95055ab232f8614612862aafe4344386111a6b",
+    "models/ratio_30_seed_17/normal.pt": "3dbac1c440bc7787f8f0bce46e95055ab232f8614612862aafe4344386111a6b",
+    "models/ratio_30_seed_29/balanced.pt": "31e46913b48f03f604c88c066af03c2383e26e806d1fec2a34cabbfe98e20314",
+    "models/ratio_30_seed_29/normal.pt": "31e46913b48f03f604c88c066af03c2383e26e806d1fec2a34cabbfe98e20314",
+    "models/ratio_30_seed_43/balanced.pt": "434fb868f5eae63d9645015f050bdbe0ccff0cb614d6349133f08a1b07fd95f3",
+    "models/ratio_30_seed_43/normal.pt": "434fb868f5eae63d9645015f050bdbe0ccff0cb614d6349133f08a1b07fd95f3",
+    "models/ratio_35_seed_17/balanced.pt": "4bf85321c3ed9e246435e65c880bd08a15a5a1e113aaa1da5ece19ee811db673",
+    "models/ratio_35_seed_17/normal.pt": "4bf85321c3ed9e246435e65c880bd08a15a5a1e113aaa1da5ece19ee811db673",
+    "models/ratio_35_seed_29/balanced.pt": "da00e95da8f50b05cf9230a9ca9620509b1aab73952b8773483f884f4c210d26",
+    "models/ratio_35_seed_29/normal.pt": "da00e95da8f50b05cf9230a9ca9620509b1aab73952b8773483f884f4c210d26",
+    "models/ratio_35_seed_43/balanced.pt": "271802d198d791049696b4731f45e307394c91b7aab006610f2e3335b7bf8930",
+    "models/ratio_35_seed_43/normal.pt": "271802d198d791049696b4731f45e307394c91b7aab006610f2e3335b7bf8930",
+    "models/ratio_40_seed_17/balanced.pt": "cb576cb944913199a30990469272a4e519fa5e57d56451db9791c6dea951661d",
+    "models/ratio_40_seed_17/normal.pt": "cb576cb944913199a30990469272a4e519fa5e57d56451db9791c6dea951661d",
+    "models/ratio_40_seed_29/balanced.pt": "114c8e4506febb214a69f6d0a9cb3691af0b4fcd60ed1838ae6e0853b4baf320",
+    "models/ratio_40_seed_29/normal.pt": "114c8e4506febb214a69f6d0a9cb3691af0b4fcd60ed1838ae6e0853b4baf320",
+    "models/ratio_40_seed_43/balanced.pt": "8a7ba80c5783201d08030c35c1ba5951dc0fffaf9b1cca8fd8a88ea27ad9828c",
+    "models/ratio_40_seed_43/normal.pt": "8a7ba80c5783201d08030c35c1ba5951dc0fffaf9b1cca8fd8a88ea27ad9828c",
+    "models/ratio_45_seed_17/balanced.pt": "7b7ce54f46c40878143b88af00a729834a592bd1bac3c7abf6b0134de2b5fe41",
+    "models/ratio_45_seed_17/normal.pt": "7b7ce54f46c40878143b88af00a729834a592bd1bac3c7abf6b0134de2b5fe41",
+    "models/ratio_45_seed_29/balanced.pt": "9002be266e223be97371672025fa876a6ba0960861898aee99071317270b583d",
+    "models/ratio_45_seed_29/normal.pt": "6f579f721ef5397659bb0d885cf2871f220fa1c585ca2a3c57206a15b1915f47",
+    "models/ratio_45_seed_43/balanced.pt": "b1d62cf3f39fc9874916944f0ce3e65453be67dc6438a944d3e9803754ab953b",
+    "models/ratio_45_seed_43/normal.pt": "b1d62cf3f39fc9874916944f0ce3e65453be67dc6438a944d3e9803754ab953b",
+    "models/ratio_50_seed_17/balanced.pt": "fcb9b330d54ddab339f7565533e210187b7002336c10b447b07878175da4b660",
+    "models/ratio_50_seed_17/normal.pt": "fcb9b330d54ddab339f7565533e210187b7002336c10b447b07878175da4b660",
+    "models/ratio_50_seed_29/balanced.pt": "671c6ba47c76e74da106acc11a38e3f7133f3bda4fec9886a2b7676c8d78bc08",
+    "models/ratio_50_seed_29/normal.pt": "39a0e7ea81694147da38e20dede1e5dc4d145226346cd29868d56c74804a8f51",
+    "models/ratio_50_seed_43/balanced.pt": "9b41d3095131d70616be998f1bfcd368c8279bdf741695ee68430e959cc74bfb",
+    "models/ratio_50_seed_43/normal.pt": "9b41d3095131d70616be998f1bfcd368c8279bdf741695ee68430e959cc74bfb"
+  },
+  "test_used_for_selection": false,
+  "test_is_reused_exploratory": true
+}

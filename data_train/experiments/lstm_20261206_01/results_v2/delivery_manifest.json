@@ -1,0 +1,366 @@
+{
+  "BAO_CAO_KET_QUA.txt": {
+    "sha256": "0943d4c76e1e95a98250b6807129431186898f76e4057efaab8a58f4ba9cdbe8",
+    "bytes": 13165
+  },
+  "completion.json": {
+    "sha256": "c2389276198a7fd868a59ba75dc3e5ff6b3dacf6e3dd543a5d19c6b2e5826d5e",
+    "bytes": 346
+  },
+  "local_verification.json": {
+    "sha256": "7f6adf81c2473125f76b09295f01598048bbe9c0db083f7f83316d820cdc05ad",
+    "bytes": 589
+  },
+  "metrics_per_seed.csv": {
+    "sha256": "0b73421f8858e1139634f89b8987581f2c23d3537636f7165d0090c9e2773f01",
+    "bytes": 10258
+  },
+  "metrics_summary.csv": {
+    "sha256": "57cf1e2565eba14fdc292a9911a21bc46edb4bc024a0d704dc8c17adf3f5aebd",
+    "bytes": 4250
+  },
+  "ph_common_validation_origins.json": {
+    "sha256": "837c0df610fa58d7b556264dec3e9473b97cc0c85ad25e203a0e1fa31d63445d",
+    "bytes": 1849
+  },
+  "ph_comparison.png": {
+    "sha256": "ea3158ffe0a13b2e7450cd4d2afe80c86f180cb7828ba017c39da21f0212fc2a",
+    "bytes": 39402
+  },
+  "predictions.csv": {
+    "sha256": "9417b09a6fb9062786e6389bd5efa6406f2aea1e1951d77621b2503ff386e9ad",
+    "bytes": 1487926
+  },
+  "progress.log": {
+    "sha256": "dd5fca225bada3f2fd765145807b7ad5ccaac67e90ebc0c59ed535b438ade886",
+    "bytes": 3112
+  },
+  "protocol_locked_before_training.json": {
+    "sha256": "da379354a7adf58959825613d4ca7852ab2b060cbdc27a6697fbd42d173ad7f8",
+    "bytes": 2924
+  },
+  "resume_provenance.json": {
+    "sha256": "4c1b2068f07bf4fcab82e79d3bd10bdd6cd540495da0f7c939d82d06b80b25ec",
+    "bytes": 4347
+  },
+  "selection_locked_before_test.json": {
+    "sha256": "054001ad78c42c15d4f001034351a70a17a25784d9689959a2e6832372f345fe",
+    "bytes": 3322
+  },
+  "synthetic_stress_lineage.csv": {
+    "sha256": "f42145006f85f5d87237f091296554f3d01219c9da30975ed7d2bfad86bfd915",
+    "bytes": 21664
+  },
+  "synthetic_stress_test.npz": {
+    "sha256": "d3480fda434372ae862625acd072a7cc5d8bab5ae5511593503794406bf9ac77",
+    "bytes": 43986
+  },
+  "synthetic_train_lineage.csv": {
+    "sha256": "d02a2a907d7164e3b37de3667d3a36c6bd574fda831ebaead58e73ac0455ecd6",
+    "bytes": 125338
+  },
+  "synthetic_train_pool_25pct.npz": {
+    "sha256": "e68b703424a18485125ab92552474250578243ce35686265675fee8c7c1dfbd4",
+    "bytes": 312832
+  },
+  "temperature_common_validation_origins.json": {
+    "sha256": "7e293a2972d1027b38f413fa85403073ff0b777abae8ea35cf523b43af4306c1",
+    "bytes": 10637
+  },
+  "temperature_comparison.png": {
+    "sha256": "e6e46530c9df46944bce4f689504c8a3f0d40b4fb477bcac87168f946ad55892",
+    "bytes": 66112
+  },
+  "training_runs.json": {
+    "sha256": "f7d744876cadc6fb2da5139768b27ae736da05c362f06e72574771697283e40a",
+    "bytes": 17607
+  },
+  "models/ph_real_L180_seed17/history.csv": {
+    "sha256": "7bb95ae3c6c3c73745ba5f78b106605926786c66428c6ef8312088b1a7366c52",
+    "bytes": 1359
+  },
+  "models/ph_real_L180_seed17/model_info.json": {
+    "sha256": "b9a97a419db5e7ec60159992c93c552d30221c6371262dd5be1d0c6dd2a6f7a6",
+    "bytes": 594
+  },
+  "models/ph_real_L180_seed17/weights.pt": {
+    "sha256": "c992535b78b896ca9f3602641cb8ab6255ceb706a0bc62c8588a5aecff0c6c7d",
+    "bytes": 21013
+  },
+  "models/ph_real_L180_seed29/history.csv": {
+    "sha256": "623f85e9be353ae1340c298134e3ec524c3597fcad5ef3507956bfa50a5c7c00",
+    "bytes": 1174
+  },
+  "models/ph_real_L180_seed29/model_info.json": {
+    "sha256": "b941ca8f9463e679a58b6403be0399881a818a5257fc882c76d67e188985f486",
+    "bytes": 595
+  },
+  "models/ph_real_L180_seed29/weights.pt": {
+    "sha256": "cd0e348bc18b311a57036fdac1157f4c1aad97e840dba0cd823aaf23b8518ea5",
+    "bytes": 21013
+  },
+  "models/ph_real_L180_seed43/history.csv": {
+    "sha256": "74d1b6efbf69a8b33662692fa1b81644a8b267e24d579fa05649032b7c689cb0",
+    "bytes": 1314
+  },
+  "models/ph_real_L180_seed43/model_info.json": {
+    "sha256": "351d95ec948126f6e1e42a69453f0ae8ede22591ade4496725857d7dc1bd175a",
+    "bytes": 595
+  },
+  "models/ph_real_L180_seed43/weights.pt": {
+    "sha256": "b4fe7c16833a70fc52f93a478d7ce23539b3b59979060d288645d025086ae276",
+    "bytes": 21013
+  },
+  "models/ph_real_L360_seed17/history.csv": {
+    "sha256": "a7b7a6604382c104eaa320b15f2da5f52b12c8e008d1bb4b7f52ef4cb65f00c8",
+    "bytes": 1311
+  },
+  "models/ph_real_L360_seed17/model_info.json": {
+    "sha256": "cbceda9234f90e3f544c591b00ef12870748459025613fad41d33a393a5e43e1",
+    "bytes": 594
+  },
+  "models/ph_real_L360_seed17/weights.pt": {
+    "sha256": "e470c5f2c2d7657467ceef281c13a92e91bdede0853810f20545439aec823741",
+    "bytes": 21013
+  },
+  "models/ph_real_L360_seed29/history.csv": {
+    "sha256": "9002d4c31c764b9dba2e8a23e6d3171a8e50e9b69801fa8bc6a48c6348219f1d",
+    "bytes": 1397
+  },
+  "models/ph_real_L360_seed29/model_info.json": {
+    "sha256": "8bd6b063b1beb3f26c64877d49d69a9d8bb61167cf1ebdddb88fc54c788d4754",
+    "bytes": 594
+  },
+  "models/ph_real_L360_seed29/weights.pt": {
+    "sha256": "5870ecfe7dfe3ef8ef071e2232d9890b8832ee012140a8eeb047307ec1ed84cd",
+    "bytes": 21013
+  },
+  "models/ph_real_L360_seed43/history.csv": {
+    "sha256": "3e53f10cd778ebe40bb52ae75e383cd81a2ec1b1ff9a90e0948e548f42c0dcc3",
+    "bytes": 1313
+  },
+  "models/ph_real_L360_seed43/model_info.json": {
+    "sha256": "cb8b6c2a05db4386d2348c706ba09fc4a414b1fa864fbdb89e3e6d23068a177b",
+    "bytes": 595
+  },
+  "models/ph_real_L360_seed43/weights.pt": {
+    "sha256": "44d0ece69b04193942ff5ba391c1b8579d1a0ce0452c2568f3c7a32418f1d19f",
+    "bytes": 21013
+  },
+  "models/ph_real_L60_seed17/history.csv": {
+    "sha256": "598a4638a08984c99f9d028073faa967a1983a999a66e3d17d889d85b59cd8c7",
+    "bytes": 999
+  },
+  "models/ph_real_L60_seed17/model_info.json": {
+    "sha256": "907c34aa8a512d24387a78a80d0b6df51ce3c476a809b738a5a5606c1e42aa68",
+    "bytes": 594
+  },
+  "models/ph_real_L60_seed17/weights.pt": {
+    "sha256": "8cea77cacdcc3ca16dddd1b0e74830968857d0bed6bc22b3998ec7547c189d87",
+    "bytes": 21013
+  },
+  "models/ph_real_L60_seed29/history.csv": {
+    "sha256": "f53fae6718d175072348b4b5aa7b5add7cc5aaff92baf179c2140293af137195",
+    "bytes": 871
+  },
+  "models/ph_real_L60_seed29/model_info.json": {
+    "sha256": "88634b497a68fd86faa2ed5f3dbf5112033bcfb3cde767305d4d5528c6aee372",
+    "bytes": 593
+  },
+  "models/ph_real_L60_seed29/weights.pt": {
+    "sha256": "35755684451af7bcbe52694fe9a75dd8d8097d85d530b11a0e8fea3d4194455d",
+    "bytes": 21013
+  },
+  "models/ph_real_L60_seed43/history.csv": {
+    "sha256": "f79ca926f315b1ee398f69d37853fef6776d359eb69fdc60790a30ee34c77ea6",
+    "bytes": 1488
+  },
+  "models/ph_real_L60_seed43/model_info.json": {
+    "sha256": "bef15bbbd8b71e1d0350c17a72f9c1d4194d49d3fee20c566fc65df94c3e93a2",
+    "bytes": 594
+  },
+  "models/ph_real_L60_seed43/weights.pt": {
+    "sha256": "85415c2e2847bbef31ac420e49a2d01b6a2c50b15e01e321140795ccc214ee0c",
+    "bytes": 21013
+  },
+  "models/temperature_aug10_L360_seed17/history.csv": {
+    "sha256": "8e714906ed7bd7824c1ec6cda21bdf86e7907e9af6981f2d2518ee5d9bee13aa",
+    "bytes": 513
+  },
+  "models/temperature_aug10_L360_seed17/model_info.json": {
+    "sha256": "1572f5241fd066974725a103fcda3326169735332f601112a9414d834404aa7b",
+    "bytes": 602
+  },
+  "models/temperature_aug10_L360_seed17/weights.pt": {
+    "sha256": "dbe75c809e52e14eec17dd9d92508f6bfbc43a47d8afbe24142061b10573c03c",
+    "bytes": 21013
+  },
+  "models/temperature_aug10_L360_seed29/history.csv": {
+    "sha256": "f41ad0783eb6aafc47dc3d53d668e657bcd45ce2dc04f0cfcc6c2a1c3a6868c1",
+    "bytes": 510
+  },
+  "models/temperature_aug10_L360_seed29/model_info.json": {
+    "sha256": "098abd5586f5455dd93ae76dedbd68b01f251b59798d2e0edff2ab5e1c4a2e31",
+    "bytes": 603
+  },
+  "models/temperature_aug10_L360_seed29/weights.pt": {
+    "sha256": "cdf812d307b5ba74514177bac35d2400c6c6a662b7be79e53f8d80e2e051fe8f",
+    "bytes": 21013
+  },
+  "models/temperature_aug10_L360_seed43/history.csv": {
+    "sha256": "6a4d4635361c471dfe29861dc805459216bd584b36eb69c4e57d5a3f37ae481a",
+    "bytes": 513
+  },
+  "models/temperature_aug10_L360_seed43/model_info.json": {
+    "sha256": "f39214eb08245a90305c48e03d95415f6342241e4cd3c2ee4e354ede18c902d9",
+    "bytes": 602
+  },
+  "models/temperature_aug10_L360_seed43/weights.pt": {
+    "sha256": "bba79cfffe60cde9bde92ce95acf2b1363bbbe8396af486867332d95daee0085",
+    "bytes": 21013
+  },
+  "models/temperature_aug25_L360_seed17/history.csv": {
+    "sha256": "e45987e30925230f39fef1b644d4a95bd0d73059912e4321c26addcf61e90a20",
+    "bytes": 510
+  },
+  "models/temperature_aug25_L360_seed17/model_info.json": {
+    "sha256": "7e428283bc431467d5730a6397db95e988891366e68227789777ab1e3bb4fdbc",
+    "bytes": 594
+  },
+  "models/temperature_aug25_L360_seed17/weights.pt": {
+    "sha256": "b3086c9a5ca241f86689b308d0633ed456f7ee5a605027359cef2897bb9e0621",
+    "bytes": 21013
+  },
+  "models/temperature_aug25_L360_seed29/history.csv": {
+    "sha256": "7eae2ec2dbacc60719f366e958e0ef928111ae0dbbec8ee9ef3411937562a874",
+    "bytes": 511
+  },
+  "models/temperature_aug25_L360_seed29/model_info.json": {
+    "sha256": "4bfa23e56fb5bd423de30d3db3140acc80d7fa16ace3b4b8c286bfa947f2daed",
+    "bytes": 603
+  },
+  "models/temperature_aug25_L360_seed29/weights.pt": {
+    "sha256": "e3900549d9a681b098301fdae26592184157bf83564c6e693bd01c4f04d40882",
+    "bytes": 21013
+  },
+  "models/temperature_aug25_L360_seed43/history.csv": {
+    "sha256": "4f16e8d8b54c94d77db5021e719343a2defd74c8d67f2a3f89529b2d6f5a55eb",
+    "bytes": 508
+  },
+  "models/temperature_aug25_L360_seed43/model_info.json": {
+    "sha256": "21da308f9ee499e810298ac88256ddf88db84cb017ea795a59aab39829995e3e",
+    "bytes": 601
+  },
+  "models/temperature_aug25_L360_seed43/weights.pt": {
+    "sha256": "34a78a4d0f88733a05f8fbc6bfba46bbb2bd65371d35d9ff0ba8fb9411b32971",
+    "bytes": 21013
+  },
+  "models/temperature_real_L180_seed17/history.csv": {
+    "sha256": "1ab62adcc5429732a8b77cae52e6f1aab151f3d04a6551f656cc2b1b61c73b12",
+    "bytes": 577
+  },
+  "models/temperature_real_L180_seed17/model_info.json": {
+    "sha256": "569c7a94ae4b008006ae4763eb33e1126249712b56d53b868037b7c37ce99960",
+    "bytes": 602
+  },
+  "models/temperature_real_L180_seed17/weights.pt": {
+    "sha256": "a5303ace1a45c4688a3b2412f2609d49678c0f4976e92dedf8dd15d92fb2a014",
+    "bytes": 21013
+  },
+  "models/temperature_real_L180_seed29/history.csv": {
+    "sha256": "0fd7d6e31b2b3654d718399206526bcd60138653813a0252106096aaeed8d0d6",
+    "bytes": 670
+  },
+  "models/temperature_real_L180_seed29/model_info.json": {
+    "sha256": "1ccfd8972ccd15cb4d2b35c1e5710b525f5a922d8215a3551419952eeeff52c4",
+    "bytes": 601
+  },
+  "models/temperature_real_L180_seed29/weights.pt": {
+    "sha256": "09cfee8f26f3f32f94fbcd468c24a8894b7918c7595b8c5e589b6a6306d6de43",
+    "bytes": 21013
+  },
+  "models/temperature_real_L180_seed43/history.csv": {
+    "sha256": "516efb3132358e70412429e6a27c90d6bdf6002f9c020f556924d286f91a12d1",
+    "bytes": 623
+  },
+  "models/temperature_real_L180_seed43/model_info.json": {
+    "sha256": "1546cec0cf3822f5981321dd67630a4e3be8903121f3ea8543a5783e4c9d93f3",
+    "bytes": 601
+  },
+  "models/temperature_real_L180_seed43/weights.pt": {
+    "sha256": "5dad3e9166c77ed9d29dc70dc6a6724214c88e269fca89e5acd853e6890962ec",
+    "bytes": 21013
+  },
+  "models/temperature_real_L360_seed17/history.csv": {
+    "sha256": "9f620d32c60c01765f541c14ae0929d4a25fcc2ad47d52fd5327ae33301de61f",
+    "bytes": 580
+  },
+  "models/temperature_real_L360_seed17/model_info.json": {
+    "sha256": "41f85b4a335b0d7903bb8b6aa14a63b1320f979671f23fcc5752a1686aaec11e",
+    "bytes": 601
+  },
+  "models/temperature_real_L360_seed17/weights.pt": {
+    "sha256": "095c4fe4698474c44316a6b23035ccc7e4658a1727b2e9c0bd439f4f9c8bce6b",
+    "bytes": 21013
+  },
+  "models/temperature_real_L360_seed29/history.csv": {
+    "sha256": "b5e1ef1a4585f51609aa5cdb8de2a3f00213339c148d93185236e409a9f5c268",
+    "bytes": 577
+  },
+  "models/temperature_real_L360_seed29/model_info.json": {
+    "sha256": "21baa3dd32bc9d41cb391dce02363ed7d9b323278f54ac499dc9b8593c50482c",
+    "bytes": 601
+  },
+  "models/temperature_real_L360_seed29/weights.pt": {
+    "sha256": "8cd0771085d4c5be41085e02fa3b3a6c3265b40998e9fe66b3dabe6688c1dff0",
+    "bytes": 21013
+  },
+  "models/temperature_real_L360_seed43/history.csv": {
+    "sha256": "3739f303d48ec4d6031dae4f6d078a255c359bacd7ebe07d09a911cbc7badd0a",
+    "bytes": 576
+  },
+  "models/temperature_real_L360_seed43/model_info.json": {
+    "sha256": "219bce0cd698d4b23b0c1f398d6599b7d8a9cc86d0304b6ddc199ac1b87af4f8",
+    "bytes": 602
+  },
+  "models/temperature_real_L360_seed43/weights.pt": {
+    "sha256": "afca02d20bd152f94135a5c99c8e194636dc2f9d1cce2f940a0fdb4c99d20945",
+    "bytes": 21013
+  },
+  "models/temperature_real_L60_seed17/history.csv": {
+    "sha256": "d2e05f960721dfd941ffd40f011c88f9064e7bc32c81d097205b9788103bee55",
+    "bytes": 577
+  },
+  "models/temperature_real_L60_seed17/model_info.json": {
+    "sha256": "73cd8e18a6acdc1af936fa76c85488716303323242b801f9a352046fb84ff00f",
+    "bytes": 601
+  },
+  "models/temperature_real_L60_seed17/weights.pt": {
+    "sha256": "5fc623e937b98d331e815e5741f2afac0a2cb1c2c9478db3e65e301bd505393a",
+    "bytes": 21013
+  },
+  "models/temperature_real_L60_seed29/history.csv": {
+    "sha256": "fe3e93cf6813d2f3c5e00f4a88a2c6924697a58d38eed047b2d61c0d66b013ba",
+    "bytes": 716
+  },
+  "models/temperature_real_L60_seed29/model_info.json": {
+    "sha256": "92ce98bd934b859ee93b0c6890f32f3732e2b88b75b9d74d32be3634179485a9",
+    "bytes": 601
+  },
+  "models/temperature_real_L60_seed29/weights.pt": {
+    "sha256": "fa6761b2d63db4a1dca16fcc733adabcc4c552f404fa11a704d570fb055c8af6",
+    "bytes": 21013
+  },
+  "models/temperature_real_L60_seed43/history.csv": {
+    "sha256": "61d148cc9949f398b1663e9d8101e7d337d3f070d3bc4a291c257943f29cbba4",
+    "bytes": 844
+  },
+  "models/temperature_real_L60_seed43/model_info.json": {
+    "sha256": "73784aa6e9df9c83ed438ee7293f78e138a0269ce634244ce47784dc9b2a0f20",
+    "bytes": 592
+  },
+  "models/temperature_real_L60_seed43/weights.pt": {
+    "sha256": "47e9f7860c20ac6dce908da683fb578e4da9f2bded84c03b171efa7e70463bcd",
+    "bytes": 21013
+  }
+}

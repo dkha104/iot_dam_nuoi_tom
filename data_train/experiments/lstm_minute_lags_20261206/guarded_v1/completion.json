@@ -1,0 +1,8 @@
+{
+  "fits": 9,
+  "checkpoints": 9,
+  "seconds": 25.9300468,
+  "single_lstm": true,
+  "inactive_output_exact": true,
+  "no_integration": true
+}

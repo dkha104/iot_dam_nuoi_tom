@@ -1,0 +1,14 @@
+{
+  "promote": false,
+  "forecast_preservation": "Exact V5 outputs on all 7040 test windows; historical real test matches teacher",
+  "alarm_finding": "Simple head has best macro recall among tested new arms; added features and BiLSTM do not show a consistent gain under this training budget",
+  "normal_alarm_warning": "Synthetic diurnal FPR: head0%, features3.5%, uni6.42%, bi9.17%; all historical real test FPR0%",
+  "strict_validation_seeds": {
+    "head": 2,
+    "features": 0,
+    "uni": 0,
+    "bi": 0
+  },
+  "no_integration": true,
+  "post_test_adjustment": false
+}

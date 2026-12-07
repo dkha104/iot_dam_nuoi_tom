@@ -1,0 +1,111 @@
+V7 — THÊM/BỎ TỪNG NHÓM ĐẶC TRƯNG CẢNH BÁO, 06/12/2026
+
+Đã thực hiện 42 lượt train: 14 cấu hình x3 seed,35epoch,Adam0.001,BCE,batch128. Không tích hợp hệ thống. Giữ nguyên mọi kết quả cũ.
+
+Cùng dữ liệu, cùng khởi tạo và thứ tự minibatch cho mỗi seed; mọi đầu cảnh báo có 2.977 tham số với 27 vị trí đặc trưng cố định. Nhóm tắt được nhân0 sau chuẩn hóa train-only. Số tham số danh nghĩa bằng nhau, số đầu vào hoạt động khác nhau là chủ đích của phép loại bỏ.
+
+Sáu nhóm rời nhau: độ dốc4, độ cong/thay đổi tốc độ5, nhiễu quanh xu hướng4, đỉnh/quay đầu6, liên tục tăng/giảm4, dấu hiệu cảm biến4. Nhánh cảnh báo dùng biểu diễn V5 đóng băng, không học lại LSTM.
+
+Train:3.600 mô phỏng+1.500 real train; validation:2.400 mô phỏng+473 real validation; test:7.200 mô phỏng mới+240 real test cũ. Các seed sinh mới710271/710272/710273. Thêm họ cosine tăng/bão hòa/hạ nhiệt giữ riêng; các họ logistic suy giảm và mũ giãn cũng không vào train hiện tại. Đây không phải dữ liệu ao thật mới.
+
+Mỗi epoch chọn ngưỡng trên validation. Strict yêu cầu pooled recall>=80%, macro FPR<=10%, FPR real0, diurnal<=0.5%. Trong miền đạt ưu tiên macroFPR thấp rồi recall cao. Nếu không đạt lưu diagnostic có phạt thiếu recall. Nhóm thắng được khóa bằng validation trước khi sinh test: ưu tiên số seed strict nhiều nhất, rồi điểm validation trung bình thấp nhất.
+
+Lựa chọn đã khóa: Không thêm đặc trưng; đạt strict 0/3 seed. Không chọn lại nhóm theo test.
+
+Dự báo nhiệt độ giữ nguyên từng giá trị V5 ở tất cả test. Real test khớp teacher; các hạn chế nhiệt độ V5 trên dữ liệu mới vẫn có thể tồn tại. Cảnh báo bình thường được chấm riêng, không đồng nhất bảo toàn nhiệt độ với không báo sai.
+
+BẢNG ĐỐI CHIẾU — trung bình3seed, không phải ensemble; dấu—là thiếu mẫu tương ứng. Recall gộp bỏ nhóm tác động chưa xuất hiện; macro FPR là trung bình từng họ có ca âm, có thể bị nhiễu khi một họ ít ca âm.
+
+Cấu hình | strict validation | recall test | macro FPR test | FPR ngày đêm | FPR real
+
+Không thêm đặc trưng | 0/3 | 78.36% | 16.55% | 0.00% | 0.00%
+
+Toàn bộ 27 đặc trưng | 0/3 | 78.42% | 16.86% | 1.00% | 0.00%
+
+Chỉ thêm Độ dốc | 0/3 | 77.60% | 16.40% | 0.00% | 0.00%
+
+Chỉ thêm Độ cong và thay đổi tốc độ | 0/3 | 77.77% | 15.57% | 0.00% | 0.00%
+
+Chỉ thêm Nhiễu quanh xu hướng | 0/3 | 77.89% | 16.18% | 0.00% | 0.00%
+
+Chỉ thêm Đỉnh và quay đầu | 0/3 | 78.49% | 17.52% | 0.50% | 0.00%
+
+Chỉ thêm Liên tục tăng/giảm | 0/3 | 78.34% | 17.72% | 1.92% | 0.00%
+
+Chỉ thêm Bước nhảy và đứng giá trị | 0/3 | 78.36% | 17.53% | 1.08% | 0.00%
+
+Bỏ Độ dốc | 0/3 | 78.09% | 17.50% | 1.08% | 0.00%
+
+Bỏ Độ cong và thay đổi tốc độ | 0/3 | 78.11% | 17.34% | 1.75% | 0.00%
+
+Bỏ Nhiễu quanh xu hướng | 0/3 | 78.02% | 17.66% | 1.42% | 0.00%
+
+Bỏ Đỉnh và quay đầu | 0/3 | 78.20% | 16.27% | 1.67% | 0.00%
+
+Bỏ Liên tục tăng/giảm | 0/3 | 78.64% | 17.32% | 1.83% | 0.00%
+
+Bỏ Bước nhảy và đứng giá trị | 0/3 | 78.57% | 18.32% | 4.83% | 0.00%
+
+ĐÓNG GÓP TỪNG NHÓM TRÊN TEST (điểm phần trăm; không dùng để chọn lại nhóm)
+
+Nhóm | thêm riêng: thay đổi recall / giảm macroFPR so với none | bỏ khỏi all: thay đổi recall / thay đổi macroFPR
+
+Độ cong và thay đổi tốc độ | -0.60 / +0.98 | -0.31 / +0.48
+
+Đỉnh và quay đầu | +0.13 / -0.96 | -0.23 / -0.59
+
+Liên tục tăng/giảm | -0.02 / -1.17 | +0.21 / +0.46
+
+Nhiễu quanh xu hướng | -0.48 / +0.37 | -0.41 / +0.80
+
+Bước nhảy và đứng giá trị | +0.00 / -0.98 | +0.14 / +1.46
+
+Độ dốc | -0.76 / +0.15 | -0.33 / +0.64
+
+Giảm macroFPR khi thêm nhóm là dấu hiệu hữu ích nếu recall không bị đánh đổi quá nhiều. Bỏ nhóm mà FPR tăng cho thấy nhóm có ích trong tổ hợp; hai phép thử không nhất thiết đồng ý vì đặc trưng tương tác. Ba seed chưa đủ khẳng định ý nghĩa thống kê hay tính phổ quát.
+
+CHI TIẾT NHÓM ĐÃ CHỌN — recall/FPR, so với none và all trên cùng test
+
+Kịch bản | dương/âm mỗi seed | none | all | nhóm chọn
+
+early_onset | 393/7 | 65.22% / 23.81% | 87.28% / 61.90% | 65.22% / 23.81%
+
+heldout_exponential | 281/119 | 56.58% / 1.68% | 45.55% / 1.12% | 56.58% / 1.68%
+
+heldout_turnaround | 44/356 | 75.76% / 27.25% | 56.82% / 19.66% | 75.76% / 27.25%
+
+natural_diurnal | 0/400 | — / 0.00% | — / 1.00% | — / 0.00%
+
+natural_gate_crossing | 4/396 | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00%
+
+novel_cosine_plateau | 216/184 | 63.89% / 43.48% | 63.73% / 39.49% | 63.89% / 43.48%
+
+novel_logistic_decay | 26/374 | 94.87% / 17.29% | 94.87% / 13.19% | 94.87% / 17.29%
+
+novel_stretched_exponential | 188/212 | 72.70% / 39.31% | 70.74% / 34.43% | 72.70% / 39.31%
+
+oscillating_heating | 385/15 | 95.32% / 77.78% | 93.94% / 66.67% | 95.32% / 77.78%
+
+real_normal | 0/240 | — / 0.00% | — / 0.00% | — / 0.00%
+
+sensor_drift | 0/400 | — / 0.17% | — / 0.17% | — / 0.17%
+
+sensor_spike | 0/400 | — / 0.33% | — / 0.00% | — / 0.33%
+
+sensor_stuck | 0/400 | — / 0.00% | — / 0.00% | — / 0.00%
+
+sigmoid_heating | 263/137 | 95.31% / 17.27% | 93.66% / 15.33% | 95.31% / 17.27%
+
+threshold_linear | 200/200 | 60.00% / 2.50% | 52.17% / 1.50% | 60.00% / 2.50%
+
+threshold_saturation | 200/200 | 82.17% / 11.50% | 80.50% / 9.83% | 82.17% / 11.50%
+
+threshold_turnaround | 200/200 | 82.33% / 7.00% | 80.50% / 5.83% | 82.33% / 7.00%
+
+two_stage_heating | 393/7 | 95.17% / 28.57% | 92.79% / 33.33% | 95.17% / 28.57%
+
+unobservable_future_onset | 399/1 | 0.00% / 0.00% | 1.50% / 0.00% | 0.00% / 0.00%
+
+Không gọi điểm sigmoid là xác suất sự cố thực địa đã hiệu chuẩn. Không có dữ liệu hỏng/mất mẫu NaN, không có đầu phân loại nguyên nhân. Không dùng test để chỉnh ngưỡng hay train tiếp.
+
+KIỂM ĐỊNH:22 unit tests trong lượt này; xác minh 798 nhóm chỉ số,42 checkpoint và xác suất validation/test; scaler train-only; không trùng toàn bộ quỹ đạo giữa các split; nguồn và nhánh nhiệt độ không đổi. Không có reviewer độc lập.

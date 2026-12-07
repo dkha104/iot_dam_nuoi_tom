@@ -1,0 +1,12 @@
+MODEL CARD — offline research candidate (v3)
+Single block-partitioned LSTM (BlockGuardedLSTM) with frozen 32-unit normal core and trainable 32-unit correction block.
+Input: 61 consecutive completed native-minute temperature medians (degrees C), chronological order.
+Use guarded_v3_core.inputs(raw, 0.15), construct BlockGuardedLSTM with matching real_only teacher weights, load guarded_v3 strict.pt. Exactly one nn.LSTM at inference.
+Gate: observed past 15-minute rise >= 0.15 C; future event threshold remains >= 0.5 C at +15 min.
+Selected model files:
+{
+  "17": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed17\\strict.pt",
+  "29": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed29\\strict.pt",
+  "43": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed43\\strict.pt"
+}
+No production integration.

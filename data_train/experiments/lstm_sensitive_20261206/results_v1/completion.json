@@ -1,0 +1,7 @@
+{
+  "training_runs": 12,
+  "checkpoints": 25,
+  "elapsed_seconds": 160.6582296,
+  "source_and_previous_outputs_unchanged": true,
+  "no_integration": true
+}

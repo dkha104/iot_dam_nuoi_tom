@@ -1,0 +1,15 @@
+Plan: PLAN.md in this directory; user requested increased single-LSTM sensitivity and continued offline execution.
+
+Completed: 8 sensitivity tests observed RED then GREEN. Four variants, three seeds, 60 epochs each, fixed 25% synthetic prefix, unchanged >=0.5 C/+15min numerical event definition. All old data/models and environment retained; no live-system or hardware calls, no Git mutations, no deletion or replacement.
+
+Selection frozen before reused-test loading: no model family had strict-qualified checkpoints for all three seeds. Diagnostic sensitivity selection chose relative_mse. Extra event penalties .1 and .3 were tested but did not win the predeclared selection score.
+
+Selected validation: recall 94.40%, precision 90.75%, synthetic negative-window FPR 12.62%; real MAE 0.04994 C. Selected reused test: recall 93.63%, precision 88.97%, synthetic FPR 18.13%, real FPR 0%, real MAE 0.04343 C. Normal +15min error is worse than the real-only reference even though average three-horizon MAE improves. Do not claim strict non-degradation.
+
+Verification complete: 100 metric rows independently recomputed, 100 checkpoint-domain forecasts reproduced with separately reconstructed temporal features, 25 checkpoint hashes verified. Source and prior experiment hashes unchanged. Strict constraints/selection checked per seed and horizon; equal train budgets checked.
+
+Report execution note: direct Python execution of report_sensitive.py raised a Non-UTF-8 SyntaxError although reading the entire file as UTF-8 and compiling its bytes succeeded. Explicit UTF-8 decode and compile execution produced the report successfully; report_launcher.py records that path. No training or metric code was changed for this authoring issue. Cause in runtime file parsing is not otherwise established.
+
+Visual inspection: sensitivity_comparison.png rendered legibly. Test metrics are exploratory because this same chronological test has been viewed before. No external verification of real anomaly events exists.
+
+Independent agent review not retried: previous action was blocked by automatic approval review due workspace credit exhaustion. Local author verification completed; do not call it independent review.

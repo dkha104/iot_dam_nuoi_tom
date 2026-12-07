@@ -1,0 +1,73 @@
+{
+  "strict_candidate_available": false,
+  "selected_for_report": {
+    "arm": "lags_1_2_3_30",
+    "policy": "diagnostic",
+    "real_mae": 0.04283354241494592,
+    "core_recall": 0.9055555555555556,
+    "core_fpr": 0.11368015414258188,
+    "hard_fpr": 0.0,
+    "strict_feasible": false,
+    "diagnostic_score": 0.3326816849623191,
+    "ranking": [
+      -0.910813682155266,
+      0.4006991956557135,
+      0.04283354241494592
+    ]
+  },
+  "best_feature_diagnostic": {
+    "arm": "lags_1_2_3_30",
+    "policy": "diagnostic",
+    "real_mae": 0.04283354241494592,
+    "core_recall": 0.9055555555555556,
+    "core_fpr": 0.11368015414258188,
+    "hard_fpr": 0.0,
+    "strict_feasible": false,
+    "diagnostic_score": 0.3326816849623191,
+    "ranking": [
+      -0.910813682155266,
+      0.4006991956557135,
+      0.04283354241494592
+    ]
+  },
+  "selected_results": [
+    {
+      "split": "validation",
+      "arm": "lags_1_2_3_30",
+      "policy": "diagnostic",
+      "normal_mae": 0.0428335424149459,
+      "core_mae": 0.4006991956557135,
+      "core_recall": 0.9055555555555556,
+      "core_precision": 0.9325438775312094,
+      "core_fpr": 0.1136801541425818,
+      "hard_fpr": 0.0,
+      "normal_fpr": 0.0,
+      "normal_change_pct": 24.53803421174441,
+      "normal_all_horizons_no_increase": false,
+      "mae_15": 0.0282971070970423,
+      "mae_30": 0.0363702095252178,
+      "mae_60": 0.0638333106225775
+    },
+    {
+      "split": "test",
+      "arm": "lags_1_2_3_30",
+      "policy": "diagnostic",
+      "normal_mae": 0.0357526055088749,
+      "core_mae": 0.4145660612318251,
+      "core_recall": 0.9103448275862068,
+      "core_precision": 0.920956985952614,
+      "core_fpr": 0.119298245614035,
+      "hard_fpr": 0.0,
+      "normal_fpr": 0.0,
+      "normal_change_pct": 28.657936746965774,
+      "normal_all_horizons_no_increase": false,
+      "mae_15": 0.0286204232109917,
+      "mae_30": 0.0281365791956583,
+      "mae_60": 0.0505008141199747
+    }
+  ],
+  "not_integrated": true,
+  "same_native_minute_targets_all_arms": true,
+  "older_five_minute_scores_not_directly_comparable": true,
+  "test_calendar_previously_explored": true
+}

@@ -1,0 +1,22 @@
+{
+  "BAO_CAO_CAI_TIEN_V3.txt": {
+    "sha256": "d4b1344670ac801249ec4e1a61c82b54ac627bf6fd49052775ee9fc4d84e5c1b",
+    "bytes": 5092
+  },
+  "final_comparison_v3.csv": {
+    "sha256": "490afa6de67640de484019271d3d13dd6ed738ca1687373984c11c3a198b2b28",
+    "bytes": 1718
+  },
+  "final_comparison_v3.png": {
+    "sha256": "f4cdcdc6e81fce99525b0ce47d37fd3ae9d323a137c51ae6f7fa8b2788644667",
+    "bytes": 130757
+  },
+  "MODEL_CARD.txt": {
+    "sha256": "ba64568bd8f9ba1e39110f7e0bab1fa36a7da22dd65f480743fbc684db5297da",
+    "bytes": 1069
+  },
+  "selected_model.json": {
+    "sha256": "f1e33a3b1af9830c731ef907d914599baa510d6a59277398b6069aff0197dd37",
+    "bytes": 1055
+  }
+}

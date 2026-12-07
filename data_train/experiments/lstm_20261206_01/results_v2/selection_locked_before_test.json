@@ -1,0 +1,39 @@
+{
+  "selected_lookbacks": {
+    "temperature": 360,
+    "ph": 180
+  },
+  "criterion": "Mean validation MAE across 3 horizons and 3 seeds; identical common validation origins across lookbacks. Each checkpoint selected by that real validation MAE only.",
+  "variants_frozen": [
+    "real",
+    "aug10",
+    "aug25"
+  ],
+  "model_files_sha256": {
+    "models/ph_real_L180_seed17/weights.pt": "c992535b78b896ca9f3602641cb8ab6255ceb706a0bc62c8588a5aecff0c6c7d",
+    "models/ph_real_L180_seed29/weights.pt": "cd0e348bc18b311a57036fdac1157f4c1aad97e840dba0cd823aaf23b8518ea5",
+    "models/ph_real_L180_seed43/weights.pt": "b4fe7c16833a70fc52f93a478d7ce23539b3b59979060d288645d025086ae276",
+    "models/ph_real_L360_seed17/weights.pt": "e470c5f2c2d7657467ceef281c13a92e91bdede0853810f20545439aec823741",
+    "models/ph_real_L360_seed29/weights.pt": "5870ecfe7dfe3ef8ef071e2232d9890b8832ee012140a8eeb047307ec1ed84cd",
+    "models/ph_real_L360_seed43/weights.pt": "44d0ece69b04193942ff5ba391c1b8579d1a0ce0452c2568f3c7a32418f1d19f",
+    "models/ph_real_L60_seed17/weights.pt": "8cea77cacdcc3ca16dddd1b0e74830968857d0bed6bc22b3998ec7547c189d87",
+    "models/ph_real_L60_seed29/weights.pt": "35755684451af7bcbe52694fe9a75dd8d8097d85d530b11a0e8fea3d4194455d",
+    "models/ph_real_L60_seed43/weights.pt": "85415c2e2847bbef31ac420e49a2d01b6a2c50b15e01e321140795ccc214ee0c",
+    "models/temperature_aug10_L360_seed17/weights.pt": "dbe75c809e52e14eec17dd9d92508f6bfbc43a47d8afbe24142061b10573c03c",
+    "models/temperature_aug10_L360_seed29/weights.pt": "cdf812d307b5ba74514177bac35d2400c6c6a662b7be79e53f8d80e2e051fe8f",
+    "models/temperature_aug10_L360_seed43/weights.pt": "bba79cfffe60cde9bde92ce95acf2b1363bbbe8396af486867332d95daee0085",
+    "models/temperature_aug25_L360_seed17/weights.pt": "b3086c9a5ca241f86689b308d0633ed456f7ee5a605027359cef2897bb9e0621",
+    "models/temperature_aug25_L360_seed29/weights.pt": "e3900549d9a681b098301fdae26592184157bf83564c6e693bd01c4f04d40882",
+    "models/temperature_aug25_L360_seed43/weights.pt": "34a78a4d0f88733a05f8fbc6bfba46bbb2bd65371d35d9ff0ba8fb9411b32971",
+    "models/temperature_real_L180_seed17/weights.pt": "a5303ace1a45c4688a3b2412f2609d49678c0f4976e92dedf8dd15d92fb2a014",
+    "models/temperature_real_L180_seed29/weights.pt": "09cfee8f26f3f32f94fbcd468c24a8894b7918c7595b8c5e589b6a6306d6de43",
+    "models/temperature_real_L180_seed43/weights.pt": "5dad3e9166c77ed9d29dc70dc6a6724214c88e269fca89e5acd853e6890962ec",
+    "models/temperature_real_L360_seed17/weights.pt": "095c4fe4698474c44316a6b23035ccc7e4658a1727b2e9c0bd439f4f9c8bce6b",
+    "models/temperature_real_L360_seed29/weights.pt": "8cd0771085d4c5be41085e02fa3b3a6c3265b40998e9fe66b3dabe6688c1dff0",
+    "models/temperature_real_L360_seed43/weights.pt": "afca02d20bd152f94135a5c99c8e194636dc2f9d1cce2f940a0fdb4c99d20945",
+    "models/temperature_real_L60_seed17/weights.pt": "5fc623e937b98d331e815e5741f2afac0a2cb1c2c9478db3e65e301bd505393a",
+    "models/temperature_real_L60_seed29/weights.pt": "fa6761b2d63db4a1dca16fcc733adabcc4c552f404fa11a704d570fb055c8af6",
+    "models/temperature_real_L60_seed43/weights.pt": "47e9f7860c20ac6dce908da683fb578e4da9f2bded84c03b171efa7e70463bcd"
+  },
+  "note": "No test arrays loaded before this lock; no hyperparameter changes after it."
+}

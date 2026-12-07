@@ -1,0 +1,79 @@
+{
+  "strict_selected": {
+    "gate": 0.15,
+    "policy": "strict",
+    "mean_score": 0.34181759794476557,
+    "core_recall": 0.8477777777777779,
+    "core_f1": 0.900791873300272,
+    "core_fpr": 0.059730250481695564,
+    "hard_fpr": 0.0,
+    "real_mae": 0.03439394453755281,
+    "rank": [
+      -0.900791873300272,
+      0.059730250481695564,
+      0.4559028738396868,
+      0.03439394453755281
+    ]
+  },
+  "diagnostic_selected": {
+    "gate": 0.15,
+    "policy": "diagnostic",
+    "mean_score": 0.3393705844572897,
+    "core_recall": 0.8444444444444444,
+    "core_f1": 0.8999224430875721,
+    "core_fpr": 0.055876685934489405,
+    "hard_fpr": 0.0,
+    "real_mae": 0.03439394453755281,
+    "rank": [
+      -0.8999224430875721,
+      0.055876685934489405,
+      0.4573706151287069,
+      0.03439394453755281
+    ]
+  },
+  "strict_candidates": [
+    {
+      "gate": 0.15,
+      "policy": "strict",
+      "mean_score": 0.34181759794476557,
+      "core_recall": 0.8477777777777779,
+      "core_f1": 0.900791873300272,
+      "core_fpr": 0.059730250481695564,
+      "hard_fpr": 0.0,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.900791873300272,
+        0.059730250481695564,
+        0.4559028738396868,
+        0.03439394453755281
+      ]
+    }
+  ],
+  "diagnostic_candidates": [
+    {
+      "gate": 0.15,
+      "policy": "diagnostic",
+      "mean_score": 0.3393705844572897,
+      "core_recall": 0.8444444444444444,
+      "core_f1": 0.8999224430875721,
+      "core_fpr": 0.055876685934489405,
+      "hard_fpr": 0.0,
+      "real_mae": 0.03439394453755281,
+      "rank": [
+        -0.8999224430875721,
+        0.055876685934489405,
+        0.4573706151287069,
+        0.03439394453755281
+      ]
+    }
+  ],
+  "test_evaluated_for_selection": false,
+  "model_sha256": {
+    "models/gate15_seed17/diagnostic.pt": "acd33d46da18eeaceab418ba8a1f4d6ead59979450c2c4729e6c488aab820231",
+    "models/gate15_seed17/strict.pt": "4b82be35677067e704f5f12268db7192d1932f45807755836bad4db4abfd7516",
+    "models/gate15_seed29/diagnostic.pt": "bc39c343e29b3c2305b9d6983283158e6076f516aef85bd8515b5d707fa43abe",
+    "models/gate15_seed29/strict.pt": "bc39c343e29b3c2305b9d6983283158e6076f516aef85bd8515b5d707fa43abe",
+    "models/gate15_seed43/diagnostic.pt": "2229bb8dfb0616bc77cdfd9cedf5068121e89c78498b127975b57762d637f035",
+    "models/gate15_seed43/strict.pt": "2229bb8dfb0616bc77cdfd9cedf5068121e89c78498b127975b57762d637f035"
+  }
+}

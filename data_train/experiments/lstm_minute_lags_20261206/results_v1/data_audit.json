@@ -1,0 +1,31 @@
+{
+  "raw_sha256": "ac69aff715a31f3f35439247b02d9e7bf95e409652bf88e5f15329c6effb9dba",
+  "cadence_minutes": 1,
+  "lookback_points": 61,
+  "lookback_elapsed_minutes": 60,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "origin_stride_minutes": 5,
+  "interpolation": false,
+  "minute_count": 79636,
+  "eligible_minutes": 48079,
+  "windows": {
+    "train": 4229,
+    "validation": 473,
+    "test": 240
+  },
+  "synthetic_train_count": 1057,
+  "enhanced_hard_count": 422,
+  "ordinary_cases_paired_exactly": true,
+  "target_definition": "completed native-minute median at +15/+30/+60; differs from older five-minute median targets",
+  "scaler": {
+    "mean": 24.09526350478855,
+    "std": 0.8942956117719394,
+    "fit_partition": "train",
+    "count": 37172
+  },
+  "timezone": "unknown; original naive timestamps retained"
+}

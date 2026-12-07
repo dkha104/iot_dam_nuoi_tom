@@ -1,0 +1,83 @@
+{
+  "selected": {
+    "arm": "lag3_15_30_combo",
+    "strict_seeds": 0,
+    "mean_value": 0.4345164016053353,
+    "mean_recall": 0.8119568995481404,
+    "mean_macro_fpr": 0.17816211027641823
+  },
+  "all_arms": [
+    {
+      "arm": "full_plain",
+      "strict_seeds": 0,
+      "mean_value": 0.4580730651753113,
+      "mean_recall": 0.8057003823427181,
+      "mean_macro_fpr": 0.1971393754603825
+    },
+    {
+      "arm": "full_combo",
+      "strict_seeds": 0,
+      "mean_value": 0.43526825308972716,
+      "mean_recall": 0.8129996524157108,
+      "mean_macro_fpr": 0.18395592950843334
+    },
+    {
+      "arm": "lag3_15_30_plain",
+      "strict_seeds": 0,
+      "mean_value": 0.4420547741974954,
+      "mean_recall": 0.8088286409454293,
+      "mean_macro_fpr": 0.18754133806721204
+    },
+    {
+      "arm": "lag3_15_30_combo",
+      "strict_seeds": 0,
+      "mean_value": 0.4345164016053353,
+      "mean_recall": 0.8119568995481404,
+      "mean_macro_fpr": 0.17816211027641823
+    },
+    {
+      "arm": "lag1_5_15_30_plain",
+      "strict_seeds": 0,
+      "mean_value": 0.4778354016521667,
+      "mean_recall": 0.8070907194994786,
+      "mean_macro_fpr": 0.1979371397224872
+    },
+    {
+      "arm": "lag1_5_15_30_combo",
+      "strict_seeds": 0,
+      "mean_value": 0.4568827363586117,
+      "mean_recall": 0.8063955509210984,
+      "mean_macro_fpr": 0.18925778170277474
+    },
+    {
+      "arm": "lag5_15_30_plain",
+      "strict_seeds": 0,
+      "mean_value": 0.44569418098728025,
+      "mean_recall": 0.8116093152589503,
+      "mean_macro_fpr": 0.18997417557200738
+    },
+    {
+      "arm": "lag5_15_30_combo",
+      "strict_seeds": 0,
+      "mean_value": 0.46956454253799723,
+      "mean_recall": 0.8050052137643379,
+      "mean_macro_fpr": 0.19115996424828544
+    },
+    {
+      "arm": "lag3_15_plain",
+      "strict_seeds": 0,
+      "mean_value": 0.4741888311126495,
+      "mean_recall": 0.8060479666319083,
+      "mean_macro_fpr": 0.18692454298344444
+    },
+    {
+      "arm": "lag3_15_combo",
+      "strict_seeds": 0,
+      "mean_value": 0.4562160811223582,
+      "mean_recall": 0.8043100451859576,
+      "mean_macro_fpr": 0.183871451123369
+    }
+  ],
+  "qualified_all_seeds": false,
+  "rule": "maximize strict seed count, then minimize mean validation objective"
+}

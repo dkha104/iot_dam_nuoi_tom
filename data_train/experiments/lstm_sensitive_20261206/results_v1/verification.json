@@ -1,0 +1,13 @@
+{
+  "all_checks_passed": true,
+  "metric_rows_recomputed": 100,
+  "checkpoint_domain_predictions_reproduced": 100,
+  "checkpoint_hashes_verified": 25,
+  "independent_feature_reconstruction": true,
+  "unchanged_05C_threshold": true,
+  "source_and_previous_experiments_unchanged": true,
+  "strict_selection_verified_each_horizon_and_each_seed": true,
+  "all_fits_equal_budget": true,
+  "review": "local self-verification, no independent reviewer",
+  "script_sha256": "af2eba39a3f7fe74dd5e8ccf0abf912cc253895ac2dbce31f53ff130514b98fc"
+}

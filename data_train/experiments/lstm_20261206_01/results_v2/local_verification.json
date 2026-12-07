@@ -1,0 +1,13 @@
+{
+  "all_checks_passed": true,
+  "verification_type": "Separate local verification script, not independent human/agent review",
+  "score_rows_recomputed": 81,
+  "checkpoint_domain_evaluations_reproduced": 21,
+  "all_24_checkpoint_hashes_match": true,
+  "prepared_dataset_hashes_unchanged": true,
+  "synthetic_input_target_coherence": true,
+  "train_test_synthetic_lineage_disjoint": true,
+  "equal_maximum_optimizer_step_budget": true,
+  "summary_statistics_recomputed": true,
+  "verification_script_sha256": "e8de97576a4dc75e42c59f57347c4e28473daa441f901d154cde4e99c8a73548"
+}

@@ -1,0 +1,43 @@
+KẾT QUẢ CHÍNH — QUÉT TỶ LỆ MÔ PHỎNG 15–50%
+
+Đã hoàn tất 27 lượt (9 mức gồm 0% đối chứng × 3 seed), mỗi lượt 60 epoch. Lưu 54 checkpoint theo hai tiêu chí. Không tích hợp vào hệ thống.
+
+Kết luận: chưa có điểm khuỷu tay rõ và ổn định. Không có tỷ lệ 15–50% nào đạt mục tiêu vừa cải thiện sự kiện vừa bảo toàn sai số bình thường trong thí nghiệm này.
+
+Điểm gãy yếu nhất đáng xem xét nằm tại 25%: khoảng cách chuẩn hóa 0.04857, dưới ngưỡng 0.05 đã khóa trước khi chạy. Con số sát ngưỡng không chứng minh hoàn toàn không có độ cong; nó cho thấy kết luận khuỷu tay phụ thuộc tiêu chí. Khuỷu tay từng seed là 15%, 50%, 15%, nên không ổn định.
+
+Bảng chính dưới đây dùng checkpoint cân bằng và validation (nơi chọn tỷ lệ), trung bình 3 seed. MAE trung bình ba thời hạn 15/30/60 phút, đơn vị °C; recall là tỷ lệ bắt được cửa sổ tăng >=0.5 °C ở +15 phút.
+
+Tỷ lệ | MAE thật | MAE mô phỏng | Recall mô phỏng (%) | FPR mô phỏng (%)
+
+0% | 0.06327 | 1.02770 | 0.00 | 0.00
+
+15% | 0.14297 | 0.89072 | 0.00 | 0.00
+
+20% | 0.18340 | 0.84691 | 0.00 | 0.00
+
+25% | 0.19851 | 0.74248 | 27.73 | 10.17
+
+30% | 0.20458 | 0.74332 | 26.29 | 6.40
+
+35% | 0.22421 | 0.80678 | 0.00 | 0.00
+
+40% | 0.22518 | 0.80540 | 0.00 | 0.00
+
+45% | 0.24341 | 0.71149 | 31.90 | 18.64
+
+50% | 0.22778 | 0.70751 | 31.32 | 12.43
+
+25%: MAE bình thường tăng 213.8% so với 0%; MAE mô phỏng giảm 27.8%; recall trung bình 27.73%. Recall này do một seed đạt 83.19%, hai seed còn lại 0%; không phải ba mô hình đều bắt được khoảng 28%.
+
+Test cũ tại 25%: MAE thật 0.13920 °C, MAE mô phỏng 0.77753 °C, recall 25.84%. Đây là kiểm tra thăm dò trên test đã xem trước, không dùng để chọn lại tỷ lệ hay khẳng định hiệu quả thực địa.
+
+Cả chính sách chọn theo bình thường và chọn cân bằng đều cho 0% là điểm số tổng hợp tốt nhất. Không tỷ lệ augmented nào vượt qua kiểm tra giữ nguyên MAE từng thời hạn/FPR thật; ngay cả nới MAE thêm tối đa 5% từng thời hạn vẫn không có tỷ lệ augmented đạt. 0% bảo vệ dự báo bình thường nhưng chưa giải quyết tăng nhanh.
+
+Nếu tiếp tục nghiên cứu riêng một tỷ lệ trong 15–50%, có thể giữ 25% làm ứng viên thăm dò vì có điểm gãy yếu và dùng ít mô phỏng hơn 45–50%; đây không phải chọn mô hình triển khai. Chỉ quét thêm tỷ lệ chưa giải quyết được sự xung đột của mục tiêu học trong cấu hình hiện tại. Đánh giá hướng thay hàm lỗi/đặc trưng cần một thí nghiệm khác với validation theo thời gian và giới hạn suy giảm được định trước.
+
+Đã kiểm định lại 224 dòng chỉ số, tái tạo 216 lượt checkpoint/tập dự báo, kiểm tra 54 hash trọng số và nguồn dữ liệu bất biến. 23 bài kiểm tra thuộc ba bộ dữ liệu/thí nghiệm đều đạt. Mô phỏng không phải sự kiện thật; cửa sổ chồng lấn không độc lập; SD giữa seed không phải khoảng tin cậy.
+
+File đọc tiếp: BAO_CAO_QUET_TY_LE.txt, comparison_table.csv, normal_quality_crosscheck.csv, validation_ratio_curves.png, pareto_readable.png, reused_test_curves.png. Mọi kết quả cũ được giữ nguyên.
+
+Chưa có reviewer độc lập: yêu cầu gọi agent trước đó bị hệ thống xét duyệt chặn vì workspace hết credit; đã hoàn tất kiểm định tại máy, không thử vượt qua chặn này.

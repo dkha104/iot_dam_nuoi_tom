@@ -1,0 +1,68 @@
+{
+  "strict_candidate_available": false,
+  "selected_for_report": {
+    "variant": "relative_mse",
+    "policy": "sensitivity",
+    "normal_mae": 0.04993675779111034,
+    "recall": 0.9439655172413793,
+    "precision": 0.9075096099949261,
+    "f2": 0.9364255060532992,
+    "synthetic_fpr": 0.12617702448210924,
+    "sensitivity_score": 0.2692099572647104,
+    "strict_feasible": false,
+    "ranking": [
+      -0.9364255060532992,
+      0.4723724493738168,
+      0.04993675779111034
+    ]
+  },
+  "selected_results": [
+    {
+      "split": "validation",
+      "variant": "relative_mse",
+      "policy": "sensitivity",
+      "real_mae": 0.0499367577911103,
+      "synthetic_mae": 0.4723724493738168,
+      "recall": 0.9439655172413792,
+      "precision": 0.907509609994926,
+      "f2": 0.9364255060532992,
+      "synthetic_fpr": 0.1261770244821092,
+      "real_fpr": 0.0,
+      "real_mae_15": 0.0414544799605713,
+      "real_mae_30": 0.0466337569282612,
+      "real_mae_60": 0.0617220364844983,
+      "normal_mae_change_vs_real_only_pct": -21.071831389202124,
+      "per_horizon_no_increase_vs_real_only": {
+        "15": false,
+        "30": true,
+        "60": true
+      },
+      "recall_improvement_vs_old25_percentage_points": 66.66666666666666
+    },
+    {
+      "split": "test_reused",
+      "variant": "relative_mse",
+      "policy": "sensitivity",
+      "real_mae": 0.0434325216749124,
+      "synthetic_mae": 0.4916608990418131,
+      "recall": 0.9363295880149812,
+      "precision": 0.8896896209868069,
+      "f2": 0.9266105749401964,
+      "synthetic_fpr": 0.1812865497076023,
+      "real_fpr": 0.0,
+      "real_mae_15": 0.0382761802847526,
+      "real_mae_30": 0.0331997239970725,
+      "real_mae_60": 0.0588216607429121,
+      "normal_mae_change_vs_real_only_pct": -15.895793425145088,
+      "per_horizon_no_increase_vs_real_only": {
+        "15": false,
+        "30": true,
+        "60": true
+      },
+      "recall_improvement_vs_old25_percentage_points": 67.79026217228464
+    }
+  ],
+  "selection_based_only_on_validation": true,
+  "test_reused_exploratory": true,
+  "no_integration": true
+}

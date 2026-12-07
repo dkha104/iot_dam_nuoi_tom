@@ -1,0 +1,152 @@
+[
+  {
+    "seed": 17,
+    "arm": "full_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "full_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag3_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag3_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag1_5_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag1_5_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag5_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag5_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag3_15_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "lag3_15_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "full_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "full_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag3_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag3_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag1_5_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag1_5_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag5_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag5_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag3_15_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "lag3_15_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "full_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "full_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag3_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag3_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag1_5_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag1_5_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag5_15_30_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag5_15_30_combo",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag3_15_plain",
+    "all_test_forecasts_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "lag3_15_combo",
+    "all_test_forecasts_exact": true
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "train_seed": 918273,
+  "validation_seed": 192837,
+  "test_seed": 72619384,
+  "epochs": 80,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "threshold_event": 0.5,
+  "source_hashes": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\run_v4.py": "448f6022bbd9adbc644254601c29bdab88c72150fcad6783eb3fdb74ba5a6df4",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\v4_core.py": "f49a5db246a4a2aee302fda833f78c6ded17114c73efe486f7fcf50a38c73762",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\PLAN_V4.txt": "3c9777e07a77932ab269d738c87254f06d34cd20203108b11fb760017941906d",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3_core.py": "542c9226cc30b62b7544ca96b6df25c9f12028ec797fef483148b6391cb66b1f",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\evaluate_v3_fresh.py": "973f8d4d977e8b164b0c3fd283cbb5fd918e8045555e89fad81959265a67e6da",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed17\\strict.pt": "4b82be35677067e704f5f12268db7192d1932f45807755836bad4db4abfd7516",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed29\\strict.pt": "bc39c343e29b3c2305b9d6983283158e6076f516aef85bd8515b5d707fa43abe",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v3\\models\\gate15_seed43\\strict.pt": "2229bb8dfb0616bc77cdfd9cedf5068121e89c78498b127975b57762d637f035"
+  },
+  "no_integration": true
+}

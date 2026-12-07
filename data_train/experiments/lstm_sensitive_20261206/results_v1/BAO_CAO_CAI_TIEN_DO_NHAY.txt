@@ -1,0 +1,63 @@
+BÁO CÁO CẢI TIẾN ĐỘ NHẠY LSTM NHIỆT ĐỘ — 06/12/2026 (Asia/Bangkok)
+
+Hoàn tất 12 lượt huấn luyện (4 biến thể × 3 seed), mỗi lượt 60 epoch. Ngưỡng tăng nhanh vẫn là +0.5 °C tại +15 phút. Chưa tích hợp vào hệ thống; dữ liệu, mô hình cũ và môi trường được giữ nguyên.
+
+Ứng viên báo cáo: relative_mse, checkpoint sensitivity. Có ứng viên đáp ứng toàn bộ ràng buộc nghiêm ngặt trên validation ở cả ba seed: False. Nếu False, đây chỉ là ứng viên ưu tiên độ nhạy, không tuyên bố bảo toàn chất lượng bình thường/báo sai.
+
+BẢNG SO SÁNH
+MAE là trung bình ba thời hạn 15/30/60 phút; các chỉ số là trung bình ba lần chạy, không phải ensemble. Recall/precision/FPR dựa trực tiếp trên dự báo nhiệt độ, không lấy từ một đầu phân loại riêng.
+
+validation
+Mô hình | checkpoint | MAE thật °C | MAE mô phỏng °C | recall % | precision % | FPR mô phỏng % | FPR thật %
+original_mse | sensitivity | 0.29164 | 0.53142 | 90.66 | 74.37 | 41.24 | 9.37
+relative_mse | sensitivity | 0.04994 | 0.47237 | 94.40 | 90.75 | 12.62 | 0.00
+relative_event01 | sensitivity | 0.05509 | 0.48139 | 93.97 | 90.47 | 12.99 | 0.00
+relative_event03 | sensitivity | 0.05215 | 0.47968 | 94.97 | 89.93 | 13.94 | 0.00
+old_real_only | normal | 0.06327 | 1.02770 | 0.00 | không xác định | 0.00 | 0.00
+old_25_balanced | balanced | 0.19851 | 0.74248 | 27.73 | 78.14 | 10.17 | 0.00
+
+test_reused
+Mô hình | checkpoint | MAE thật °C | MAE mô phỏng °C | recall % | precision % | FPR mô phỏng % | FPR thật %
+original_mse | sensitivity | 0.07566 | 0.52468 | 73.41 | 95.34 | 5.85 | 0.00
+relative_mse | sensitivity | 0.04343 | 0.49166 | 93.63 | 88.97 | 18.13 | 0.00
+relative_event01 | sensitivity | 0.04589 | 0.49889 | 93.26 | 88.92 | 18.13 | 0.00
+relative_event03 | sensitivity | 0.04528 | 0.49480 | 94.38 | 88.73 | 18.71 | 0.00
+old_real_only | normal | 0.05164 | 1.04012 | 0.00 | không xác định | 0.00 | 0.00
+old_25_balanced | balanced | 0.13920 | 0.77753 | 25.84 | 94.52 | 2.34 | 0.00
+
+Ứng viên trên validation: MAE thật thay đổi -21.07% so với mô hình cũ chỉ dữ liệu thật. Kiểm tra không tăng MAE riêng từng thời hạn: {'15': False, '30': True, '60': True}. Recall tăng +66.67 điểm phần trăm so với checkpoint cân bằng 25% cũ.
+
+Ứng viên trên test_reused: MAE thật thay đổi -15.90% so với mô hình cũ chỉ dữ liệu thật. Kiểm tra không tăng MAE riêng từng thời hạn: {'15': False, '30': True, '60': True}. Recall tăng +67.79 điểm phần trăm so với checkpoint cân bằng 25% cũ.
+
+Recall từng seed trên validation: 17: 94.40%, 29: 93.53%, 43: 95.26%
+
+Recall từng seed trên test_reused: 17: 93.26%, 29: 93.26%, 43: 94.38%
+
+CẢI TIẾN ĐÃ THỰC HIỆN
+Giữ một LSTM 32 nút ẩn. Thay đầu vào mức nhiệt tuyệt đối bằng bốn kênh: nhiệt so với giá trị cuối đã quan sát, chênh lệch 5 phút, chênh lệch 15 phút, và biến thiên của chênh lệch 5 phút. Tất cả chia cho thang cố định 0.5 °C. LSTM dự báo mức tăng/giảm, sau đó cộng nhiệt độ cuối để có dự báo tuyệt đối. Nhờ vậy mô hình có thể tập trung vào hình dạng biến động, bớt phụ thuộc mức nhiệt nền. Không dùng thêm cảm biến hay dữ liệu tương lai.
+
+Bốn biến thể: original_mse là mô hình cũ được huấn luyện lại với cùng quy trình và tiêu chí chọn mới; relative_mse chỉ đổi đặc trưng/biểu diễn đầu ra; relative_event01 và relative_event03 thêm phạt sự kiện trọng số 0.1 và 0.3. Một LSTM và một head dự báo ba giá trị ở mỗi mô hình. Các seed là lượt lặp thí nghiệm, không phải hệ thống nhiều nhánh.
+
+Loss: MSE theo °C chia phương sai scaler train; cộng lambda × BCEWithLogits((delta dự báo +15 phút - 0.5)/0.1, nhãn delta thực >=0.5), trọng số dương tính 2. Phạt sự kiện vừa đẩy dự báo lên khi bỏ sót vừa đẩy xuống khi báo sai. Logit này chỉ phục vụ huấn luyện, không được trình bày như xác suất đã hiệu chỉnh. Không hạ ngưỡng để làm recall tăng.
+
+Cùng 25% dữ liệu mô phỏng của lần quét trước: 3375 cửa sổ thật, 844 mô phỏng từ đúng prefix cũ; mỗi epoch lấy 3375 mẫu sau trộn, 27 bước optimizer. Cùng 360 phút lịch sử, bước 5 phút, seed 17/29/43, Adam lr .001, weight decay .0001, batch 128, clip 1, đủ 60 epoch. Không đổi bộ sinh và không tạo một test mới có lợi hơn.
+
+CHỌN CHECKPOINT
+Tham chiếu chất lượng bình thường là MAE validation từng thời hạn của mô hình cũ 0% (chọn theo bình thường), trung bình ba seed: [0.0368998682197751, 0.0541155301368421, 0.0987904415736862]. Mỗi checkpoint strict phải không vượt MAE ở bất kỳ thời hạn nào, không vượt FPR thật tham chiếu và FPR trên các cửa sổ mô phỏng âm tính <=10%. Trong các checkpoint đạt, ưu tiên F2 cao nhất, rồi MAE mô phỏng và MAE thật thấp hơn. F2 nhấn mạnh recall nhưng vẫn tính precision.
+
+Checkpoint sensitivity là chẩn đoán đánh đổi: tối thiểu hóa (1-recall)+FPR mô phỏng+0.1×trung bình tỷ số MAE thật từng thời hạn so với tham chiếu. Nó không bảo đảm đạt strict. Lưu thêm checkpoint MAE bình thường thấp nhất. Chọn họ mô hình bằng validation trước khi tải test; ứng viên strict yêu cầu cả ba seed có checkpoint đủ điều kiện, tránh chọn một seed may mắn.
+
+RỦI RO VÀ GIỚI HẠN
+Recall/FPR mô phỏng chỉ nói về tín hiệu giả định, chưa chứng minh dự báo sự cố ao thật. FPR mô phỏng đo các cửa sổ mà mức tăng 15 phút tới dưới 0.5 °C; những cửa sổ đó có thể đang tăng nhưng sắp dừng. FPR thật được báo riêng. Precision phụ thuộc tỷ lệ sự kiện trong dữ liệu, không thể suy ra precision thực địa từ bộ mô phỏng này.
+
+Validation và test đều đã được dùng ở các vòng thí nghiệm trước; đây là nghiên cứu thích nghi trên cùng dữ liệu, không phải xác nhận ngoài mẫu hoàn toàn mới. Test không dùng chọn mô hình trong lượt này nhưng vẫn phải gọi là thăm dò. Cần dữ liệu mới hoặc các khối thời gian đánh giá xác định trước trước khi quyết định vận hành.
+
+Dữ liệu thật đã lọc chất lượng hồi cứu; chỉ có 409 cửa sổ validation và 146 test đáp ứng lịch sử 6 giờ, nhiều cửa sổ chồng lấn. Chất lượng trên những khoảng được giữ không đại diện cho mọi dữ liệu thực địa. Không có ca tăng nhanh thật đã xác minh trong tập này. Không thể cam kết đoán được một tác động ngoài chưa để lại dấu hiệu. SD giữa 3 seed chỉ là biến động khởi tạo, không phải khoảng tin cậy hay biến động giữa các bộ sinh độc lập.
+
+KIỂM ĐỊNH
+8 bài kiểm tra cải tiến đã qua; nạp lại trọng số để tái tạo 100 lượt dự báo theo tập, tính lại toàn bộ chỉ số/nhãn sự kiện từ CSV, kiểm tra hash 25 checkpoint, tái tạo đặc trưng bằng công thức độc lập, xác minh chọn strict ở từng seed/từng thời hạn và ngân sách học bằng nhau. Hash nguồn và mọi kết quả thí nghiệm trước giữ nguyên.
+
+FILE VÀ TÁI LẬP
+protocol_locked_before_training.json; selection_locked_before_test.json; models/<variant>_seed<seed>/{normal.pt,sensitivity.pt,strict.pt nếu có,history.csv,info.json}; metrics_per_seed.csv; metrics_mean.csv; metrics_seed_std.csv; predictions.csv; comparison.csv; findings.json; verification.json; sensitivity_comparison.png. Chạy run_sensitive.py --output <thư mục mới> bằng Python môi trường ddos_detection hiện có. Không ghi đè kết quả cũ.
+
+Chưa có reviewer độc lập: lần gọi agent trước bị hệ thống xét duyệt chặn do workspace hết credit. Đã thực hiện kiểm định tại máy, không thử vượt qua chặn này.

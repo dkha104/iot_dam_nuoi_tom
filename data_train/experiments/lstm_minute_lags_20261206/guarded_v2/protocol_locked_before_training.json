@@ -1,0 +1,49 @@
+{
+  "thresholds_observed_past15_C": [
+    0.15,
+    0.2
+  ],
+  "future_event_threshold_C": 0.5,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 120,
+  "active_train_counts": {
+    "0.15": 671,
+    "0.2": 614
+  },
+  "examples_per_epoch": 512,
+  "batch": 128,
+  "learning_rate": 0.003,
+  "weight_decay": 0.0,
+  "single_lstm": true,
+  "frozen_normal_weights": true,
+  "trainable": "new input columns only + additive correction head",
+  "native_minute_dataset": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\results_v1",
+  "test_evaluated_only_after_selection": true,
+  "previously_explored_calendar": true,
+  "sha256": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\PLAN_GUARDED.md": "5173c8193eb9c3ad8e949d7259140e519fc97041bfb0016001e21fb1ac1379bf",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_core.py": "efdceaf05376dc463c56e93dbf79e7f53cd69b8dfc23a1e098cf8c19b4be95ab",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\run_guarded_continue.py": "4fa374480551ad3d64421b50d2282eaebb46dc22ed560315ffc27e8f21b59167",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\CONTINUATION.txt": "a1e95aff3a9347ee2d454687152715024aae18b6620af70a44c43c8de0f86ffd",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\results_v1\\data_manifest.json": "5aebc55a04c7303848d7f10adf91e44a31ee7ab1c0e544aa17f0620330180d5d"
+  },
+  "teacher_hashes": {
+    "17": "c57e55118257b0cbda0941291ed27879cb1e0370c30a89e201061350ae29a168",
+    "29": "503d6bca05cb8aba916a57005f884835c383c80be039fa1ecff9aa7ee7895181",
+    "43": "dcf297e9d5e17dc1bcfbbac8e3d0bd98bdaec02e500340319ea5a991acfaeb3e"
+  },
+  "warm_start_hashes": {
+    "0.15_17": "e6122b75fa2a59233474c2445f2d002cc4a78b307e0de9ae79f4f2f7d674d9d5",
+    "0.15_29": "0b2f1b010cde5fa9ffa502cd9da45b05146a32a243da03cf66adb7a7f49a84c3",
+    "0.15_43": "762a6b35b5dbe911f372b5cef7fd4c231bfef9d6b8cf0911a4f51fe30b4cba28",
+    "0.2_17": "1bf9518f9328db2797acb32231033687b7f2d597bd528694244fc538bf97ce94",
+    "0.2_29": "264f17ba6c7f01326f9a5af1c1136625e1a1029e1f63379578402c3ab98a0a41",
+    "0.2_43": "86d788719f35cf33b01929fca9672aea72ca79a27f0d9100c02b2078c648dd97"
+  },
+  "continuation_epochs": 120,
+  "optimizer_reset": true
+}

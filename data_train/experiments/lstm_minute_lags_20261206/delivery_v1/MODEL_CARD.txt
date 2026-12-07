@@ -1,0 +1,13 @@
+MODEL CARD — offline research candidate
+Single LSTM with frozen normal core and gated correction.
+Input: 61 consecutive completed native-minute temperature medians (degrees C), no missing/nonfinite values; chronological order. Output: temperatures at +15/+30/+60 minutes.
+Use guarded_core.inputs(raw,0.15), construct Guarded with matching real_only teacher weights, load selected strict.pt. Exactly one recurrent network at inference.
+Features: relative level, 1/2/3/5/15/30-minute differences, second difference at5minutes. Feature scale0.5C.
+Gate: observed past15-minute rise>=0.15C; event label remains future15-minute rise>=0.5C. Gate-off predictions equal corresponding minute real_only baseline. No global guarantee for all normal conditions.
+Selected model files:
+{
+  "17": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed17\\strict.pt",
+  "29": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed29\\strict.pt",
+  "43": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed43\\strict.pt"
+}
+This is not an ensemble. Do not choose a seed based on test. Test is exploratory. No production integration.

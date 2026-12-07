@@ -1,0 +1,19 @@
+{
+  "BAO_CAO_V4.txt": "24e6d0a5c8dfcbe5803cb7e6f060a71c768e7be18767b72dc813e44395ac6375",
+  "completion.json": "aa57ab1a41c739d980c8980eb64555e6eaad525bff95af3f223a40c79d4268fe",
+  "history.csv": "6a75c71db337510acae2c4f7394fee026f4f60850faca97906fcc4a06d8c807a",
+  "metrics_mean.csv": "72a9eb028c96e9fe19f8450e37db5c213260a186848dee733d922a4559bcd77f",
+  "metrics_per_seed.csv": "675b4d4be78581a61b79fe8f337ae55c9f3c7c574d8da97f6d7d6f4b7d533b8b",
+  "normal_preservation.json": "b601b4f3b352757e56e50edb51993c8b64dcf11d62212df8d39203c41d1cff06",
+  "predictions.npz": "7e260b870d46da520bdce3addefef8b919427a532e85cb43fe3d8258af19a9d3",
+  "protocol_before_training.json": "8ad4f4ecc18cafef123ac58f7fa0fc7feee68f165e72e5d61206abd2457025b3",
+  "seed17.pt": "1d50a9c79e3d2876b9327a9779e38c37606fd3cb757434cb85c8840e57eb6862",
+  "seed29.pt": "1efb249ee662775faf7a9d4d18929b2d78f40297ed9b48f1c82f6e592771f65b",
+  "seed43.pt": "b5a61cc8d3348f25eb128d660bb61717af29f4293ac1e5ca3156d4b85eb5f413",
+  "selection_before_test.json": "8f379661b31c7cd35fde57c011ce239e5d38eb5ce20bcd3ad10e61d9b0cff3a8",
+  "test.npz": "c6027bc98fa080c82089b71e3dd619fbf8e5aab8851040f992d30d5a67e20049",
+  "test_cases.csv": "301a8db986a916b689febcb872053be9455d494b3e0bd6b7939a281270953dfc",
+  "train.npz": "f5b182823022d22674ee8b4021a343a311bae5831e298827c8b03b8db13279a8",
+  "validation.npz": "25ead1e4248b83bd8c01df4790179cf051185894c6c454c5748a73a42ef921b9",
+  "verification.json": "b18c2130a18e560062668cad9d3cd8c6c47be9150f3511f9c941d506729b4439"
+}

@@ -1,0 +1,57 @@
+KIỂM CHỨNG MỚI CHO V3 ĐÃ KHÓA — 06/12/2026
+
+Kết luận: V3 chưa đạt mục tiêu tổng quát trên bộ mô phỏng mới. Không train lại, không đổi gate/checkpoint, không tích hợp.
+
+Khóa trước đánh giá: gate 0.15°C/15 phút đã quan sát; sự kiện tăng thật >=0.5°C trong 15 phút tiếp theo; ba seed 17/29/43; dùng strict.pt. Hash nguồn và bản sao checkpoint được kiểm tra sau đánh giá.
+
+Bộ mới: 4.000 trường hợp, 10 họ x 400, RNG 782196431. Nền nhiệt mô phỏng độc lập 22–32°C với dao động ngày đêm và nhiễu đo; không dùng cửa sổ train/validation/test cũ. Đây là stress test tổng hợp mới, KHÔNG phải dữ liệu ao thật mới hoặc phân bố thực địa đã hiệu chuẩn.
+
+Tiêu chí đã khóa: recall >=80%, FPR <=10%, MAE bình thường không cao hơn teacher. Chấm từng họ và từng seed; không gộp thành một con số phụ thuộc tỷ lệ họ tự chọn.
+
+Nhãn sự kiện lấy từ nhiệt độ tiềm ẩn thật của mô phỏng. Cảnh báo lấy từ dự báo trừ giá trị đo hiện tại, đúng đầu ra mô hình. MAE tính so với nhiệt độ thật, không coi trôi cảm biến là biến cố nhiệt thật.
+
+Bảng: số ca dương/âm mỗi seed; recall/FPR/MAE là trung bình 3 seed. Dấu — nghĩa là không có mẫu để tính, không phải 0%.
+
+Kịch bản | dương/âm | recall V3 | FPR V3 | MAE V3 / teacher (°C)
+
+Dao động ngày đêm | 0/400 | — | 0.00% | 0.04149 / 0.04149
+
+Tăng tự nhiên vượt cổng | 0/400 | — | 0.00% | 0.27717 / 0.46615
+
+Xung nhiễu cảm biến | 0/400 | — | 0.00% | 0.21487 / 0.30047
+
+Trôi cảm biến | 0/400 | — | 8.83% | 1.71548 / 1.38172
+
+Cảm biến đứng giá trị | 0/400 | — | 0.00% | 0.10172 / 0.10172
+
+Tăng dạng chữ S | 292/108 | 75.57% | 48.77% | 0.37714 / 0.74658
+
+Tăng hai giai đoạn | 391/9 | 65.64% | 92.59% | 0.90398 / 1.62029
+
+Tăng kèm dao động | 387/13 | 64.69% | 51.28% | 1.42657 / 2.08861
+
+Mới tăng 1–5 phút | 396/4 | 5.47% | 0.00% | 2.04719 / 2.27833
+
+Tăng bắt đầu sau thời điểm dự báo | 400/0 | 0.00% | — | 3.03030 / 3.03056
+
+
+
+NHẬN ĐỊNH
+
+1. Dao động ngày đêm: cổng tắt toàn bộ, dự báo V3 khớp teacher. Tăng tự nhiên vượt cổng: FPR 0%, MAE V3 thấp hơn teacher trên họ đã tạo; chưa chứng minh bảo đảm chung.
+
+2. Trôi cảm biến: báo sai giảm so với V2, nhưng sai số nhiệt độ thật vẫn tăng so với teacher. Giảm số cảnh báo không đồng nghĩa dự báo nhiệt chính xác hơn. Mô hình hiện tại chưa có cơ chế xác định lỗi cảm biến.
+
+3. Các dạng tăng chữ S, hai giai đoạn, tăng kèm dao động chưa đạt recall 80%. FPR ở các ca âm cao; riêng hai giai đoạn chỉ có 9 ca âm/seed, dao động chỉ 13, nên tỷ lệ có độ bất định lớn. Ba seed dùng cùng 400 ca, không phải 1.200 trường hợp độc lập.
+
+4. Mới tăng 1–5 phút: recall thấp, cho thấy mô hình phụ thuộc dấu hiệu tăng đã kéo dài. Trường hợp bắt đầu tăng sau thời điểm dự báo là kiểm tra giới hạn thông tin, không nên yêu cầu mô hình một biến đoán được tác động chưa có dấu hiệu.
+
+5. Các đường tăng tuyến tính kéo dài có thể làm nhiệt tăng nhiều trong giờ tới; đây là stress giả định, không khẳng định xác suất hay tính phổ biến trong ao. Không dùng các số liệu này để đặt ngưỡng vận hành.
+
+6. Không chọn lại seed hoặc policy theo kết quả mới. Nếu dùng bộ này để cải tiến tiếp, nó trở thành bộ phát triển và cần một bộ kiểm chứng khác.
+
+
+
+KIỂM CHỨNG: tính lại 90 nhóm chỉ số từ file dự báo; đối chiếu nhãn/đích lưu; hash nguồn/checkpoint không đổi; bộ sinh tái lập chính xác; dự báo cổng tắt trùng teacher. Xem verification.json và review_verification.json.
+
+Không sửa/xóa dữ liệu hay kết quả cũ. Bản kiểm chứng dùng script mới và thư mục mới. Không có dữ liệu thực địa mới; chưa tích hợp.

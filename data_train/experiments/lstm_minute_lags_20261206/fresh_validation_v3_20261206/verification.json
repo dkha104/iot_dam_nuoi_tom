@@ -1,0 +1,42 @@
+{
+  "frozen_hashes_unchanged": true,
+  "deterministic_generator": true,
+  "inactive_identity": [
+    {
+      "seed": 17,
+      "version": "guarded_v2",
+      "inactive": 1717,
+      "exact": true
+    },
+    {
+      "seed": 17,
+      "version": "guarded_v3",
+      "inactive": 1717,
+      "exact": true
+    },
+    {
+      "seed": 29,
+      "version": "guarded_v2",
+      "inactive": 1717,
+      "exact": true
+    },
+    {
+      "seed": 29,
+      "version": "guarded_v3",
+      "inactive": 1717,
+      "exact": true
+    },
+    {
+      "seed": 43,
+      "version": "guarded_v2",
+      "inactive": 1717,
+      "exact": true
+    },
+    {
+      "seed": 43,
+      "version": "guarded_v3",
+      "inactive": 1717,
+      "exact": true
+    }
+  ]
+}

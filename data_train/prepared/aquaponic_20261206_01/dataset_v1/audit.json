@@ -1,0 +1,61 @@
+{
+  "raw_rows": 505730,
+  "filtered_rows": 118286,
+  "filtered_exact_subset": true,
+  "start_original_time": "2023-01-26 10:38:00",
+  "end_original_time": "2023-03-22 17:53:00",
+  "timezone": "not declared in CSV; naive file timestamps retained; NOT assumed UTC or Vietnam time",
+  "timestamp_precision": "minute",
+  "unique_observed_minutes": 48081,
+  "duplicate_ids": 0,
+  "duplicate_full_rows": 0,
+  "missing_values": {
+    "id": 0,
+    "created_date": 0,
+    "water_pH": 0,
+    "TDS": 0,
+    "water_temp": 0
+  },
+  "ranges": {
+    "water_temp": {
+      "min": 21.63,
+      "max": 27.19
+    },
+    "water_pH": {
+      "min": 5.51,
+      "max": 15.78
+    },
+    "TDS": {
+      "min": 200.0,
+      "max": 1813.0
+    }
+  },
+  "ph_above14": 219,
+  "gaps_over60min": 60,
+  "largest_gap_minutes": 2645.0,
+  "grid_bins": 15928,
+  "split_boundaries": {
+    "train_last_bin_end": "2023-03-06 03:40:00",
+    "validation_first_bin_end": "2023-03-06 03:45:00",
+    "validation_last_bin_end": "2023-03-14 10:45:00",
+    "test_first_bin_end": "2023-03-14 10:50:00"
+  },
+  "temperature_status_counts": {
+    "accepted_candidate": 8936,
+    "insufficient_coverage": 6991,
+    "review_required": 1
+  },
+  "ph_status_counts": {
+    "insufficient_coverage": 6991,
+    "accepted_candidate": 6283,
+    "review_required": 2654
+  },
+  "review_flag_counts": {
+    "ph_context_extreme_review": 2599,
+    "ph_outside_instrument_screen": 37,
+    "ph_high_minute_noise_review": 126,
+    "ph_rapid_change_review": 63,
+    "ph_review_context": 4928,
+    "temperature_review": 2
+  }
+}

@@ -16,3 +16,7 @@ data/
 # Dữ liệu và kết quả huấn luyện LSTM (tải/sinh lại được, không đưa lên GitHub)
 /ml/**/*.csv
 /ml/**/ket_qua*/
+# Trọng số mô hình YOLO và cache Python cục bộ
+yolov8*.pt
+__pycache__/
+*.pyc

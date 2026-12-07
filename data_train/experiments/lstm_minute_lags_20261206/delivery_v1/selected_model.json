@@ -1,0 +1,16 @@
+{
+  "selected_gate_observed_past15_C": 0.15,
+  "future_event_threshold_C": 0.5,
+  "policy": "strict",
+  "one_lstm_per_model": true,
+  "normal_real_outputs_exactly_preserved_on_validation_and_test": true,
+  "test_passes_core_fpr_10pct": false,
+  "test_passes_recall_80pct": true,
+  "test_is_exploratory": true,
+  "no_integration": true,
+  "model_files": {
+    "17": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed17\\strict.pt",
+    "29": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed29\\strict.pt",
+    "43": "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\data_train\\experiments\\lstm_minute_lags_20261206\\guarded_v2\\models\\gate15_seed43\\strict.pt"
+  }
+}

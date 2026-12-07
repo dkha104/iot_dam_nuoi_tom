@@ -1,0 +1,10 @@
+{
+  "metric_groups_verified": 798,
+  "checkpoint_count": 42,
+  "probabilities_reproduced": true,
+  "all_forecasts_exact_V5": true,
+  "real_test_exact_teacher": true,
+  "global_selection_verified": true,
+  "scaler_train_only": true,
+  "split_trajectory_duplicates": 0
+}

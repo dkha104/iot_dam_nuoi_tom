@@ -1,0 +1,403 @@
+{
+  "selection_by_validation": {
+    "normal": {
+      "knee": {
+        "pareto_ratios": [
+          0,
+          15,
+          20,
+          25,
+          30,
+          50
+        ],
+        "knee_ratio": null,
+        "max_normalized_chord_distance": 0.03523136788687971,
+        "reason": "No sufficiently strong positive bend"
+      },
+      "best_balanced_ratio": 0,
+      "normal_feasible_ratios": {
+        "0.0": [
+          0
+        ],
+        "0.05": [
+          0
+        ]
+      },
+      "seed_knees": [
+        {
+          "seed": 17,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08110146311724974,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 29,
+          "pareto_ratios": [
+            0,
+            15,
+            50,
+            30
+          ],
+          "knee_ratio": 50,
+          "max_normalized_chord_distance": 0.07667920177470365,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 43,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            30,
+            40,
+            35,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08703061978465824,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        }
+      ]
+    },
+    "balanced": {
+      "knee": {
+        "pareto_ratios": [
+          0,
+          15,
+          20,
+          25,
+          50
+        ],
+        "knee_ratio": null,
+        "max_normalized_chord_distance": 0.04857371034867856,
+        "reason": "No sufficiently strong positive bend"
+      },
+      "best_balanced_ratio": 0,
+      "normal_feasible_ratios": {
+        "0.0": [
+          0
+        ],
+        "0.05": [
+          0
+        ]
+      },
+      "seed_knees": [
+        {
+          "seed": 17,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08110146311724974,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 29,
+          "pareto_ratios": [
+            0,
+            15,
+            50,
+            25,
+            45
+          ],
+          "knee_ratio": 50,
+          "max_normalized_chord_distance": 0.23181864673320632,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        },
+        {
+          "seed": 43,
+          "pareto_ratios": [
+            0,
+            15,
+            20,
+            30,
+            40,
+            35,
+            50
+          ],
+          "knee_ratio": 15,
+          "max_normalized_chord_distance": 0.08703061978465824,
+          "reason": "Largest positive interior distance below normalized endpoint chord"
+        }
+      ]
+    }
+  },
+  "crosscheck_against_normal_policy_zero_ratio": [
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 0,
+      "no_degradation_vs_normal_0": true,
+      "within_5pct_vs_normal_0": true
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 15,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 20,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 25,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 30,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 35,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 40,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 45,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "normal",
+      "ratio": 50,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 0,
+      "no_degradation_vs_normal_0": true,
+      "within_5pct_vs_normal_0": true
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 15,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 20,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 25,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 30,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 35,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 40,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 45,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "validation",
+      "policy": "balanced",
+      "ratio": 50,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 0,
+      "no_degradation_vs_normal_0": true,
+      "within_5pct_vs_normal_0": true
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 15,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 20,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 25,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 30,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 35,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 40,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 45,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "normal",
+      "ratio": 50,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 0,
+      "no_degradation_vs_normal_0": true,
+      "within_5pct_vs_normal_0": true
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 15,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 20,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 25,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 30,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 35,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 40,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 45,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    },
+    {
+      "split": "test_reused",
+      "policy": "balanced",
+      "ratio": 50,
+      "no_degradation_vs_normal_0": false,
+      "within_5pct_vs_normal_0": false
+    }
+  ],
+  "strict_feasible_balanced_ratios_validation": [
+    0
+  ],
+  "test_not_used_to_reselect": true,
+  "not_integrated": true
+}

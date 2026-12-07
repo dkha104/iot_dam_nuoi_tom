@@ -1,0 +1,14 @@
+{
+  "all_checks_passed": true,
+  "native_minute_windows_reconstructed": 4942,
+  "prediction_metric_groups_reconstructed": 342,
+  "checkpoint_hashes_verified": 57,
+  "raw_and_prepared_data_unchanged": true,
+  "no_interpolation_or_partition_bridges": true,
+  "paired_ordinary_synthetic_cases_exact": true,
+  "independent_feature_reconstruction": true,
+  "strict_all_horizon_selection_verified": true,
+  "equal_budgets_30_fits": true,
+  "review": "local self-verification, no independent agent review",
+  "script_sha256": "9002a0c1ff25222b2521b64d7107eb0f33b8774f68c7ee7192a7e2c3cc515e99"
+}

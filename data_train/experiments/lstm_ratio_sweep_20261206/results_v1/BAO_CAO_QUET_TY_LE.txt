@@ -1,0 +1,105 @@
+BÁO CÁO QUÉT TỶ LỆ DỮ LIỆU NHIỆT ĐỘ MÔ PHỎNG — 06/12/2026 (Asia/Bangkok)
+
+Đã chạy 0%, 15%, 20%, 25%, 30%, 35%, 40%, 45%, 50%; mỗi mức 3 seed, tổng 27 lượt, mỗi lượt 60 epoch. Lưu hai checkpoint cho mỗi lượt, tổng 54. Chỉ nghiên cứu offline, chưa tích hợp hệ thống. pH không thay đổi.
+
+Tỷ lệ = số mẫu mô phỏng / số mẫu thật. Ví dụ thêm 50% nghĩa là mô phỏng chiếm khoảng 1/3 pool kết hợp. Train có 3375 cửa sổ thật; số mô phỏng lần lượt 0, 506, 675, 844, 1012, 1181, 1350, 1519, 1688. Pool lồng nhau: mức cao chứa nguyên phần mô phỏng của mức thấp. Mỗi epoch lấy 3375 mẫu từ pool đã trộn, cùng 27 bước optimizer/epoch. Số mẫu gặp thực tế mỗi epoch biến động ngẫu nhiên.
+
+PHƯƠNG PHÁP
+Một LSTM riêng cho nhiệt độ, 1 tầng 32 nút ẩn, đầu ra cộng giá trị cuối; lịch sử 360 phút, chu kỳ 5 phút, dự báo +15/+30/+60 phút. MSE chuẩn hóa, Adam lr .001, weight decay .0001, clip 1, batch 128. Seed 17/29/43; cùng scaler fit chỉ trên train. Không đổi đặc trưng, kiến trúc hay thêm trọng số cho sự kiện để tránh trộn lẫn ảnh hưởng với tỷ lệ dữ liệu.
+
+Khác thí nghiệm cũ: chạy đủ 60 epoch ở mọi mức để quan sát việc học sự kiện; không dừng sớm. Cùng một quá trình học giữ checkpoint tốt nhất theo (A) MAE validation thật, (B) 0.5 × [MAE thật / MAE giữ giá trị cuối trên thật + MAE mô phỏng / MAE giữ giá trị cuối trên mô phỏng]. B là lựa chọn cân bằng chính, A là đối chứng cách chọn checkpoint. Không so trực tiếp hiệu quả tỷ lệ mới với các checkpoint cũ đã dừng sớm.
+
+Validation: 409 cửa sổ thật và 409 cửa sổ mô phỏng lấy nền chỉ từ validation. Sau lọc, các cửa sổ thật chỉ phủ khoảng 07–09/03/2023. Test: 146 cửa sổ mỗi loại, lấy nền chỉ từ test. Test này ĐÃ ĐƯỢC XEM trong thí nghiệm trước; kết quả lần này là thăm dò, không phải kiểm chứng độc lập mới. Chốt tỷ lệ/khuỷu tay bằng validation trước khi tải test trong runner. Không chọn lại tỷ lệ sau khi xem test.
+
+Dữ liệu mô phỏng gồm tăng rồi giữ, tăng gia tốc rồi giữ, tăng rồi hồi phục; dấu hiệu đã có 10–30 phút trước dự báo. Cùng bộ sinh đã mô tả ở thí nghiệm trước, không tự xác nhận tính đúng vật lý. Validation/test dùng tham số tốc độ và thời gian tăng khác train, nhưng vẫn cùng họ đường cong. Các cửa sổ nền chồng lấn nên số cửa sổ không phải số sự kiện độc lập. Không có thêm dữ liệu sự kiện thực địa.
+
+CÁCH TÌM ĐIỂM KHUỶU TAY
+Tính MAE trung bình ba seed và ba thời hạn cho mỗi tỷ lệ trên validation thật và mô phỏng. Loại điểm bị trội hoàn toàn ở cả hai sai số (Pareto). Chuẩn hóa từng trục theo khoảng giá trị của đường Pareto; chọn điểm bên trong cách xa nhất về phía tốt hơn so với đoạn nối hai đầu. Chỉ gọi là khuỷu tay khi có >=3 điểm Pareto và khoảng cách chuẩn hóa >=0.05. Đây là quy ước hình học được khóa trước khi chạy, không phải bằng chứng có tối ưu duy nhất. Chỉ kết luận trong lưới đã thử; không suy ra tốt nhất ngoài 15–50%.
+
+Khuỷu tay không tự bảo đảm chất lượng bình thường. Kiểm tra riêng MAE từng thời hạn và FPR trên thật so với 0% cùng chính sách; báo thêm đối chiếu với 0% chính sách bình thường. Ngưỡng tăng 5% chỉ là phân tích độ nhạy, không phải người dùng đồng ý suy giảm chất lượng. Điểm chọn theo điểm số cân bằng có thể khác điểm khuỷu tay.
+
+CHECKPOINT CÂN BẰNG
+
+Khuỷu tay: None%; Pareto: [0, 15, 20, 25, 50]; khoảng cách: 0.048574; lý do: No sufficiently strong positive bend. None nghĩa là không có khuỷu tay rõ.
+
+Tỷ lệ có điểm số cân bằng thấp nhất: 0%. Khuỷu tay riêng từng seed: [(17, 15), (29, 50), (43, 15)]. Nếu khác nhau đáng kể, chưa coi vị trí khuỷu tay ổn định.
+
+Các tỷ lệ không tăng MAE ở bất kỳ thời hạn nào và không tăng FPR thật, so với 0% cùng chính sách: [0]. Cho phép MAE tăng tối đa 5%/thời hạn trong phân tích độ nhạy: [0].
+
+VALIDATION (dùng chọn mô hình/tỷ lệ)
+Tỷ lệ | MAE thật (°C) | MAE mô phỏng (°C) | Recall (%) | FPR mô phỏng (%) | FPR thật (%)
+ 0% | 0.06327 | 1.02770 | 0.00 | 0.00 | 0.00
+15% | 0.14297 | 0.89072 | 0.00 | 0.00 | 0.00
+20% | 0.18340 | 0.84691 | 0.00 | 0.00 | 0.00
+25% | 0.19851 | 0.74248 | 27.73 | 10.17 | 0.00
+30% | 0.20458 | 0.74332 | 26.29 | 6.40 | 0.00
+35% | 0.22421 | 0.80678 | 0.00 | 0.00 | 0.00
+40% | 0.22518 | 0.80540 | 0.00 | 0.00 | 0.00
+45% | 0.24341 | 0.71149 | 31.90 | 18.64 | 3.67
+50% | 0.22778 | 0.70751 | 31.32 | 12.43 | 0.00
+
+TEST CŨ (tham khảo, không chọn lại)
+Tỷ lệ | MAE thật (°C) | MAE mô phỏng (°C) | Recall (%) | FPR mô phỏng (%) | FPR thật (%)
+ 0% | 0.05164 | 1.04012 | 0.00 | 0.00 | 0.00
+15% | 0.13207 | 0.95442 | 0.00 | 0.00 | 0.00
+20% | 0.16719 | 0.92019 | 0.00 | 0.00 | 0.00
+25% | 0.13920 | 0.77753 | 25.84 | 2.34 | 0.00
+30% | 0.14495 | 0.78767 | 20.60 | 1.17 | 0.00
+35% | 0.20104 | 0.88851 | 0.00 | 0.00 | 0.00
+40% | 0.20295 | 0.88732 | 0.00 | 0.00 | 0.00
+45% | 0.16083 | 0.75870 | 24.72 | 2.92 | 0.00
+50% | 0.15971 | 0.75900 | 22.85 | 2.34 | 0.00
+
+CHECKPOINT CHỈ THEO BÌNH THƯỜNG
+
+Khuỷu tay: None%; Pareto: [0, 15, 20, 25, 30, 50]; khoảng cách: 0.035231; lý do: No sufficiently strong positive bend. None nghĩa là không có khuỷu tay rõ.
+
+Tỷ lệ có điểm số cân bằng thấp nhất: 0%. Khuỷu tay riêng từng seed: [(17, 15), (29, 50), (43, 15)]. Nếu khác nhau đáng kể, chưa coi vị trí khuỷu tay ổn định.
+
+Các tỷ lệ không tăng MAE ở bất kỳ thời hạn nào và không tăng FPR thật, so với 0% cùng chính sách: [0]. Cho phép MAE tăng tối đa 5%/thời hạn trong phân tích độ nhạy: [0].
+
+VALIDATION (dùng chọn mô hình/tỷ lệ)
+Tỷ lệ | MAE thật (°C) | MAE mô phỏng (°C) | Recall (%) | FPR mô phỏng (%) | FPR thật (%)
+ 0% | 0.06327 | 1.02770 | 0.00 | 0.00 | 0.00
+15% | 0.14297 | 0.89072 | 0.00 | 0.00 | 0.00
+20% | 0.18340 | 0.84691 | 0.00 | 0.00 | 0.00
+25% | 0.19662 | 0.83407 | 0.00 | 0.00 | 0.00
+30% | 0.20458 | 0.74332 | 26.29 | 6.40 | 0.00
+35% | 0.22421 | 0.80678 | 0.00 | 0.00 | 0.00
+40% | 0.22518 | 0.80540 | 0.00 | 0.00 | 0.00
+45% | 0.23901 | 0.79330 | 0.00 | 0.00 | 0.00
+50% | 0.22732 | 0.71562 | 29.74 | 9.23 | 0.00
+
+TEST CŨ (tham khảo, không chọn lại)
+Tỷ lệ | MAE thật (°C) | MAE mô phỏng (°C) | Recall (%) | FPR mô phỏng (%) | FPR thật (%)
+ 0% | 0.05164 | 1.04012 | 0.00 | 0.00 | 0.00
+15% | 0.13207 | 0.95442 | 0.00 | 0.00 | 0.00
+20% | 0.16719 | 0.92019 | 0.00 | 0.00 | 0.00
+25% | 0.18271 | 0.90648 | 0.00 | 0.00 | 0.00
+30% | 0.14495 | 0.78767 | 20.60 | 1.17 | 0.00
+35% | 0.20104 | 0.88851 | 0.00 | 0.00 | 0.00
+40% | 0.20295 | 0.88732 | 0.00 | 0.00 | 0.00
+45% | 0.21593 | 0.87575 | 0.00 | 0.00 | 0.00
+50% | 0.16029 | 0.76365 | 22.10 | 1.17 | 0.00
+
+ĐỐI CHIẾU CHẶT VỚI 0% TỐT NHẤT CHO BÌNH THƯỜNG
+Các tỷ lệ checkpoint cân bằng không tăng bất kỳ MAE thời hạn nào/FPR thật trên validation: [0]. Xem normal_quality_crosscheck.csv để phân biệt điều kiện trên validation với kết quả thăm dò trên test. Không đạt điều kiện này thì không khuyến nghị thay mô hình bình thường, dù có khuỷu tay đẹp.
+
+ĐỌC CÁC CHỈ SỐ
+MAE/RMSE theo °C, càng thấp càng tốt. Recall đo phần cửa sổ có tăng thật >=0.5 °C ở +15 phút được dự báo vượt ngưỡng. FPR mô phỏng dùng các cửa sổ có mức tăng tương lai dưới ngưỡng (có thể đang tăng nhưng sắp dừng), không phải báo động giả trên tất cả dữ liệu thường. FPR thật được báo riêng. Precision trống/NaN khi mô hình không đưa ra dự báo dương tính; không gán thành 100%. Không có tăng nhanh thật trong tập đã lọc nên recall thật không xác định. Không dùng accuracy chung để che việc bỏ sót.
+
+Thanh sai số trên biểu đồ là SD giữa ba seed, không phải khoảng tin cậy. Các chỉ số bảng là trung bình của từng mô hình, không phải dự báo ensemble. Các tỷ lệ/seed dùng chung nền mô phỏng để so sánh cặp; không cung cấp ước lượng biến thiên giữa nhiều bộ sinh độc lập. Một điểm khuỷu tay riêng trong mỗi seed chưa bảo đảm độ ổn định thống kê.
+
+GIỚI HẠN
+Nguồn Aquaponic được lọc chất lượng hồi cứu; kết quả chỉ đúng có điều kiện trên những đoạn được giữ. Mô phỏng chưa được xác nhận bởi sự kiện thật. Tập nhỏ, nền chồng lấn và lựa chọn lịch sử từ thí nghiệm trước hạn chế suy rộng. Không có phép thử này nào chứng minh dự đoán được tác động bên ngoài hoàn toàn chưa có dấu hiệu. Chưa thể bảo đảm vừa tăng recall vừa giữ nguyên sai số trên mọi môi trường. Không huấn luyện phân loại hóa chất/cảm biến và không bổ sung độ đục ở đây.
+
+KIỂM ĐỊNH
+7 bài kiểm tra helper đã qua. Tính lại 224 dòng chỉ số, nạp lại checkpoint để tái tạo 216 lượt dự báo theo tập; kiểm tra 54 hash trọng số, dữ liệu nguồn bất biến, nhãn/đầu vào mô phỏng cùng quỹ đạo, nền train/validation/test không chồng lấn theo thời gian. Kiểm tra toàn bộ 60 epoch/lượt và bước tối ưu bằng nhau; tính lại lựa chọn khuỷu tay từ validation.
+
+TÁI LẬP
+Dùng Python của môi trường hiện có C:/Users/Lenovo/miniconda3/envs/ddos_detection/python.exe, PyTorch CPU 2.8.0. Chạy run_sweep.py --output <thư_mục_mới>. Không dùng lại đường dẫn kết quả đã tồn tại vì mọi đầu ra ghi exclusive. Không cài thêm thư viện, không sửa hay xóa thí nghiệm cũ.
+
+FILE
+protocol_locked_before_training.json; selection_locked_before_test.json; models/*/{normal.pt,balanced.pt,history.csv,info.json}; training_runs.json; synthetic_*.npz và lineage CSV; metrics_per_seed.csv; metrics_mean.csv; metrics_seed_std.csv; comparison_table.csv; normal_quality_crosscheck.csv; predictions.csv; findings.json; verification.json; ba PNG biểu đồ; delivery_manifest.json.
+
+Rà soát độc lập: lần gọi agent trước đó bị automatic approval review chặn vì workspace hết credit; không thử gọi lại hay thay đường gọi. Đây là kiểm định tại máy do tác giả thực hiện, chưa có reviewer độc lập.
