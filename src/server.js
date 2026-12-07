@@ -10,6 +10,10 @@ import {METRICS,measurement,candidates,validateSettings,trainBaseline} from './d
 import {ThingsBoard} from './thingsboard.js';
 import {createForecastService} from './forecast.js';
 import {groupMeasurementSessions, SESSION_GAP_MS, SESSION_LOOKBACK_MS, SESSION_POINT_LIMIT} from './sessions.js';
+// Dự báo nhiệt độ bằng LSTM (bản 2): trọng số trong models/lstm-nhiet-do-v2.json, tính bằng JS thuần.
+import {loadModel,forecastTemperature} from './lstm.js';
+// Chế độ phát lại dữ liệu thật (tập test) để trình diễn mô hình.
+import {getReplay} from './replay.js';
 // Mở cho điện thoại cùng Wi-Fi + mã PIN (xem giải thích trong src/access.js).
 import {HOST,lanMode,tunnelMode,pinEnabled,hostAllowed,lanAddresses,pinRequired,isHttpsProxy,authenticated,login,logout} from './access.js';
 
@@ -20,6 +24,12 @@ const temperatureForecast=createForecastService(store);
 const tb=mode==='live'?new ThingsBoard(store):null;
 if(mode==='demo')await seedDemo(store);
 const token=randomBytes(32).toString('hex');
+const lstmModel=loadModel(); // null nếu chưa có file mô hình; web vẫn chạy, trang dự báo báo "chưa có mô hình".
+// Lấy 7 giờ lịch sử nhiệt độ (mô hình cần 6 giờ liên tục) rồi dự báo. Chỉ đọc dữ liệu, không ghi, không gửi lệnh.
+async function tempForecast(){
+  const now=Date.now();
+  return forecastTemperature(lstmModel,await store.history('temp',now-7*3600000,now,20000),now);
+}
 let syncing=false,commandBusy=false,weatherBusy=false,rpcStates={},lastDemo=Date.now();
 const demoState={pump:0,fan:1,auto:1};
 async function tick() {
@@ -66,7 +76,7 @@ async function state(){
   const activeTs=['temp','ph','turb'].map(k=>latest[k]?+new Date(latest[k].observedAt):0);
   const fresh=activeTs.some(t=>Date.now()-t<30000);
   const weather=(await store.list('weather_runs',1))[0]||null;
-  return{mode,token,settings,latest,rpcStates,metrics:METRICS,now:new Date(),connection:{...(tb?.status||{connected:true,lastSyncAt:new Date(),error:null}),deviceFresh:fresh,database:store.db?'MongoDB':'RAM · mô phỏng',camera:!!process.env.CAMERA_STREAM_URL,cameraCapture:!!process.env.CAMERA_CAPTURE_URL},alerts:await store.list('alerts',100),commands:await store.list('commands',30),media:await store.list('media_assets',30),models:await store.list('model_versions',20),weather:weather&&weather.latitude===settings.latitude&&weather.longitude===settings.longitude?weather:null};
+  return{mode,token,settings,latest,rpcStates,metrics:METRICS,now:new Date(),connection:{...(tb?.status||{connected:true,lastSyncAt:new Date(),error:null}),deviceFresh:fresh,database:store.db?'MongoDB':'RAM · mô phỏng',camera:!!process.env.CAMERA_STREAM_URL,cameraCapture:!!process.env.CAMERA_CAPTURE_URL},alerts:await store.list('alerts',100),commands:await store.list('commands',30),media:await store.list('media_assets',30),models:await store.list('model_versions',20),lstm:await tempForecast(),weather:weather&&weather.latitude===settings.latitude&&weather.longitude===settings.longitude?weather:null};
 }
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');
@@ -101,6 +111,7 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,{metric,sessions:groupMeasurementSessions(times),gapMs:SESSION_GAP_MS,
         lookbackDays:7,limit:SESSION_POINT_LIMIT,truncated:times.length===SESSION_POINT_LIMIT,now:new Date(end)});
     }
+    if(path==='/api/replay/temp'&&req.method==='GET')return json(res,200,getReplay(lstmModel)); // chỉ đọc, không đụng cơ sở dữ liệu
     if(path==='/api/history'&&req.method==='GET'){
       const metric=url.searchParams.get('metric')||'temp';if(!Object.hasOwn(METRICS,metric))fail('Chỉ số không hợp lệ.');const{start,end}=range(url);
       const limit=Math.min(50000,Math.max(1,Number(url.searchParams.get('limit'))||2000));
@@ -185,17 +196,18 @@ const server=http.createServer(async(req,res)=>{
     if(path.startsWith('/api/media/')&&req.method==='GET'){
       const id=path.slice('/api/media/'.length),m=(await store.list('media_assets',100)).find(x=>x._id===id);if(!m)fail('Không tìm thấy ảnh.',404);const bytes=await readFile(join(root,'data','images',m.storageKey));res.writeHead(200,{'Content-Type':m.mimeType,'Cache-Control':'no-store'});return res.end(bytes);
     }
+    if(path==='/api/forecast/temp'&&req.method==='GET')return json(res,200,await tempForecast());
     if(path==='/api/models/train'&&req.method==='POST'){
       const b=await body(req);if(!METRICS[b.metric]?.forecast)fail('Chỉ số không hợp lệ.');
       const points=await store.history(b.metric,Date.now()-7*86400000,Date.now(),50000);let model;try{model=trainBaseline(points,b.metric);}catch(e){fail(e.message,409);}
       const saved=await store.insert('model_versions',{...model,pondId:'pond-01',source:mode,createdAt:new Date()});
       for(const p of model.forecasts)await store.insert('predictions',{...p,pondId:'pond-01',metric:b.metric,modelVersionId:saved._id,issuedAt:new Date(),source:mode,createdAt:new Date()});
-      return json(res,201,saved);
+      return json(res,201,saved);s
     }
     if(path==='/api/schema'&&req.method==='GET')return json(res,200,{collections:[{name:'ponds',purpose:'Ao nuôi, vị trí và metadata'},{name:'devices',purpose:'ESP32, ESP32-CAM và định danh ThingsBoard'},{name:'sensors',purpose:'Đơn vị, GPIO, phiên bản hiệu chuẩn'},{name:'measurements',purpose:'Dữ liệu gốc theo từng chỉ số và thời điểm đo'},{name:'ingestion_state',purpose:'Cursor đồng bộ riêng từng key, khôi phục sau gián đoạn'},{name:'commands',purpose:'Lệnh RPC, phản hồi, trạng thái và chống gửi lặp'},{name:'alerts',purpose:'Cảnh báo, xác nhận và thời điểm kết thúc'},{name:'settings',purpose:'Ngưỡng trên web và tọa độ ao'},{name:'weather_runs',purpose:'Thời điểm lấy dự báo và các giờ dự báo'},{name:'media_assets',purpose:'Metadata ảnh, đường dẫn, thời điểm chụp'},{name:'annotations',purpose:'Nhãn người gán, bounding box và lịch sử'},{name:'detections',purpose:'Kết quả nhận diện và phiên bản mô hình'},{name:'datasets',purpose:'Phiên bản tập dữ liệu và phân chia thời gian'},{name:'training_jobs',purpose:'Hàng đợi tác vụ huấn luyện mở rộng'},{name:'model_versions',purpose:'Tham số, nguồn dữ liệu, MAE và phiên bản mô hình'},{name:'predictions',purpose:'Thời điểm phát hành, thời điểm dự báo và model'},{name:'audit_logs',purpose:'Lịch sử thay đổi cấu hình'},{name:'users',purpose:'Dự phòng tài khoản; bản localhost chưa dùng đăng nhập'},{name:'memberships',purpose:'Dự phòng quyền người dùng trên từng ao'}]});
     if(path.startsWith('/api/'))fail('API không tồn tại.',404);
     if(req.method!=='GET')fail('Phương thức không được hỗ trợ.',405);
-    const files={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/lstm.js':'lstm.js','/sw.js':'sw.js','/styles.css':'styles.css','/favicon.svg':'favicon.svg','/icons.js':'icons.js','/theme.js':'theme.js','/manifest.webmanifest':'manifest.webmanifest','/apple-touch-icon.png':'apple-touch-icon.png','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/icon-maskable-512.png':'icon-maskable-512.png'};
+    const files={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/phat-lai.html':'phat-lai.html','/phat-lai.js':'phat-lai.js','/lstm.js':'lstm.js','/sw.js':'sw.js','/styles.css':'styles.css','/favicon.svg':'favicon.svg','/icons.js':'icons.js','/theme.js':'theme.js','/manifest.webmanifest':'manifest.webmanifest','/apple-touch-icon.png':'apple-touch-icon.png','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/icon-maskable-512.png':'icon-maskable-512.png'};
     // Phông chữ và thư viện đặt sẵn trong public/fonts, public/vendor (không dùng CDN).
     // Chỉ nhận tên file gồm chữ thường, số, dấu gạch và dấu chấm => không thể đi ra ngoài thư mục public.
     const asset=/^\/(fonts\/[a-z0-9-]+\.woff2|vendor\/[a-z0-9.-]+\.mjs)$/.exec(path);
