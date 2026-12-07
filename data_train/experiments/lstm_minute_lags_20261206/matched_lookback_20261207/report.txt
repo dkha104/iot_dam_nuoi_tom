@@ -1,0 +1,40 @@
+PAIRED 60 / 180 MINUTE HISTORY STUDY
+
+        arm  seed  epoch  strict_validation  all_recall  observable_recall  observable_fpr  macro_family_fpr  real_mae  natural_mae  natural_baseline_mae  natural_worst_horizon_increase  real_max_prediction_change  turnaround_fpr  early_1_5_recall
+ L60_common    17     49              False    0.750916           0.868184        0.084507          0.102689  0.030051     0.074741              0.075615                        0.000057                         0.0        0.409420          0.716667
+L180_common    17     76              False    0.768315           0.888301        0.081072          0.086134  0.030051     0.074691              0.075615                       -0.000111                         0.0        0.423913          0.716667
+  L180_long    17     75              False    0.740385           0.856008        0.081415          0.129708  0.030051     0.074907              0.075615                        0.000045                         0.0        0.315217          0.716667
+ L60_common    29     62              False    0.776099           0.897300        0.087255          0.105213  0.031082     0.073647              0.070623                        0.005111                         0.0        0.384058          0.710000
+L180_common    29     65              False    0.782051           0.904182        0.073514          0.078253  0.031082     0.071035              0.070623                        0.002094                         0.0        0.326087          0.710000
+  L180_long    29     38              False    0.765110           0.884595        0.137410          0.192712  0.031082     0.071398              0.070623                        0.001135                         0.0        0.420290          0.716667
+ L60_common    43     53              False    0.786172           0.908947        0.106836          0.129116  0.030823     0.082858              0.082313                        0.000672                         0.0        0.402174          0.716667
+L180_common    43     65              False    0.779762           0.901535        0.094126          0.120315  0.030823     0.082885              0.082313                        0.002570                         0.0        0.398551          0.713333
+  L180_long    43     50              False    0.780678           0.902594        0.106836          0.131097  0.030823     0.082130              0.082313                        0.000986                         0.0        0.442029          0.716667
+
+MEAN
+                  seed      epoch  strict_validation  all_recall  observable_recall  observable_fpr  macro_family_fpr  real_mae  natural_mae  natural_baseline_mae  natural_worst_horizon_increase  real_max_prediction_change  turnaround_fpr  early_1_5_recall
+arm                                                                                                                                                                                                                                                             
+L180_common  29.666667  68.666667                0.0    0.776709           0.898006        0.082904          0.094901  0.030652     0.076204              0.076184                        0.001518                         0.0        0.382850          0.713333
+L180_long    29.666667  54.333333                0.0    0.762057           0.881066        0.108554          0.151172  0.030652     0.076145              0.076184                        0.000722                         0.0        0.392512          0.716667
+L60_common   29.666667  54.666667                0.0    0.771062           0.891477        0.092866          0.112340  0.030652     0.077082              0.076184                        0.001947                         0.0        0.398551          0.714444
+
+PAIRED DIFFERENCES
+ seed                 contrast  observable_recall  observable_fpr  macro_family_fpr  real_mae  natural_mae
+   17 L180_common - L60_common           0.020116       -0.003435         -0.016555       0.0    -0.000050
+   17   L180_long - L60_common          -0.012176       -0.003092          0.027019       0.0     0.000166
+   29 L180_common - L60_common           0.006882       -0.013741         -0.026961       0.0    -0.002613
+   29   L180_long - L60_common          -0.012705        0.050155          0.087499       0.0    -0.002249
+   43 L180_common - L60_common          -0.007411       -0.012710         -0.008801       0.0     0.000027
+   43   L180_long - L60_common          -0.006353        0.000000          0.001981       0.0    -0.000728
+
+Interpretation and limits:
+- Frozen 60-minute baseline shared by all arms. Only correction history/features differ. Not a replication of original Teacher180.
+- Common channels: relative temperature, delta15, delta45, acceleration15. Long arm adds delta90, delta120, acceleration45. Same 32-unit LSTM and parameter count.
+- Shared train/validation/test cases and origins. No test-driven checkpoint selection. 3 seeds quantify optimizer variability, not independent ponds.
+- Event label: latent temperature rise >=0.5 C in next15min. Alarm: predicted15 minus current measured temperature >=0.5 C.
+- Observable recall excludes future onset with no past signal. ALL rows retain those cases. NaN means zero positives or negatives, not zero performance.
+- Sensor faults perturb observations, not true temperature. New 1-5min onset family is harder than original 3-18min onset. Results are not directly comparable with pasted 180-minute table.
+- Strict checkpoint requires validation recall>=80%, FPR<=10%, and no per-horizon MAE degradation beyond 1e-6C on real and synthetic normal data. Diagnostic fallback is not deployment-qualified.
+- Real test has only143 overlapping windows from one source, not independent field events. Synthetic event performance is not field validation.
+- Gate-off predictions independently verified bit-identical to shared teacher. Gate-on normal predictions require separate MAE assessment.
+- Test metrics recomputed from saved predictions; checkpoint hashes and deployed artifacts verified. System model was not changed.

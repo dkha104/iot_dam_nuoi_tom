@@ -1,0 +1,40 @@
+{
+  "model": "temperature-180-common-seed29",
+  "seed": 29,
+  "epoch": 65,
+  "experimental": true,
+  "strict_validation": false,
+  "lookback_minutes": 180,
+  "input_points": 181,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "correction_features": [
+    "relative_temperature",
+    "delta15",
+    "delta45",
+    "acceleration15"
+  ],
+  "baseline": "frozen real-only 60-minute teacher from the SAME seed",
+  "selection": "Minimum original validation ranking across L180_common locked checkpoints; no test ranking. Diagnostic fallback authorized for experimental integration.",
+  "validation": {
+    "n": 1680,
+    "tp": 620,
+    "fn": 195,
+    "fp": 28,
+    "tn": 837,
+    "recall": 0.7607361963190185,
+    "fpr": 0.03236994219653179,
+    "mae": 0.6157069206237793,
+    "mae_15": 0.22299394011497498,
+    "mae_30": 0.47931450605392456,
+    "mae_60": 1.1448121070861816
+  },
+  "normal_excess": 0.0044622598215937614,
+  "checkpoint_sha256": "8ee84e1b572477695e59d6eb04e39c27de275189bf592eca299f8eb04db31508",
+  "teacher_sha256": "503d6bca05cb8aba916a57005f884835c383c80be039fa1ecff9aa7ee7895181",
+  "selection_record_sha256": "d547cfb935dd97871cf3774d230597f42a6a7466e92186d558f972ca20229fe4",
+  "artifact_sha256": "5680a7589179b72b9a38181a0839ed17b68c0c7d16f4c962c67e32f9e714c2cf"
+}

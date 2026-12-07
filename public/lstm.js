@@ -3,7 +3,7 @@ function mount(){
   const toolbar=document.querySelector('.ai-toolbar');if(!toolbar||document.getElementById('lstm-panel'))return;
   const panel=document.createElement('section');panel.id='lstm-panel';panel.className='card panel';
   const title=document.createElement('h2');title.textContent='Dự báo nhiệt độ bằng LSTM · thử nghiệm';
-  const note=document.createElement('p');note.className='card-desc';note.textContent='Ước tính trước 15, 30 và 60 phút. Cần đủ 61 phút đo liên tục vừa hoàn tất. Không tự điều khiển bơm/quạt.';
+  const note=document.createElement('p');note.className='card-desc';note.textContent='Dùng lịch sử 180 phút để ước tính trước 15, 30 và 60 phút. Cần đủ 181 điểm đo theo phút liên tục vừa hoàn tất. Không tự điều khiển bơm/quạt.';
   const button=document.createElement('button');button.className='btn primary';button.textContent='Chạy dự báo LSTM';
   const result=document.createElement('div');result.setAttribute('role','status');result.setAttribute('aria-live','polite');
   button.addEventListener('click',async()=>{

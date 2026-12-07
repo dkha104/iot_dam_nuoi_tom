@@ -1,0 +1,40 @@
+{
+  "model": "temperature-180-common-seed17",
+  "seed": 17,
+  "epoch": 76,
+  "experimental": true,
+  "strict_validation": false,
+  "lookback_minutes": 180,
+  "input_points": 181,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "correction_features": [
+    "relative_temperature",
+    "delta15",
+    "delta45",
+    "acceleration15"
+  ],
+  "baseline": "frozen real-only 60-minute teacher from the SAME seed",
+  "selection": "Preserve deployed seed17 baseline; use its L180_common epoch selected by original validation ranking. No test-based epoch selection. Diagnostic experimental integration.",
+  "validation": {
+    "n": 1680,
+    "tp": 606,
+    "fn": 209,
+    "fp": 30,
+    "tn": 835,
+    "recall": 0.743558282208589,
+    "fpr": 0.03468208092485549,
+    "mae": 0.6192450523376465,
+    "mae_15": 0.2244778722524643,
+    "mae_30": 0.481720507144928,
+    "mae_60": 1.1515368223190308
+  },
+  "normal_excess": 0.003119364846497774,
+  "checkpoint_sha256": "16fc39ae166096df72d082ba756bb06f4816b1c6e364e33e13958a6f06a14a9b",
+  "teacher_sha256": "c57e55118257b0cbda0941291ed27879cb1e0370c30a89e201061350ae29a168",
+  "selection_record_sha256": "d547cfb935dd97871cf3774d230597f42a6a7466e92186d558f972ca20229fe4",
+  "artifact_sha256": "25d140e2d3f7d4a3ee899f00e9083c5682faf5dacff92fb36c1b6bb86fc4d407"
+}

@@ -20,6 +20,7 @@ import torch
 from torch import nn
 
 import minute_core as mc
+from checkpoint_selection import strict_event_metrics
 
 ROOT = Path(__file__).resolve().parent
 DATA_CSV = ROOT.parent.parent / 'pond_iot_2023.csv'
@@ -425,7 +426,7 @@ def main():
                         <= np.abs(basev[mask] - vf[mask][:, [LOOKBACK + h for h in HORIZONS]]).mean(axis=0) + 1e-8
                     )
                 )
-            strict_ok = normal_ok and synth_ok and (metrics['recall'] or 0.0) >= 0.8 and (metrics['fpr'] or 1.0) <= 0.1
+            strict_ok = normal_ok and synth_ok and strict_event_metrics(metrics)
             nat_mae = np.abs(pv[natural_val] - vf[natural_val][:, [LOOKBACK + h for h in HORIZONS]]).mean()
             base_nat_mae = np.abs(basev[natural_val] - vf[natural_val][:, [LOOKBACK + h for h in HORIZONS]]).mean()
             value = 1.0 - (metrics['recall'] or 0.0) + 2.0 * (metrics['fpr'] or 0.0) + 0.15 * metrics['mae'] + max(0.0, float(nat_mae - base_nat_mae))

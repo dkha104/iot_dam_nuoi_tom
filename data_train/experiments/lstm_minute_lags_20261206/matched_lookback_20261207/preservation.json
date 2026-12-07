@@ -1,0 +1,164 @@
+[
+  {
+    "seed": 17,
+    "arm": "L60_common",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.2592108249664307,
+    "model_mae": 0.7382923364639282,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "L60_common",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.030051425099372864,
+    "model_mae": 0.030051425099372864,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "L180_common",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.2592108249664307,
+    "model_mae": 0.7138035893440247,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "L180_common",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.030051425099372864,
+    "model_mae": 0.030051425099372864,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "L180_long",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.2592108249664307,
+    "model_mae": 0.7331767082214355,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 17,
+    "arm": "L180_long",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.030051425099372864,
+    "model_mae": 0.030051425099372864,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "L60_common",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.2480233907699585,
+    "model_mae": 0.7196577787399292,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "L60_common",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.03108224645256996,
+    "model_mae": 0.03108224645256996,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "L180_common",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.2480233907699585,
+    "model_mae": 0.6984128355979919,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "L180_common",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.03108224645256996,
+    "model_mae": 0.03108224645256996,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "L180_long",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.2480233907699585,
+    "model_mae": 0.768898069858551,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 29,
+    "arm": "L180_long",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.03108224645256996,
+    "model_mae": 0.03108224645256996,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "L60_common",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.247806191444397,
+    "model_mae": 0.757146418094635,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "L60_common",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.030823007225990295,
+    "model_mae": 0.030823007225990295,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "L180_common",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.247806191444397,
+    "model_mae": 0.7200866341590881,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "L180_common",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.030823007225990295,
+    "model_mae": 0.030823007225990295,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "L180_long",
+    "split": "synthetic",
+    "gate_off": 1472,
+    "baseline_mae": 1.247806191444397,
+    "model_mae": 0.718911349773407,
+    "off_gate_exact": true
+  },
+  {
+    "seed": 43,
+    "arm": "L180_long",
+    "split": "real",
+    "gate_off": 143,
+    "baseline_mae": 0.030823007225990295,
+    "model_mae": 0.030823007225990295,
+    "off_gate_exact": true
+  }
+]

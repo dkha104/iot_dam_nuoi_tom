@@ -1,0 +1,31 @@
+{
+  "arms": [
+    "L60_common",
+    "L180_common",
+    "L180_long"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 80,
+  "train_per_family": 240,
+  "validation_per_family": 120,
+  "test_per_family": 300,
+  "rng": [
+    910271,
+    910272,
+    910273
+  ],
+  "scope": "Shared frozen real-only 60m teacher; paired history comparison in correction branch, not exact replication of original 180m teacher experiment.",
+  "checkpoint": "Validation only; strict recall>=.8,FPR<=.1; each real and synthetic natural MAE horizon <= baseline +1e-6. Rank strict by FPR then recall. Fallback diagnostic only.",
+  "faults": "Observed sensor error separated from latent true temperature; positive event is latent rise >=.5C/15m; forecast alarm relative to observed last value.",
+  "data_sha256": "ac69aff715a31f3f35439247b02d9e7bf95e409652bf88e5f15329c6effb9dba",
+  "script_sha256": "41a51798e3fe4fc1c5c6cf162f6241f9edf11d6f6bf95dd70ced1678ef91adbc",
+  "protected": {
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\ml\\temperature_v5\\infer.py": "afaee8557a526257ba9409ffb4c64824170d1a43711f1a3573b4d14f07145476",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\ml\\temperature_v5\\model.json": "e928010f6886533467146837a08732314fc279e09962df3d8c4de6528377d999",
+    "C:\\Users\\Lenovo\\Downloads\\AoTom\\aotomnexus\\ml\\temperature_v5\\model.pt": "1756c1d0176e2c6767359933a3f24c1679575a836b90a2582d39f2df0907bab0"
+  }
+}
