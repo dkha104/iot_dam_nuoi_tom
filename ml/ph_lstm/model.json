@@ -1,0 +1,12 @@
+{
+  "model": "ph-real-L180-seed17",
+  "artifact_sha256": "c992535b78b896ca9f3602641cb8ab6255ceb706a0bc62c8588a5aecff0c6c7d",
+  "source": "data_train/experiments/lstm_20261206_01/results_v2/models/ph_real_L180_seed17/weights.pt",
+  "selection": "180-minute lookback locked in source experiment; seed 17 has lowest validation MAE among seeds 17/29/43 at that lookback. No test-based selection or retraining.",
+  "validation_mae": 0.15017572814869767,
+  "stepMinutes": 5,
+  "inputPoints": 36,
+  "horizonsMinutes": [15, 30, 60],
+  "scaler": {"mean": 7.8838730616660655, "std": 1.0365140220523703, "fit_partition": "train", "clip": false},
+  "experimental": true
+}

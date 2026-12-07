@@ -9,6 +9,7 @@ import {openStore,seedDemo} from './database.js';
 import {METRICS,measurement,candidates,validateSettings,trainBaseline} from './domain.js';
 import {ThingsBoard} from './thingsboard.js';
 import {createForecastService} from './forecast.js';
+import {createPhForecastService} from './ph-forecast.js';
 import {groupMeasurementSessions, SESSION_GAP_MS, SESSION_LOOKBACK_MS, SESSION_POINT_LIMIT} from './sessions.js';
 // Dự báo nhiệt độ bằng LSTM (bản 2): trọng số trong models/lstm-nhiet-do-v2.json, tính bằng JS thuần.
 import {loadModel,forecastTemperature} from './lstm.js';
@@ -21,6 +22,7 @@ const root=fileURLToPath(new URL('..',import.meta.url)), mode=process.env.APP_MO
 if(!['demo','live'].includes(mode))throw new Error('APP_MODE phải là demo hoặc live.');
 const store=await openStore();
 const temperatureForecast=createForecastService(store);
+const phForecast=createPhForecastService(store);
 const tb=mode==='live'?new ThingsBoard(store):null;
 if(mode==='demo')await seedDemo(store);
 const token=randomBytes(32).toString('hex');
@@ -103,6 +105,7 @@ const server=http.createServer(async(req,res)=>{
     if(path==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',logout(req));return json(res,200,{ok:true});}
     if(path==='/api/state'&&req.method==='GET')return json(res,200,{...await state(),auth:{pin:needPin}});
     if(path==='/api/forecast/temp'&&req.method==='GET')return json(res,200,{...await temperatureForecast(),source:mode});
+    if(path==='/api/forecast/ph'&&req.method==='GET')return json(res,200,{...await phForecast(),source:mode});
     if(path==='/api/sessions'&&req.method==='GET'){
       const metric=url.searchParams.get('metric')||'temp';
       if(!Object.hasOwn(METRICS,metric)||!METRICS[metric].forecast)fail('Chỉ số không hỗ trợ xem đợt đo.');
@@ -211,7 +214,7 @@ const server=http.createServer(async(req,res)=>{
     // Phông chữ và thư viện đặt sẵn trong public/fonts, public/vendor (không dùng CDN).
     // Chỉ nhận tên file gồm chữ thường, số, dấu gạch và dấu chấm => không thể đi ra ngoài thư mục public.
     const asset=/^\/(fonts\/[a-z0-9-]+\.woff2|vendor\/[a-z0-9.-]+\.mjs)$/.exec(path);
-    const file=files[path]||asset?.[1];if(!file)fail('Không tìm thấy trang.',404);
+    const file=(path==='/ph-lstm.js'?'ph-lstm.js':files[path])||asset?.[1];if(!file)fail('Không tìm thấy trang.',404);
     let content;try{content=await readFile(join(root,'public',file));}catch{fail('Không tìm thấy trang.',404);}
     res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.webmanifest':'application/manifest+json'}[extname(file)],'Cache-Control':asset?'public, max-age=604800':'no-cache'});res.end(content);
   }catch(e){if(res.headersSent){res.destroy();return;}const safe=e.status?e.message:e.name==='TimeoutError'?'Kết nối hết thời gian chờ.':'Không thể hoàn tất yêu cầu. Kiểm tra kết nối và cấu hình trên máy chủ.';json(res,e.status||502,{error:safe});}

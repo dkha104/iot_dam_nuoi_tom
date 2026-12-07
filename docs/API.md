@@ -25,3 +25,6 @@ Lỗi trả JSON `{error:"..."}`. Backend không trả stacktrace hay nội dung
 Telemetry gồm một record/key/thời điểm với timestamp gốc. `/api/history` trả `truncated=true` khi số bản ghi chạm limit (có thể là đúng bằng giới hạn). Xuất dữ liệu dài cần chia nhỏ cửa sổ thời gian. Dữ liệu số hiển thị theo vi-VN trong UI nhưng CSV dùng dấu chấm thập phân để pipeline ML đọc được.
 
 Luồng camera/thời tiết cần backend ở cùng LAN / có Internet tương ứng. Không có route nhận ảnh người dùng upload, đổi bí mật, xóa lịch sử, đăng nhập hay gán nhãn trong bản đầu.
+## pH LSTM
+
+`GET /api/forecast/ph`: read-only experimental pH LSTM forecast at +15/+30/+60 minutes, using 36 completed five-minute bins over 180 minutes. Same host/PIN protection as other APIs. Requires at least four valid observed minutes per bin, no interpolation. Returns model identity, source, issue time, data end, horizons and warning; 409 for insufficient/invalid data, 429 for concurrent inference, 503 for Python/model failure. See [PH_LSTM.md](PH_LSTM.md). Temperature endpoints are unchanged.

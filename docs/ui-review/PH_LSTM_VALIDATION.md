@@ -1,0 +1,7 @@
+# pH LSTM validation — 2026-12-07
+
+- Full Node suite: **47 passed, 0 failed**, serial execution to avoid existing camera/PWA test port collisions. Command: `node --require ./scripts/retain-test-artifacts.cjs --test --test-concurrency=1 tests/*.test.js`. Preload only disables image cleanup; images remain in `data/images`. All camera requests use local fixture servers, all app processes use demo mode.
+- CPU checkpoint parity: `C:/Users/Lenovo/miniconda3/envs/ddos_detection/python.exe -B tests/test_ph_lstm.py`: **318 saved forecasts from 106 test windows reproduced**, absolute tolerance 1e-6. Also validates raw normalization path. Packaged weights SHA-256 matches frozen source manifest.
+- Browser: `node scripts/ph-ui-check.cjs`, bundled Playwright supplied with `NODE_PATH`, Edge headless. **PASS**: demo API rejects sparse history; successful CPU predictions on synthetic minute samples displayed via interception; loading, 409 errors, results surviving polling and navigation, no JS errors, no document overflow at 1440/390 px. External browser requests blocked. Screenshots retained in `docs/ui-review/ph-1796627675219/`; mobile screenshot visually inspected.
+- Temperature: `git diff --exit-code -- src/forecast.js src/lstm.js public/lstm.js ml/temperature_180 ml/temperature_180_seed17 models` passed. Temperature parity/forecast/replay checks remain green in full suite.
+- Live configuration and live hardware not exercised; restart the user's running server to load the new route.

@@ -7,6 +7,7 @@ const SHELL = [
   '/styles.css',
   '/app.js',
   '/lstm.js',
+  '/ph-lstm.js',
   '/icons.js',
   '/theme.js',
   '/manifest.webmanifest',
