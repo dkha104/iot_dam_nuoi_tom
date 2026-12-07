@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 
 test('manifest và icon app được phục vụ đúng loại file', async () => {
-  const port = 3197;
+  const port = 3192; // cổng riêng: trước đây trùng 3197 với app.test.js nên lỗi khi hai bài chạy song song
   const env = {...process.env, APP_MODE: 'demo', HOST: '127.0.0.1', APP_PIN: '', PIN_ON_LOCALHOST: ''};
   const child = spawn(process.execPath, ['src/server.js', '--port', String(port)], {env, stdio: ['ignore', 'pipe', 'pipe']});
   try {

@@ -17,6 +17,7 @@ Mọi route cùng origin, không bật CORS. GET `/api/state` trả token thao t
 | POST | `/api/camera/capture` | Chụp và lưu ảnh; 409 nếu chưa có URL |
 | GET | `/api/media/{id}` | Đọc ảnh đã lưu của camera |
 | POST | `/api/models/train` | `{metric:"temp"}`; train tuyến tính thử nghiệm; 409 khi dữ liệu không đủ hoặc cũ |
+| GET | `/api/forecast/temp` | Dự báo nhiệt độ nước bằng LSTM bản 2 (sau 15/30/60 phút); `status` = `ready` / `insufficient_history` / `stale` / `no_model` / `no_data`; khi chưa đủ 6 giờ dữ liệu liên tục có `fallback` xu hướng 1 giờ. Chỉ đọc, không ghi DB, không gửi lệnh. Kết quả này cũng có trong `/api/state` ở khoá `lstm` |
 | GET | `/api/schema` | Danh sách 19 collections và vai trò |
 
 Lỗi trả JSON `{error:"..."}`. Backend không trả stacktrace hay nội dung lỗi kết nối DB có thể chứa URI. Lệnh RPC lỗi trả bản ghi command có `status` và `error`; phía gọi cần xử lý cả HTTP 502 lẫn trạng thái. Không tự retry lệnh có kết quả unknown. Backend crash: pending cũ chuyển unknown khi khởi động lại.
