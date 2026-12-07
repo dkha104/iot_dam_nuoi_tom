@@ -1,0 +1,26 @@
+{
+  "lookback_minutes": 180,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "lags_minutes": [
+    15,
+    45,
+    90,
+    120
+  ],
+  "accel_lags_minutes": [
+    15,
+    45
+  ],
+  "input_dim": 7,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 80,
+  "teacher_epochs": 25
+}
