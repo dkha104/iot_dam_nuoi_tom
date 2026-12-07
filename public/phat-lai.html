@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phát lại dự báo nhiệt độ · AoTom Nexus</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<style>
+ body{padding:24px;max-width:1100px;margin:0 auto}
+ h1{margin:0 0 4px;font-size:24px}
+ .sub{color:var(--ink-2,#5b6b63);margin:0 0 16px}
+ .banner{padding:10px 14px;border-radius:12px;background:var(--amber-soft,#fff4d6);margin-bottom:16px;font-size:14px}
+ .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+ .ctrl button,.ctrl select{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--line,#c9d6cf);background:var(--paper,#fff);color:inherit;cursor:pointer}
+ .ctrl input[type=range]{flex:1;min-width:200px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+ .box{padding:14px 16px;border-radius:14px;background:var(--paper,#fff);border:1px solid var(--line,#dfe8e2)}
+ .box small{display:block;color:var(--ink-2,#5b6b63)}
+ .box strong{font-size:26px}
+ .box span{display:block;font-size:13px;color:var(--ink-2,#5b6b63)}
+ svg{width:100%;height:auto;display:block}
+ .ax{stroke:var(--line,#c9d6cf);stroke-width:1}
+ .tx{fill:var(--ink-2,#5b6b63);font-size:11px}
+ .real{fill:none;stroke:#2c7be5;stroke-width:2.2}
+ .fut{fill:none;stroke:#2c7be5;stroke-width:2.2;opacity:.35}
+ .pred{fill:none;stroke:#e5732c;stroke-width:2;stroke-dasharray:5 4}
+ .pd{fill:#e5732c}.ad{fill:#2c7be5;stroke:#fff;stroke-width:1.5}
+ .ok{color:#1f9d55}.bad{color:#d64545}
+ .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+ a{color:inherit}
+</style>
+</head>
+<body>
+<h1>Phát lại dự báo nhiệt độ nước (LSTM)</h1>
+<p class="sub">Mô hình dự báo 15, 30 và 60 phút tới trên dữ liệu thật mà nó chưa từng thấy khi huấn luyện. <a href="/">← Về trang chính</a></p>
+<div class="banner" id="nguon">Đang tải…</div>
+<div class="ctrl">
+ <label>Đoạn dữ liệu <select id="doan"></select></label>
+ <button id="phat" type="button">⏸ Tạm dừng</button>
+ <label>Tốc độ <select id="toc">
+  <option value="2000">1 giờ dữ liệu = 24 giây</option>
+  <option value="1000" selected>1 giờ dữ liệu = 12 giây</option>
+  <option value="400">1 giờ dữ liệu = 5 giây</option>
+ </select></label>
+ <button id="lai" type="button">↺ Chạy lại</button>
+</div>
+<input id="thanh" type="range" min="0" max="0" value="0" style="width:100%" aria-label="Vị trí thời gian">
+<div class="grid" id="so"></div>
+<div class="legend"><span><b style="color:#2c7be5">━</b> Nhiệt độ thật đã đo</span><span><b style="color:#e5732c">╍</b> Dự báo của LSTM</span><span><b style="color:#2c7be5;opacity:.5">●</b> Giá trị thật (hiện ra khi đến giờ đó)</span></div>
+<div class="box"><svg id="bd" viewBox="0 0 900 320" role="img" aria-label="Biểu đồ nhiệt độ thật và dự báo"></svg></div>
+<div class="grid" id="mae"></div>
+<script src="/phat-lai.js"></script>
+</body>
+</html>
