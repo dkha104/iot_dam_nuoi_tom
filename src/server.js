@@ -32,8 +32,30 @@ async function tempForecast(){
   const now=Date.now();
   return forecastTemperature(lstmModel,await store.history('temp',now-7*3600000,now,20000),now);
 }
-let syncing=false,commandBusy=false,weatherBusy=false,rpcStates={},lastDemo=Date.now();
+let syncing=false,commandBusy=false,weatherBusy=false,rpcStates={},lastDemo=Date.now(),lastAiAlertTime='',lastAiAlertSeenAt=0;
 const demoState={pump:0,fan:1,auto:1};
+async function appendAiSecurityAlerts(list){
+  if(process.env.AI_AUTO_MONITOR!=='1')return;
+  try{
+    const r=await fetch(aiURL('/api/status'),{signal:AbortSignal.timeout(1500)});
+    if(!r.ok)return;
+    const d=await r.json();
+    const latestAlert=Array.isArray(d.alerts)&&d.alerts[0]?d.alerts[0]:null;
+    if(latestAlert?.time&&latestAlert.time!==lastAiAlertTime){lastAiAlertTime=latestAlert.time;lastAiAlertSeenAt=Date.now();}
+    const recentZaloAlert=latestAlert&&(Date.now()-lastAiAlertSeenAt)<60000;
+    if(recentZaloAlert){
+      const count=latestAlert.count||1;
+      const conf=latestAlert.conf||0;
+      list.push({
+        key:`camera-ai-zalo:${latestAlert.time}`,
+        kind:'security',
+        severity:'critical',
+        title:`Camera AI phát hiện ${count} người`,
+        detail:`ESP32-CAM (${d.detector||'YOLOv8n'}) · độ tin cậy ${Math.round(conf*100)}% · ${latestAlert.status||'Đã đồng bộ Zalo'} (${latestAlert.time}).`,
+      });
+    }
+  }catch{}
+}
 async function tick() {
   if(syncing)return;syncing=true;
   try {
@@ -45,6 +67,7 @@ async function tick() {
     }
     const latest=await store.latest(), list=candidates(latest,await store.getSettings());
     if(mode==='live' && (!latest.temp || Date.now()-new Date(latest.temp.observedAt)>30000))list.push({key:'connection:stale',kind:'connection',severity:'warning',title:'Dữ liệu ESP32 chưa có hoặc đã cũ',detail:'Kiểm tra nguồn, Wi-Fi, ThingsBoard và cấu hình đồng bộ. Không coi dữ liệu cũ là trạng thái hiện tại.'});
+    await appendAiSecurityAlerts(list);
     await store.reconcileAlerts(list);
   } catch { if(tb)tb.status.error='Không thể ghi hoặc đọc MongoDB. Kiểm tra dịch vụ cục bộ.'; }
   finally{syncing=false;}
@@ -57,6 +80,39 @@ function fail(message,status=400){throw Object.assign(new Error(message),{status
 function range(url){const end=Number(url.searchParams.get('end')||Date.now()),start=Number(url.searchParams.get('start')||end-86400000);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<start||end-start>31*86400000)fail('Khoảng thời gian tối đa 31 ngày.');return{start,end};}
 function boolReply(x){if(typeof x==='boolean')return x;if(x===0||x===1)return Boolean(x);fail('Phản hồi RPC không đúng kiểu boolean của firmware.',502);}
 function cameraURL(kind){const raw=process.env[kind==='stream'?'CAMERA_STREAM_URL':'CAMERA_CAPTURE_URL'];if(!raw)fail('Chưa cấu hình URL ESP32-CAM trong .env.',409);const u=new URL(raw);if(!['http:','https:'].includes(u.protocol))fail('Camera URL không hợp lệ.');return u;}
+// Chia sẻ 1 kết nối MJPEG duy nhất tới ESP32-CAM cho nhiều thiết bị (máy tính + nhiều điện thoại) cùng xem.
+let streamHub=null;
+function getSharedStream(){
+  if(streamHub)return streamHub;
+  const abort=new AbortController(),clients=new Set();
+  const hub={abort,clients,started:false,body:null,ready:null};
+  hub.ready=(async()=>{
+    const r=await fetch(cameraURL('stream'),{signal:abort.signal,redirect:'error'});
+    if(!r.ok)fail('Không kết nối được camera.',502);
+    const type=r.headers.get('content-type')||'';
+    if(!type.startsWith('multipart/x-mixed-replace')&&!type.startsWith('image/'))fail('Stream không đúng định dạng MJPEG.',502);
+    hub.body=r.body;
+    return type;
+  })();
+  hub.start=()=>{
+    if(hub.started||!hub.body)return;
+    hub.started=true;
+    (async()=>{
+      try{
+        for await(const chunk of Readable.fromWeb(hub.body)){
+          if(clients.size===0){abort.abort();break;}
+          for(const c of clients){if(!c.writableEnded&&!c.destroyed&&c.writableLength<512*1024)c.write(chunk);}
+        }
+      }catch{}finally{
+        if(streamHub===hub)streamHub=null;
+        for(const c of clients){if(!c.writableEnded&&!c.destroyed)c.end();}
+        clients.clear();
+      }
+    })();
+  };
+  streamHub=hub;
+  return hub;
+}
 function aiURL(pathname){const raw=process.env.AI_SERVICE_URL||'http://127.0.0.1:5000';const u=new URL(pathname,raw.endsWith('/')?raw:raw+'/');if(!['http:','https:'].includes(u.protocol))fail('AI_SERVICE_URL không hợp lệ.');return u;}
 async function readBinary(req,maxBytes=8*1024*1024){const chunks=[];let size=0;for await(const c of req){size+=c.length;if(size>maxBytes)fail('Ảnh tải lên vượt quá 8 MB.',413);chunks.push(c);}if(!size)fail('Chưa chọn file ảnh.');return Buffer.concat(chunks);}
 async function callAiAnalyze(bytes,{zalo=false}={}){const u=aiURL('/api/analyze');if(zalo)u.searchParams.set('zalo','1');let r;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:bytes,signal:AbortSignal.timeout(25000)});}catch{fail('Không kết nối được dịch vụ AI nhận diện. Hãy chạy: npm run ai (hoặc python ai/server.py).',503);}const d=await r.json().catch(()=>({}));if(!r.ok)fail(d.error||`Dịch vụ AI trả lỗi HTTP ${r.status}.`,r.status>=400&&r.status<500?r.status:502);return d;}
@@ -157,8 +213,16 @@ const server=http.createServer(async(req,res)=>{
       weatherBusy=true;try{return json(res,200,await weatherFetch());}finally{weatherBusy=false;}
     }
     if(path==='/api/camera/stream'&&req.method==='GET'){
-      const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),600000);res.on('close',()=>{clearTimeout(timer);abort.abort();});
-      try{const r=await fetch(cameraURL('stream'),{signal:abort.signal,redirect:'error'});if(!r.ok)fail('Không kết nối được camera.',502);const type=r.headers.get('content-type')||'';if(!type.startsWith('multipart/x-mixed-replace')&&!type.startsWith('image/'))fail('Stream không đúng định dạng MJPEG.',502);res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});await pipeline(Readable.fromWeb(r.body),res);return;}finally{clearTimeout(timer);}
+      const hub=getSharedStream();
+      let type;try{type=await hub.ready;}catch(e){if(streamHub===hub)streamHub=null;throw e;}
+      res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});
+      hub.clients.add(res);
+      hub.start();
+      res.on('close',()=>{
+        hub.clients.delete(res);
+        if(hub.clients.size===0&&streamHub===hub){streamHub=null;hub.abort.abort();}
+      });
+      return;
     }
     if(path==='/api/camera/capture'&&req.method==='POST'){
       const {bytes,type}=await fetchImage(),id=randomUUID(),ext=type==='image/png'?'png':'jpg';
